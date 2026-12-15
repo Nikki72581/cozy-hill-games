@@ -1,0 +1,4 @@
+/* Added to every game inside the app (scripts/build.mjs).
+   Hides the web-only parts: the install button and the sibling-game pointer. */
+#installBtn, #installSheet, .mg-button, .mg-pill { display: none !important; }
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

@@ -1,0 +1,103 @@
+/* Cozy Hill home screen: game tiles, the unlock card, the paywall and settings. */
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const { config } = Cozy;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+  $('todayDate').textContent = `TODAY · ${today}`;
+  $('buyLabel').textContent = `UNLOCK FOR ${Cozy.store.price}`;
+
+  // ---------- Tiles ----------
+  function renderTiles() {
+    const unlocked = Cozy.isUnlocked();
+    const tiles = config.games.map((g) => {
+      const p = Cozy.progress(g.id);
+      const free = Cozy.freeLevels(g.id);
+      const label = unlocked ? (p.level ? `Level ${p.level}` : 'Start') : `${Math.min(p.level, free)} / ${free}`;
+      const pct = unlocked ? 100 : Math.min(100, Math.round((Math.min(p.level, free) / free) * 100));
+      return `<a class="tile" href="games/${esc(g.id)}/index.html">
+        <img src="games/${esc(g.id)}/icons/icon.svg" alt="" />
+        <b>${esc(g.name)}</b>
+        <span class="tagline">${esc(g.tagline)}</span>
+        <span class="meter"><span class="bar"><span style="width:${pct}%"></span></span><span class="count">${esc(label)}</span></span>
+      </a>`;
+    });
+    if (!unlocked) {
+      tiles.push(`<button class="tile unlock" id="unlockCard">
+        <span class="chips" aria-hidden="true"><span style="background:#7eaea3"></span><span style="background:#eba65d"></span><span style="background:#a497c0"></span><span style="background:#d16942"></span><span style="background:#87a0b3"></span></span>
+        <b>Unlock everything</b>
+        <span class="tagline">Every level of every game, and the games still to come</span>
+        <span class="pill">${esc(Cozy.store.price)} · ONCE</span>
+      </button>`);
+    }
+    $('tiles').innerHTML = tiles.join('');
+    const card = $('unlockCard');
+    if (card) card.addEventListener('click', () => openPaywall(null));
+  }
+
+  // ---------- Paywall ----------
+  // from = { game, level, mode } when a game sent the player here, else null
+  let from = null;
+  function openPaywall(origin) {
+    from = origin;
+    const g = origin && config.games.find((x) => x.id === origin.game);
+    $('pwWhere').textContent = g ? `${g.name.toUpperCase()} · LEVEL ${origin.level}` : 'COZY HILL GAMES';
+    $('pwCheer').textContent = g ? "You've played every free level. Lovely work." : 'Everything, for one small price.';
+    $('pwIcons').innerHTML = config.games.map((x) => `<img src="games/${esc(x.id)}/icons/icon.svg" alt="" />`).join('');
+    $('pwNote').textContent = '';
+    $('paywall').hidden = false;
+  }
+  function closePaywall() {
+    $('paywall').hidden = true;
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  }
+  function afterUnlock() {
+    renderTiles();
+    if (from && from.game) Cozy.play(from.game); // straight back into the game
+    else closePaywall();
+  }
+  $('buyBtn').addEventListener('click', async () => {
+    $('buyBtn').disabled = true;
+    try {
+      if (await Cozy.store.purchase()) {
+        $('pwNote').textContent = Cozy.store.test ? 'Test purchase: unlocked on this device.' : 'Thank you! Everything is unlocked.';
+        setTimeout(afterUnlock, Cozy.store.test ? 900 : 300);
+      }
+    } catch { $('pwNote').textContent = "The purchase didn't go through. You haven't been charged."; }
+    $('buyBtn').disabled = false;
+  });
+  $('notNowBtn').addEventListener('click', () => {
+    if (from && from.game) Cozy.play(from.game); // back to the free levels
+    else closePaywall();
+  });
+  async function restore(note) {
+    const ok = await Cozy.store.restore().catch(() => false);
+    note.textContent = ok ? 'Restored. Everything is unlocked.' : 'No earlier purchase found for this Apple ID.';
+    renderTiles(); renderSettings();
+  }
+  $('restoreBtn').addEventListener('click', () => restore($('pwNote')));
+  $('paywall').addEventListener('click', (e) => { if (e.target === $('paywall')) $('notNowBtn').click(); });
+
+  // ---------- Settings ----------
+  function renderSettings() {
+    $('setStatus').textContent = Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
+    $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
+  }
+  $('settingsBtn').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
+  $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
+  $('setRestore').addEventListener('click', () => restore($('setStatus')));
+  $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
+  $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
+
+  // ---------- Start ----------
+  renderTiles();
+  function fromHash() {
+    const m = /^#paywall=([^:]*):(\d+):?(.*)$/.exec(location.hash);
+    if (m) openPaywall({ game: decodeURIComponent(m[1]), level: Number(m[2]), mode: decodeURIComponent(m[3] || 'challenge') });
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('pageshow', renderTiles); // progress may have changed in a game
+})();

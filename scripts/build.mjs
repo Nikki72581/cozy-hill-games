@@ -1,0 +1,103 @@
+// Builds the app into www/: the Cozy Hill shell (app/) plus every game in
+// games.json, each in www/games/<id>/.
+//
+//   node scripts/build.mjs           fetch the latest of each game, then build
+//   node scripts/build.mjs --offline  use the copies already in .games-src/
+//
+// Each game stays in its own repo and keeps deploying to its own Vercel site.
+// This script only changes the copy that goes into the app:
+//   - the web-only scripts are left out (pwa.js: the app has no service worker;
+//     more-games.js/.css: the app's home screen replaces them)
+//   - cozy.js is added before the game's own scripts, so the game can ask
+//     window.Cozy about locked levels and the menu's More games button goes home
+//   - addresses that start at the site root ("/icons/...") are made relative,
+//     because in the app each game lives in its own folder
+//   - Google Fonts links point at copies bundled in www/fonts/, so the app
+//     looks right with no connection.
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const offline = process.argv.includes('--offline');
+const config = JSON.parse(fs.readFileSync(path.join(root, 'games.json'), 'utf8'));
+const src = path.join(root, '.games-src');
+const www = path.join(root, 'www');
+const run = (cmd, cwd) => execSync(cmd, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString();
+
+fs.rmSync(www, { recursive: true, force: true });
+fs.mkdirSync(path.join(www, 'games'), { recursive: true });
+fs.mkdirSync(src, { recursive: true });
+
+// 1. The shell
+fs.cpSync(path.join(root, 'app'), www, { recursive: true });
+// The shell and every game read the same settings from cozy-config.js.
+const publicConfig = { freeLevels: config.freeLevels, games: config.games.map(({ id, name, tagline, freeLevels }) => ({ id, name, tagline, freeLevels })) };
+fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);
+
+// Fonts: the families and weights the shell and the games use, from @fontsource.
+const FONTS = [
+  { pkg: 'cormorant-garamond', family: 'Cormorant Garamond', faces: ['500-normal', '600-normal', '700-normal', '500-italic'] },
+  { pkg: 'cabin-condensed', family: 'Cabin Condensed', faces: ['700-normal'] },
+  { pkg: 'source-serif-4', family: 'Source Serif 4', faces: ['700-normal'] },
+];
+fs.mkdirSync(path.join(www, 'fonts'), { recursive: true });
+let fontCss = '/* Bundled copies of the Google Fonts the games use (scripts/build.mjs). */\n';
+for (const f of FONTS) {
+  for (const face of f.faces) {
+    const [weight, style] = face.split('-');
+    for (const subset of ['latin', 'latin-ext']) {
+      const file = `${f.pkg}-${subset}-${face}.woff2`;
+      const from = path.join(root, 'node_modules', '@fontsource', f.pkg, 'files', file);
+      if (!fs.existsSync(from)) throw new Error(`Missing font ${file}: run npm install`);
+      fs.copyFileSync(from, path.join(www, 'fonts', file));
+      fontCss += `@font-face{font-family:'${f.family}';font-style:${style};font-weight:${weight};font-display:swap;src:url(${file}) format('woff2')${subset === 'latin' ? '' : ';unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'}}\n`;
+    }
+  }
+}
+fs.writeFileSync(path.join(www, 'fonts', 'fonts.css'), fontCss);
+const localFonts = (html, base) => html
+  .replace(/<link[^>]*rel="preconnect"[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\s*/g, '')
+  .replace(/<link[^>]*href="https:\/\/fonts\.googleapis\.com\/css2[^"]*"[^>]*>/g, `<link rel="stylesheet" href="${base}fonts/fonts.css" />`);
+for (const f of ['index.html', 'privacy.html']) {
+  const p = path.join(www, f);
+  fs.writeFileSync(p, localFonts(fs.readFileSync(p, 'utf8'), ''));
+}
+
+for (const g of config.games) {
+  const dir = path.join(src, g.id);
+  // 2. Fetch
+  if (!offline) {
+    if (fs.existsSync(path.join(dir, '.git'))) run('git fetch --depth 1 origin && git reset --hard origin/HEAD', dir);
+    else run(`git clone --depth 1 https://github.com/${g.repo} ${g.id}`, src);
+  }
+  if (!fs.existsSync(dir)) throw new Error(`${g.id}: no source in .games-src (run without --offline)`);
+  const sha = run('git rev-parse --short HEAD', dir).trim();
+
+  // 3. Build (Vite games) or take the files as they are
+  let out = dir;
+  if (g.build === 'vite') {
+    if (!fs.existsSync(path.join(dir, 'node_modules'))) run('npm ci --no-audit --no-fund', dir);
+    run('npx vite build --base ./ --outDir dist-app --emptyOutDir', dir);
+    out = path.join(dir, 'dist-app');
+  }
+  const dest = path.join(www, 'games', g.id);
+  fs.cpSync(out, dest, {
+    recursive: true,
+    filter: (p) => !/(^|\/)(\.git|node_modules|tests?|docs|dist-app|scripts)(\/|$)/.test(path.relative(out, p)) || p === out,
+  });
+  for (const f of ['sw.js', 'pwa.js', 'manifest.webmanifest', 'vercel.json', 'README.md']) fs.rmSync(path.join(dest, f), { force: true });
+
+  // 4. Adjust the page
+  const page = path.join(dest, 'index.html');
+  let html = fs.readFileSync(page, 'utf8');
+  html = localFonts(html, '../../')
+    .replace(/<script[^>]*src="[^"]*(pwa|more-games)[^"]*"[^>]*><\/script>\s*/g, '')
+    .replace(/<link[^>]*href="[^"]*more-games[^"]*\.css[^"]*"[^>]*>\s*/g, '')
+    .replace(/<link[^>]*rel="manifest"[^>]*>\s*/g, '')
+    .replace(/(src|href)="\/(?!\/)/g, '$1="./')
+    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
+  fs.writeFileSync(page, html);
+  console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
+}
+console.log('Built www/');

@@ -1,0 +1,22 @@
+{
+  "name": "cozy-hill-games",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cozy Hill Games: the ad-free collection app (Sandfall, Untangle, Pour, Kindred, Spheresweeper).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "serve": "python3 -m http.server 5190 --directory www",
+    "ios": "node scripts/build.mjs && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@fontsource/cabin-condensed": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2"
+  }
+}
