@@ -6,8 +6,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:offline": "node scripts/build.mjs --offline",
+    "build:release": "node scripts/build.mjs --release",
+    "pin": "node scripts/pin.mjs",
     "serve": "python3 -m http.server 5190 --directory www",
     "ios": "npm run build && npx cap sync ios && node scripts/ios-icon.mjs && npx cap open ios",
+    "ios:release": "npm run build:release && npx cap sync ios && node scripts/ios-icon.mjs && npx cap open ios",
     "icon": "node scripts/ios-icon.mjs"
   },
   "dependencies": {

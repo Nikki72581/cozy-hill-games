@@ -12,6 +12,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `games.json` | The games in the app (order, name, tagline, repository) and the number of free levels |
 | `app/` | The home screen, paywall and settings (`index.html`, `home.js`, `style.css`) and `cozy.js` |
 | `app/cozy.js` | The bridge every game loads inside the app: free levels, the purchase, progress, going home |
+| `scripts/pin.mjs` | Records which version of each game goes into a release |
 | `scripts/build.mjs` | Fetches each game, builds it if it needs building, and puts it all in `www/` |
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
 | `resources/icon-1024.png` | The App Store icon |
@@ -56,6 +57,16 @@ npm run build        # fetches the latest of every game
 npm run serve        # http://localhost:5190
 ```
 `npm run build:offline` rebuilds from the copies already fetched.
+
+## Release builds
+Everyday builds take the newest version of every game. A build for TestFlight or the App Store uses the exact versions recorded as `release` in `games.json`, so a half-finished change in one game can't slip in.
+
+```
+npm run pin                # record the newest version of every game
+npm run pin -- untangle    # or only the games you name
+npm run ios:release        # builds those exact versions and opens Xcode
+```
+`npm run pin` only changes `games.json`. Commit that change, so each release has a record of what went into it. `npm run build:release` makes the same build without opening Xcode.
 
 In the iPhone app the purchase is Apple's real in-app purchase (StoreKit, through `@capgo/native-purchases`), product `com.cozyhillgames.app.unlock` (non-consumable, Family Sharing on). Ownership is checked with Apple each time the home screen opens. In a browser it is a test stand-in that saves a flag on this device, and Settings has **Reset test purchase**.
 
@@ -104,4 +115,5 @@ In Xcode:
 - [ ] Create the product in App Store Connect once the membership is active
 - [x] Haptics
 - [ ] iCloud progress sync, Game Center
-- [ ] Privacy page contact email (`app/privacy.html`)
+- [x] Privacy page contact email (`app/privacy.html`)
+- [x] Release builds from fixed versions of each game

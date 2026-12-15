@@ -3,6 +3,8 @@
 //
 //   node scripts/build.mjs           fetch the latest of each game, then build
 //   node scripts/build.mjs --offline  use the copies already in .games-src/
+//   node scripts/build.mjs --release  use the exact version of each game recorded
+//                                     as "release" in games.json (scripts/pin.mjs)
 //
 // Each game stays in its own repo and keeps deploying to its own Vercel site.
 // This script only changes the copy that goes into the app:
@@ -20,9 +22,15 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const offline = process.argv.includes('--offline');
+const release = process.argv.includes('--release');
+if (offline && release) throw new Error('Use --offline or --release, not both');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'games.json'), 'utf8'));
 const src = path.join(root, '.games-src');
 const www = path.join(root, 'www');
+if (release) {
+  const unpinned = config.games.filter((g) => !/^[0-9a-f]{40}$/.test(g.release || '')).map((g) => g.id);
+  if (unpinned.length) throw new Error(`No release version recorded for ${unpinned.join(', ')}: run npm run pin`);
+}
 const run = (cmd, cwd) => execSync(cmd, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString();
 
 fs.rmSync(www, { recursive: true, force: true });
@@ -71,7 +79,12 @@ for (const f of ['index.html', 'privacy.html']) {
 for (const g of config.games) {
   const dir = path.join(src, g.id);
   // 2. Fetch
-  if (!offline) {
+  if (release) {
+    if (!fs.existsSync(path.join(dir, '.git'))) run(`git clone --depth 1 https://github.com/${g.repo} ${g.id}`, src);
+    // Exactly the recorded commit, with nothing left over from earlier builds.
+    run(`git fetch --depth 1 origin ${g.release} && git checkout --quiet --force --detach FETCH_HEAD && git clean -ffdxq`, dir);
+    if (run('git rev-parse HEAD', dir).trim() !== g.release) throw new Error(`${g.id}: could not get version ${g.release}`);
+  } else if (!offline) {
     if (fs.existsSync(path.join(dir, '.git'))) run('git fetch --depth 1 origin && git reset --hard origin/HEAD', dir);
     else run(`git clone --depth 1 https://github.com/${g.repo} ${g.id}`, src);
   }
@@ -104,4 +117,4 @@ for (const g of config.games) {
   fs.writeFileSync(page, html);
   console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
 }
-console.log('Built www/');
+console.log(release ? 'Built www/ from the release versions in games.json' : 'Built www/');

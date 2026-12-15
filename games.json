@@ -6,21 +6,24 @@
       "name": "Sandfall",
       "tagline": "Let the colors settle",
       "repo": "Nikki72581/sandfall",
-      "build": "static"
+      "build": "static",
+      "release": "e5397255104dacd0cc169801f6f4b45970622b11"
     },
     {
       "id": "untangle",
       "name": "Untangle",
       "tagline": "Free every arrow",
       "repo": "Nikki72581/untangle",
-      "build": "vite"
+      "build": "vite",
+      "release": "fa55a3a8a679c53e5e33b9371ee1dc9ac07242bb"
     },
     {
       "id": "pour",
       "name": "Pour",
       "tagline": "Sort the colors, bottle by bottle",
       "repo": "Nikki72581/pour",
-      "build": "static"
+      "build": "static",
+      "release": "2b996c19c62944fcb513fe81cb18fa01b80ff2af"
     },
     {
       "id": "kindred",
@@ -33,14 +36,16 @@
           "kindred.mode",
           "\"daily\""
         ]
-      }
+      },
+      "release": "d550ee996f79b5eeb27939ada21d85d37aca24ab"
     },
     {
       "id": "spheresweeper",
       "name": "Spheresweeper",
       "tagline": "Clear the sphere, cell by cell",
       "repo": "Nikki72581/spheresweeper",
-      "build": "vite"
+      "build": "vite",
+      "release": "d8343b3bc918e6d9d47feb65f09fbed466228ecc"
     }
   ],
   "productId": "com.cozyhillgames.app.unlock"
