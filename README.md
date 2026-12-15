@@ -2,7 +2,7 @@
 
 A collection of ad-free relaxing games in one iPhone and iPad app: Sandfall, Untangle, Pour, Kindred and Spheresweeper.
 
-Every game is free to play up to a set number of levels. One purchase, **Unlock everything**, opens every level of every game, including games added later.
+Every game is free to play up to a set number of levels. One purchase, **Unlock everything**, opens every level of every game, including games added later. It is a lifetime unlock: $3.99, paid once.
 
 Each game stays in its own repository and keeps deploying to its own website. This repository is the app around them: the home screen, the paywall, and the script that gathers the games into the app.
 
@@ -44,6 +44,8 @@ if (window.Cozy) Cozy.levelDone(level, { mode });
 | Challenge, Zen, Sandfall's Journey | The first 20 levels (scenes), set by `freeLevels` in `games.json` |
 | Daily | Always |
 | Practice | The Easy tier |
+
+Playing offline and progress saved on the device are free too. Extra themes and cloud sync will be part of the unlock once they are built; the paywall lists them only then.
 
 Levels count from 1. The check happens only as play starts, so a player who is past the free levels can still open the game, use its menu, and switch to the daily puzzle or easy practice.
 

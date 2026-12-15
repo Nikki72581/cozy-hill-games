@@ -115,7 +115,7 @@
       return purchases.some((t) => t.productIdentifier === id && !t.revocationDate);
     };
     const s = {
-      price: store.get('price', '$5.99'),
+      price: store.get('price', '$3.99'),
       test: false,
       // Price in the player's own currency, and whether they already own it.
       async load() {
@@ -154,7 +154,7 @@
   // ---------- Test stand-in (browser) ----------
   function testStore() {
     return {
-      price: '$5.99',
+      price: '$3.99',
       test: true,
       async load() {},
       async purchase() { store.set('unlocked', true); return true; },
