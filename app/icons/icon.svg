@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Cozy Hill app icon: a sun over two soft hills, in the games' paper palette.
+  <!-- Cozy Hill app icon (Sunset): a pale sun setting behind the hill, with a little house in front.
        Full-bleed square (no transparency) so iOS can round the corners. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f8f1e7"/>
-      <stop offset="1" stop-color="#f0e2cb"/>
+      <stop offset="0" stop-color="#f6d9b4"/>
+      <stop offset=".65" stop-color="#eeb27e"/>
+      <stop offset="1" stop-color="#e39565"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#sky)"/>
-  <circle cx="330" cy="190" r="64" fill="#eba65d"/>
-  <path d="M0 330 C 90 250 190 250 290 320 C 360 368 440 360 512 320 V512 H0 Z" fill="#7eaea3"/>
-  <path d="M0 400 C 110 350 230 360 330 400 C 400 428 460 430 512 410 V512 H0 Z" fill="#2f5d52"/>
-  <path d="M120 300 h44 v-30 l-22 -20 l-22 20 z" fill="#fffaf3" stroke="#3c3a36" stroke-width="6" stroke-linejoin="round"/>
-  <rect x="136" y="282" width="12" height="18" fill="#d16942"/>
+  <circle cx="256" cy="292" r="128" fill="#fbecd3"/>
+  <path d="M0 330 C 100 280 190 282 256 300 C 330 320 430 300 512 270 V512 H0 Z" fill="#7eaea3"/>
+  <path d="M0 400 C 120 352 260 350 512 392 V512 H0 Z" fill="#2f5d52"/>
+  <g transform="translate(203 213)">
+    <path d="M0 92 V45 L53 3 L106 45 V92 Z" fill="#2f3b37" stroke="#2f3b37" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="41" y="50" width="24" height="24" rx="3" fill="#f6c06f"/>
+  </g>
 </svg>

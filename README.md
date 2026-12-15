@@ -92,7 +92,7 @@ npm run ios          # builds, copies into the iOS project, opens Xcode
 In Xcode:
 1. Select **App** in the left sidebar, then **Signing & Capabilities**, and choose your team (your Apple Developer account).
 2. Plug in your iPhone (or pick a simulator) at the top, and press **Run** (▶).
-3. For the icon: open **App > Assets > AppIcon** and drop in `resources/icon-1024.png`.
+3. The icon is put into Xcode for you by `npm run ios` (from `resources/icon-1024.png`).
 
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
