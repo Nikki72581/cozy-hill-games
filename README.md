@@ -55,7 +55,22 @@ npm run serve        # http://localhost:5190
 ```
 `npm run build:offline` rebuilds from the copies already fetched.
 
-The purchase is a **test stand-in** for now: "Unlock" just saves a flag on this device, and Settings has **Reset test purchase**. The App Store version swaps in RevenueCat inside `Cozy.store` in `app/cozy.js`; nothing else changes.
+In the iPhone app the purchase is Apple's real in-app purchase (StoreKit, through `@capgo/native-purchases`), product `com.cozyhillgames.app.unlock` (non-consumable, Family Sharing on). Ownership is checked with Apple each time the home screen opens. In a browser it is a test stand-in that saves a flag on this device, and Settings has **Reset test purchase**.
+
+### Testing the purchase in Xcode (no Apple account or money needed)
+
+`resources/CozyHill.storekit` is a local copy of the product that Xcode uses instead of the App Store.
+
+1. In Xcode, drag `resources/CozyHill.storekit` into the **App** folder in the left sidebar. In the dialog, untick "Copy items if needed" and untick the App target (it is a test file, not part of the app).
+2. **Product › Scheme › Edit Scheme… › Run › Options › StoreKit Configuration**: choose `CozyHill.storekit`.
+3. Run on your phone or the simulator. Buying shows Apple's real purchase sheet marked [Environment: Xcode], and charges nothing.
+4. To buy again, open **Debug › StoreKit › Manage Transactions…** and delete the purchase, then reopen the app.
+
+Ask to Buy, refunds and failures can be tried from the same Manage Transactions window and the .storekit file's Editor menu.
+
+### Haptics
+
+The games already ask for vibration through `navigator.vibrate`. In the app, `cozy.js` supplies it and plays each pattern on the iPhone's haptics (`@capacitor/haptics`), so the games need no changes.
 
 ## Run it on your iPhone (on your Mac)
 Needs Xcode and Node 24 or newer (`node -v`; install from nodejs.org if older).
@@ -82,7 +97,9 @@ In Xcode:
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
 - [x] What's free in each mode (table above)
-- [ ] Kindred's daily card on the home screen opens straight into the daily deck
-- [ ] RevenueCat and the App Store product "Unlock everything"
-- [ ] Haptics, iCloud progress sync, Game Center
+- [x] Kindred's daily card on the home screen opens straight into the daily deck
+- [x] In-app purchase "Unlock everything" (StoreKit, local testing)
+- [ ] Create the product in App Store Connect once the membership is active
+- [x] Haptics
+- [ ] iCloud progress sync, Game Center
 - [ ] Privacy page contact email (`app/privacy.html`)

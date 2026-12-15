@@ -1,10 +1,47 @@
 {
   "freeLevels": 20,
   "games": [
-    { "id": "sandfall", "name": "Sandfall", "tagline": "Let the colors settle", "repo": "Nikki72581/sandfall", "build": "static" },
-    { "id": "untangle", "name": "Untangle", "tagline": "Free every arrow", "repo": "Nikki72581/untangle", "build": "vite" },
-    { "id": "pour", "name": "Pour", "tagline": "Sort the colors, bottle by bottle", "repo": "Nikki72581/pour", "build": "static" },
-    { "id": "kindred", "name": "Kindred", "tagline": "Gather the words that belong", "repo": "Nikki72581/kindred", "build": "static" },
-    { "id": "spheresweeper", "name": "Spheresweeper", "tagline": "Clear the sphere, cell by cell", "repo": "Nikki72581/spheresweeper", "build": "vite" }
-  ]
+    {
+      "id": "sandfall",
+      "name": "Sandfall",
+      "tagline": "Let the colors settle",
+      "repo": "Nikki72581/sandfall",
+      "build": "static"
+    },
+    {
+      "id": "untangle",
+      "name": "Untangle",
+      "tagline": "Free every arrow",
+      "repo": "Nikki72581/untangle",
+      "build": "vite"
+    },
+    {
+      "id": "pour",
+      "name": "Pour",
+      "tagline": "Sort the colors, bottle by bottle",
+      "repo": "Nikki72581/pour",
+      "build": "static"
+    },
+    {
+      "id": "kindred",
+      "name": "Kindred",
+      "tagline": "Gather the words that belong",
+      "repo": "Nikki72581/kindred",
+      "build": "static",
+      "modes": {
+        "daily": [
+          "kindred.mode",
+          "\"daily\""
+        ]
+      }
+    },
+    {
+      "id": "spheresweeper",
+      "name": "Spheresweeper",
+      "tagline": "Clear the sphere, cell by cell",
+      "repo": "Nikki72581/spheresweeper",
+      "build": "vite"
+    }
+  ],
+  "productId": "com.cozyhillgames.app.unlock"
 }

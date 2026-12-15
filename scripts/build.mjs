@@ -32,7 +32,11 @@ fs.mkdirSync(src, { recursive: true });
 // 1. The shell
 fs.cpSync(path.join(root, 'app'), www, { recursive: true });
 // The shell and every game read the same settings from cozy-config.js.
-const publicConfig = { freeLevels: config.freeLevels, games: config.games.map(({ id, name, tagline, freeLevels }) => ({ id, name, tagline, freeLevels })) };
+const publicConfig = {
+  freeLevels: config.freeLevels,
+  productId: config.productId,
+  games: config.games.map(({ id, name, tagline, freeLevels, modes }) => ({ id, name, tagline, freeLevels, modes })),
+};
 fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);
 
 // Fonts: the families and weights the shell and the games use, from @fontsource.

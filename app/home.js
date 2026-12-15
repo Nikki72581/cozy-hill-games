@@ -67,12 +67,17 @@
   }
   $('buyBtn').addEventListener('click', async () => {
     $('buyBtn').disabled = true;
+    $('pwNote').textContent = '';
     try {
       if (await Cozy.store.purchase()) {
         $('pwNote').textContent = Cozy.store.test ? 'Test purchase: unlocked on this device.' : 'Thank you! Everything is unlocked.';
-        setTimeout(afterUnlock, Cozy.store.test ? 900 : 300);
+        setTimeout(afterUnlock, Cozy.store.test ? 900 : 1200);
       }
-    } catch { $('pwNote').textContent = "The purchase didn't go through. You haven't been charged."; }
+    } catch (e) {
+      $('pwNote').textContent = e && e.pending
+        ? "Waiting for approval. Everything unlocks once it's approved."
+        : "The purchase didn't go through. You haven't been charged.";
+    }
     $('buyBtn').disabled = false;
   });
   $('notNowBtn').addEventListener('click', () => {
@@ -81,7 +86,7 @@
   });
   async function restore(note) {
     const ok = await Cozy.store.restore().catch(() => false);
-    note.textContent = ok ? 'Restored. Everything is unlocked.' : 'No earlier purchase found for this Apple ID.';
+    note.textContent = ok ? 'Restored. Everything is unlocked.' : 'No earlier purchase found for this Apple Account.';
     renderTiles(); renderSettings();
   }
   $('restoreBtn').addEventListener('click', () => restore($('pwNote')));
@@ -100,6 +105,8 @@
 
   // ---------- Start ----------
   renderTiles();
+  // In the app: today's price in the player's currency, and whether they own the unlock.
+  Cozy.store.load().then(() => { $('buyLabel').textContent = `UNLOCK FOR ${Cozy.store.price}`; renderTiles(); });
   function fromHash() {
     const m = /^#paywall=(.*)$/.exec(location.hash);
     if (!m) return;

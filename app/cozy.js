@@ -21,9 +21,14 @@
  *   - opens the paywall and the home screen
  *   - turns each game's "More games" menu button into a way back home
  *
- * The purchase itself goes through `Cozy.store`, which is a stand-in for now
- * (a test unlock saved on this device). The App Store version replaces it with
- * RevenueCat; nothing else changes.
+ * The purchase goes through `Cozy.store`. In the iPhone app it is Apple's
+ * App Store (StoreKit, through the @capgo/native-purchases plugin), product
+ * `productId` in games.json. In a browser it is a test stand-in that saves
+ * the unlock on this device and costs nothing.
+ *
+ * Haptics: the games ask for vibration through navigator.vibrate, which iPhones
+ * don't have. In the app this file supplies it and plays each pattern on the
+ * iPhone's own haptics (@capacitor/haptics), so the games need no changes.
  */
 (() => {
   'use strict';
@@ -36,6 +41,11 @@
     get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
+
+  // Native plugins, present only inside the iPhone app.
+  const cap = window.Capacitor;
+  const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+  const plugin = (name) => (native ? (cap.Plugins && cap.Plugins[name]) || (cap.registerPlugin && cap.registerPlugin(name)) || null : null);
 
   const FREE_MODES = ['daily'];          // always free
   const FREE_TIERS = ['easy'];           // practice tiers that are free
@@ -89,16 +99,105 @@
       location.href = base + `index.html#paywall=${parts.join(':')}`;
     },
 
-    // ---- The store (stand-in until RevenueCat is wired up) ----
-    store: {
+    // ---- The store ----
+    store: native ? appStore() : testStore(),
+  };
+  window.Cozy = Cozy;
+
+  // ---------- The App Store (iPhone app) ----------
+  // One non-consumable product. Owning it is checked with Apple at each launch
+  // of the home screen, so a refund, a new phone or Family Sharing all come out right.
+  function appStore() {
+    const IAP = plugin('NativePurchases');
+    const id = config.productId;
+    const owns = async () => {
+      const { purchases } = await IAP.getPurchases({ onlyCurrentEntitlements: true });
+      return purchases.some((t) => t.productIdentifier === id && !t.revocationDate);
+    };
+    const s = {
+      price: store.get('price', '$5.99'),
+      test: false,
+      // Price in the player's own currency, and whether they already own it.
+      async load() {
+        if (!IAP || !id) return;
+        try {
+          const { products } = await IAP.getProducts({ productIdentifiers: [id], productType: 'inapp' });
+          if (products[0] && products[0].priceString) { s.price = products[0].priceString; store.set('price', s.price); }
+        } catch { /* offline: keep the last price we saw */ }
+        try { store.set('unlocked', await owns()); } catch { /* offline: keep what we knew */ }
+      },
+      // true when bought, false when the player cancelled. Throws on other failures,
+      // with error.pending when a parent has to approve it first (Ask to Buy).
+      async purchase() {
+        try {
+          await IAP.purchaseProduct({ productIdentifier: id, productType: 'inapp', quantity: 1 });
+        } catch (e) {
+          const msg = String((e && e.message) || e);
+          if (/cancel/i.test(msg)) return false;
+          if (/pending/i.test(msg)) { const err = new Error(msg); err.pending = true; throw err; }
+          throw e;
+        }
+        store.set('unlocked', true);
+        return true;
+      },
+      async restore() {
+        await IAP.restorePurchases();
+        const ok = await owns();
+        store.set('unlocked', ok);
+        return ok;
+      },
+      reset() {},
+    };
+    return s;
+  }
+
+  // ---------- Test stand-in (browser) ----------
+  function testStore() {
+    return {
       price: '$5.99',
       test: true,
+      async load() {},
       async purchase() { store.set('unlocked', true); return true; },
       async restore() { return store.get('unlocked', false) === true; },
       reset() { store.set('unlocked', false); },
-    },
-  };
-  window.Cozy = Cozy;
+    };
+  }
+
+  // ---------- Haptics ----------
+  // navigator.vibrate(ms) or (pattern): on for ms, off for ms, ... Each "on"
+  // becomes one tap of the iPhone's haptics: short ones light, long ones firm.
+  const Haptics = plugin('Haptics');
+  if (Haptics) {
+    const tap = (ms) => {
+      const style = ms >= 20 ? 'HEAVY' : ms >= 13 ? 'MEDIUM' : 'LIGHT';
+      Haptics.impact({ style }).catch(() => {});
+    };
+    try {
+      navigator.vibrate = (pattern) => {
+        const list = Array.isArray(pattern) ? pattern : [pattern];
+        let at = 0;
+        list.forEach((ms, i) => {
+          ms = Number(ms) || 0;
+          if (i % 2 === 0 && ms > 0) setTimeout(() => tap(ms), at);
+          at += ms;
+        });
+        return true;
+      };
+    } catch { /* read-only: no haptics */ }
+  }
+
+  // ---------- Opening a game in a given mode ----------
+  // games/<id>/index.html?mode=daily sets the game's own saved mode before it
+  // starts, using the key games.json gives for that game ("daily": [key, value]).
+  if (game) {
+    const want = new URLSearchParams(location.search).get('mode');
+    const g = info(game);
+    if (want && g && g.modes && g.modes[want]) {
+      const [k, v] = g.modes[want];
+      try { localStorage.setItem(k, v); } catch { /* private mode */ }
+      history.replaceState(null, '', location.pathname);
+    }
+  }
 
   // The app has no service worker (the files are already on the device), so a
   // game's web-only registration quietly does nothing.
