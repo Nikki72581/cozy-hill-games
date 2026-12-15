@@ -34,7 +34,9 @@
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+/* The app turns off page scrolling (capacitor.config.json) so the games don't
+   bounce, so the home screen scrolls inside its own box instead. */
+html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: var(--ink);
@@ -49,8 +51,10 @@ a { color: inherit; }
 .home {
   max-width: 560px; margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 18px);
-  min-height: 100vh; display: flex; flex-direction: column; gap: 16px;
+  height: 100vh; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+  display: flex; flex-direction: column; gap: 16px;
 }
+.home > * { flex-shrink: 0; }
 .top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
 h1 { margin: 0; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; line-height: 1.05; }
 .eyebrow { margin: 4px 0 0; font-size: 11px; letter-spacing: 0.2em; font-weight: 700; color: var(--muted); }
