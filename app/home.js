@@ -43,8 +43,15 @@
   function openPaywall(origin) {
     from = origin;
     const g = origin && config.games.find((x) => x.id === origin.game);
-    $('pwWhere').textContent = g ? `${g.name.toUpperCase()} · LEVEL ${origin.level}` : 'COZY HILL GAMES';
-    $('pwCheer').textContent = g ? "You've played every free level. Lovely work." : 'Everything, for one small price.';
+    const where = !g ? 'COZY HILL GAMES'
+      : origin.mode === 'practice' ? `${g.name} · ${origin.tier} practice`
+      : origin.mode === 'zen' ? `${g.name} · zen level ${origin.level}`
+      : origin.mode === 'journey' ? `${g.name} · scene ${origin.level}`
+      : `${g.name} · level ${origin.level}`;
+    $('pwWhere').textContent = where.toUpperCase();
+    $('pwCheer').textContent = !g ? 'Everything, for one small price.'
+      : origin.mode === 'practice' ? 'Easy practice is free. The harder tiers come with the full collection.'
+      : "You've played every free level. Lovely work.";
     $('pwIcons').innerHTML = config.games.map((x) => `<img src="games/${esc(x.id)}/icons/icon.svg" alt="" />`).join('');
     $('pwNote').textContent = '';
     $('paywall').hidden = false;
@@ -94,8 +101,10 @@
   // ---------- Start ----------
   renderTiles();
   function fromHash() {
-    const m = /^#paywall=([^:]*):(\d+):?(.*)$/.exec(location.hash);
-    if (m) openPaywall({ game: decodeURIComponent(m[1]), level: Number(m[2]), mode: decodeURIComponent(m[3] || 'challenge') });
+    const m = /^#paywall=(.*)$/.exec(location.hash);
+    if (!m) return;
+    const [game = '', level = '0', mode = 'challenge', tier = ''] = m[1].split(':').map(decodeURIComponent);
+    openPaywall({ game, level: Number(level) || 0, mode, tier });
   }
   fromHash();
   window.addEventListener('hashchange', fromHash);

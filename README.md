@@ -27,15 +27,25 @@ Only the app's copy changes; the game repositories don't.
 - Makes `/icons/...` style addresses relative, since each game lives in its own folder.
 
 ## The bridge: what a game calls
-`window.Cozy` exists only inside the app, so a game always checks for it first:
+`window.Cozy` exists only inside the app, so a game always checks for it first. Each game calls it in two places:
 
 ```js
-// Before starting a level (levels count from 1; the daily puzzle is always free)
-if (window.Cozy && !Cozy.canPlay(level, mode)) { Cozy.showPaywall(level, mode); return; }
+// As play is about to start (the menu closes, or the next level loads).
+// Opens the paywall and returns false for a level that isn't free.
+if (window.Cozy && !Cozy.gate(level, mode, tier)) return;
 
 // When a level is finished, for the home screen's progress
-if (window.Cozy) Cozy.levelDone(level, { mode, stars });
+if (window.Cozy) Cozy.levelDone(level, { mode });
 ```
+
+### What's free
+| Mode | Free |
+|---|---|
+| Challenge, Zen, Sandfall's Journey | The first 20 levels (scenes), set by `freeLevels` in `games.json` |
+| Daily | Always |
+| Practice | The Easy tier |
+
+Levels count from 1. The check happens only as play starts, so a player who is past the free levels can still open the game, use its menu, and switch to the daily puzzle or easy practice.
 
 ## Run it in a browser
 ```
@@ -70,8 +80,8 @@ In Xcode:
 3. For the icon: open **App > Assets > AppIcon** and drop in `resources/icon-1024.png`.
 
 ## Still to do
-- [ ] Each game checks `Cozy.canPlay` before a level and calls `Cozy.levelDone` after one
-- [ ] Decide what's free in the Zen and Practice modes (Challenge: first 20 levels; Daily: always free)
+- [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
+- [x] What's free in each mode (table above)
 - [ ] Kindred's daily card on the home screen opens straight into the daily deck
 - [ ] RevenueCat and the App Store product "Unlock everything"
 - [ ] Haptics, iCloud progress sync, Game Center

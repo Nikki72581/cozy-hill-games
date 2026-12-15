@@ -2,10 +2,17 @@
  *
  * Loaded by the home screen and, inside the app, by every game before the
  * game's own scripts (scripts/build.mjs adds it). It is not part of the games'
- * web versions, so a game always checks for it first:
+ * web versions, so a game always checks for it first. A game calls it in two
+ * places: as play is about to start (the menu closes, or the next level
+ * loads), and when a level is finished:
  *
- *   if (window.Cozy && !Cozy.canPlay(level)) { Cozy.showPaywall(level); return; }
- *   if (window.Cozy) Cozy.levelDone(level);
+ *   if (window.Cozy && !Cozy.gate(level, mode, tier)) return;   // opens the paywall
+ *   if (window.Cozy) Cozy.levelDone(level, { mode });
+ *
+ * What's free (agreed Dec 2026)
+ *   challenge, zen, journey   the first `freeLevels` levels (games.json; 20)
+ *   daily                     always
+ *   practice                  the easiest tier ("easy") only
  *
  * What it does
  *   - knows how many levels of each game are free (cozy-config.js, from games.json)
@@ -30,8 +37,9 @@
     set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
 
-  // Modes that are always free, whatever the level.
-  const FREE_MODES = ['daily'];
+  const FREE_MODES = ['daily'];          // always free
+  const FREE_TIERS = ['easy'];           // practice tiers that are free
+  const PROGRESS_MODES = ['challenge', 'journey']; // what the home screen tile counts
 
   const info = (id) => config.games.find((g) => g.id === id) || null;
   const freeLevels = (id = game) => {
@@ -48,15 +56,22 @@
     isUnlocked: () => store.get('unlocked', false) === true,
 
     // Can this level be played? Levels count from 1.
-    canPlay(level, mode = 'challenge', id = game) {
+    canPlay(level, mode = 'challenge', tier = '', id = game) {
       if (FREE_MODES.includes(mode) || Cozy.isUnlocked()) return true;
+      if (mode === 'practice') return FREE_TIERS.includes(tier);
       return !(Number(level) > freeLevels(id));
+    },
+    // As play is about to start: true to go ahead, or false after opening the paywall.
+    gate(level, mode = 'challenge', tier = '') {
+      if (Cozy.canPlay(level, mode, tier)) return true;
+      Cozy.showPaywall(level, mode, tier);
+      return false;
     },
     freeLevels,
 
     // ---- Progress, for the home screen ----
     levelDone(level, { mode = 'challenge', stars = 0 } = {}, id = game) {
-      if (!id || FREE_MODES.includes(mode)) return;
+      if (!id || !PROGRESS_MODES.includes(mode)) return;
       const all = store.get('progress', {});
       const p = all[id] || { level: 0, stars: 0 };
       p.level = Math.max(p.level, Number(level) || 0);
@@ -69,8 +84,9 @@
     // ---- Moving between screens ----
     home() { location.href = base + 'index.html'; },
     play(id) { location.href = base + `games/${id}/index.html`; },
-    showPaywall(level, mode = 'challenge', id = game) {
-      location.href = base + `index.html#paywall=${encodeURIComponent(id || '')}:${Number(level) || 0}:${encodeURIComponent(mode)}`;
+    showPaywall(level, mode = 'challenge', tier = '', id = game) {
+      const parts = [id || '', Number(level) || 0, mode, tier].map((x) => encodeURIComponent(x));
+      location.href = base + `index.html#paywall=${parts.join(':')}`;
     },
 
     // ---- The store (stand-in until RevenueCat is wired up) ----
