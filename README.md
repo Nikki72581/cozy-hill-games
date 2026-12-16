@@ -115,6 +115,6 @@ In Xcode:
 - [x] In-app purchase "Unlock everything" (StoreKit, local testing)
 - [ ] Create the product in App Store Connect once the membership is active
 - [x] Haptics
-- [ ] iCloud progress sync, Game Center
+- [ ] Progress sync with player accounts (#24, #25), Game Center
 - [x] Privacy page contact email (`app/privacy.html`)
 - [x] Release builds from fixed versions of each game
