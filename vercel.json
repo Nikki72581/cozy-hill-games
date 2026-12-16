@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "npm run build:design-preview",
+  "outputDirectory": "www"
+}

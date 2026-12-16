@@ -1,0 +1,52 @@
+{
+  "freeLevels": 20,
+  "games": [
+    {
+      "id": "sandfall",
+      "name": "Sandfall",
+      "tagline": "Let the colors settle",
+      "repo": "Nikki72581/sandfall",
+      "build": "static",
+      "release": "dc3238e3c75937d9d34a7803a099ab341677d172"
+    },
+    {
+      "id": "untangle",
+      "name": "Untangle",
+      "tagline": "Free every arrow",
+      "repo": "Nikki72581/untangle",
+      "build": "vite",
+      "release": "9e0c8f0f5311ef8bb3dc830e97f3fa80af5940a5"
+    },
+    {
+      "id": "pour",
+      "name": "Pour",
+      "tagline": "Sort the colors, bottle by bottle",
+      "repo": "Nikki72581/pour",
+      "build": "static",
+      "release": "ab8af0346313e0db4370963b82e7c99759adda5e"
+    },
+    {
+      "id": "kindred",
+      "name": "Kindred",
+      "tagline": "Gather the words that belong",
+      "repo": "Nikki72581/kindred",
+      "build": "static",
+      "modes": {
+        "daily": [
+          "kindred.mode",
+          "\"daily\""
+        ]
+      },
+      "release": "ea830148d231d9bfd486d29b8cfe4fe413ce46c1"
+    },
+    {
+      "id": "spheresweeper",
+      "name": "Spheresweeper",
+      "tagline": "Clear the sphere, cell by cell",
+      "repo": "Nikki72581/spheresweeper",
+      "build": "vite",
+      "release": "2cccee5c3b108bc1546c0b48c2c6cee6305e888f"
+    }
+  ],
+  "productId": "com.cozyhillgames.app.unlock"
+}

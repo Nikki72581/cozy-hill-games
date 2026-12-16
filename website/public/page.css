@@ -176,3 +176,9 @@ footer a:focus-visible{outline-color:#b8ddce}
 .daily-section{grid-template-columns:1fr;gap:24px}.daily-art{min-height:0}.daily-art svg{min-height:0}.daily-copy h2{max-width:20ch}
 }
 @media(max-width:380px){.site-header .brand{font-size:12px}.site-header nav a{font-size:11px}.principle{padding:14px}.principle h3{font-size:16px}.principle p{font-size:12px}.game h3{font-size:15px}}
+
+/* Launch polish: honest availability copy rather than inactive store buttons; no narrow-screen title collisions. */
+.store-availability{font-size:13px;line-height:1.65;color:var(--soft);max-width:20ch}.store-availability strong{font-weight:650;color:var(--ink)}
+.game h3{overflow-wrap:anywhere}.game-copy{min-width:0}
+@media(max-width:720px){.store-availability{grid-column:1/-1;max-width:none}}
+@media(max-width:400px){.games{grid-template-columns:1fr}.game{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:stretch}.game-art{aspect-ratio:auto;min-height:100%}.game img{object-fit:cover}.game-copy{padding:13px;gap:6px}.game h3{font-size:17px}.play{margin-top:auto;min-height:44px}}

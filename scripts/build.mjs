@@ -22,9 +22,10 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const offline = process.argv.includes('--offline');
-const release = process.argv.includes('--release');
+const preview = process.argv.includes('--design-preview');
+const release = process.argv.includes('--release') || preview;
 if (offline && release) throw new Error('Use --offline or --release, not both');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'games.json'), 'utf8'));
+const config = JSON.parse(fs.readFileSync(path.join(root, preview ? 'games.design-preview.json' : 'games.json'), 'utf8'));
 const src = path.join(root, '.games-src');
 const www = path.join(root, 'www');
 if (release) {
@@ -117,4 +118,4 @@ for (const g of config.games) {
   fs.writeFileSync(page, html);
   console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
 }
-console.log(release ? 'Built www/ from the release versions in games.json' : 'Built www/');
+console.log(preview ? 'Built www/ from the isolated design preview revisions' : release ? 'Built www/ from the release versions in games.json' : 'Built www/');

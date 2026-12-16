@@ -149,3 +149,35 @@ h1 { margin: 0; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; line-
 .prose { gap: 0; font-size: 18px; line-height: 1.45; }
 .prose h1 { letter-spacing: 0.04em; margin: 10px 0; }
 .prose a { color: var(--muted); }
+
+/* Cozy Hill modern atmospheric collection */
+@font-face{font-family:"Cozy Manrope";src:url("./fonts/ManropeVariable.ttf") format("truetype");font-style:normal;font-weight:200 800;font-display:swap}
+:root{--paper:#f1f5f2;--paper-2:#e1e9e8;--face:#f8faf7;--ink:#20343c;--muted:#455e66;--soft:#455e66;--line:#b7c9c9;--btn-line:#9eb5b6;--bar:#c7d6d5;--dark:#285b53;--dark-ink:#fffdf7;--shadow:rgba(28,63,67,.09)}
+@media(prefers-color-scheme:dark){:root{--paper:#142c35;--paper-2:#101d29;--face:#223d49;--ink:#f3eee5;--muted:#bdcfd0;--soft:#bdcfd0;--line:#3c5963;--btn-line:#53717a;--bar:#35505a;--dark:#b8ddce;--dark-ink:#142c35;--shadow:rgba(0,0,0,.25)}}
+body{font-family:"Cozy Manrope",system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0%,rgba(134,184,174,.12),transparent 55%),linear-gradient(160deg,var(--paper),var(--paper-2))}
+.home{gap:18px}
+h1{font-size:30px;letter-spacing:-.045em;font-weight:650}
+.eyebrow,.today-text .eyebrow,.sheet .eyebrow,.footnote{font-size:12px;letter-spacing:0;font-weight:500}
+.round{border-width:1px}
+.welcome{position:relative;overflow:hidden;border-radius:18px;min-height:180px;isolation:isolate;background:#142c35;color:#f3eee5;display:flex;align-items:flex-end;padding:20px}
+.welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.welcome::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,34,.86),rgba(11,29,34,.18));z-index:-1}
+.welcome p{margin:0 0 5px;font-size:12px;color:#b8ddce}
+.welcome h2{font-size:25px;letter-spacing:-.04em;line-height:1.15;margin:0 0 5px;font-weight:650}
+.welcome span{font-size:12px;color:#e1e9e8}
+.section-title{font-size:18px;letter-spacing:-.025em;font-weight:650;margin:0}
+.today,.tile{border-radius:14px;box-shadow:0 0 0 1px var(--line),0 6px 18px var(--shadow)}
+.today-text b,.tile b{font-weight:650;letter-spacing:-.025em;font-size:17px}
+.today-text i{font-style:normal;font-size:12px}
+.pill,.big,.tile.unlock .pill{border-radius:10px;letter-spacing:0;font-weight:600}
+.tile{padding:10px;gap:8px;overflow:hidden}
+.tile img.tile-art{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;box-shadow:none}
+.tagline{font-size:12px;line-height:1.4}
+.meter .count{font-weight:550}
+.tile.unlock{padding:15px}
+.sheet h2{font-size:28px;letter-spacing:-.035em;font-weight:650}
+.pw-lead,.pw-list li,.set-status,.pw-links,.set-note,.pw-note{font-size:14px;line-height:1.5}
+.pw-cheer,.pw-note{font-style:normal}
+.big small{letter-spacing:0;font-weight:500}
+button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tile,.sheet,.veil{animation:none;transition:none}}
