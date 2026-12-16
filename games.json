@@ -15,7 +15,7 @@
       "tagline": "Free every arrow",
       "repo": "Nikki72581/untangle",
       "build": "vite",
-      "release": "bb1f8527f79e73db81322c1e5c3c99dbd1420765"
+      "release": "3af39e1cfc63f7631e4c5fa48e1097d15496b1c2"
     },
     {
       "id": "pour",
@@ -37,7 +37,7 @@
           "\"daily\""
         ]
       },
-      "release": "678820105575be3cd1c5d6fcab084f1a45b8c64f"
+      "release": "e2fe857e7881e161e8fc4dee834684926fdd2ae4"
     },
     {
       "id": "spheresweeper",
@@ -45,7 +45,7 @@
       "tagline": "Clear the sphere, cell by cell",
       "repo": "Nikki72581/spheresweeper",
       "build": "vite",
-      "release": "d5dec63905ef6bb993e6ba21d9e4655bdc396188"
+      "release": "8a864506a1c7a7ac8b16ac0a0a7b642cd9797ec9"
     }
   ],
   "productId": "com.cozyhillgames.app.unlock"
