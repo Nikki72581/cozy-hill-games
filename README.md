@@ -106,7 +106,10 @@ npm run ios          # builds, copies into the iOS project, opens Xcode
 In Xcode:
 1. Select **App** in the left sidebar, then **Signing & Capabilities**, and choose your team (your Apple Developer account).
 2. Plug in your iPhone (or pick a simulator) at the top, and press **Run** (▶).
-3. The icon is put into Xcode for you by `npm run ios` (from `resources/icon-1024.png`).
+3. The icon and the launch screen are put into Xcode for you by `npm run ios` (from `resources/`).
+
+### Light and dark
+The home screen, paywall, settings and launch screen follow the phone's light or dark setting, including when it changes while the app is open. The colors are in `app/style.css`. `capacitor.config.json` has no `backgroundColor` on purpose: it takes only one fixed color, which would flash light between screens in dark mode. Each game also follows the phone unless the player picks light or dark in that game.
 
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
