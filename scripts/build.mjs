@@ -80,6 +80,9 @@ for (const f of ['index.html', 'privacy.html']) {
 for (const g of config.games) {
   const dir = path.join(src, g.id);
   // 2. Fetch
+  // Vercel's build cache can bring back a game's node_modules without the game,
+  // and git won't clone into a folder that has anything in it.
+  if (!offline && !fs.existsSync(path.join(dir, '.git'))) fs.rmSync(path.join(dir, 'node_modules'), { recursive: true, force: true });
   if (release) {
     if (!fs.existsSync(path.join(dir, '.git'))) run(`git clone --depth 1 https://github.com/${g.repo} ${g.id}`, src);
     // Exactly the recorded commit, with nothing left over from earlier builds.

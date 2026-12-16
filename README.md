@@ -1,6 +1,6 @@
 # Cozy Hill Games
 
-A collection of ad-free relaxing games in one iPhone and iPad app: Sandfall, Untangle, Pour, Kindred and Spheresweeper.
+A collection of ad-free relaxing games in one iPhone and iPad app: Untangle, Spheresweeper, Sandfall, Pour and Kindred.
 
 Every game is free to play up to a set number of levels. One purchase, **Unlock everything**, opens every level of every game, including games added later. It is a lifetime unlock: $3.99, paid once.
 
@@ -106,12 +106,15 @@ npm run ios          # builds, copies into the iOS project, opens Xcode
 In Xcode:
 1. Select **App** in the left sidebar, then **Signing & Capabilities**, and choose your team (your Apple Developer account).
 2. Plug in your iPhone (or pick a simulator) at the top, and press **Run** (▶).
-3. The icon is put into Xcode for you by `npm run ios` (from `resources/icon-1024.png`).
+3. The icon and the launch screen are put into Xcode for you by `npm run ios` (from `resources/`).
+
+### Light and dark
+The home screen, paywall, settings and launch screen follow the phone's light or dark setting, including when it changes while the app is open. The colors are in `app/style.css`. `capacitor.config.json` has no `backgroundColor` on purpose: it takes only one fixed color, which would flash light between screens in dark mode. Each game also follows the phone unless the player picks light or dark in that game.
 
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
 - [x] What's free in each mode (table above)
-- [x] Kindred's daily card on the home screen opens straight into the daily deck
+- [x] Untangle's daily card on the home screen opens straight into the daily puzzle
 - [x] In-app purchase "Unlock everything" (StoreKit, local testing)
 - [ ] Create the product in App Store Connect once the membership is active
 - [x] Haptics

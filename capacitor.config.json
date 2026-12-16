@@ -2,10 +2,8 @@
   "appId": "com.cozyhillgames.app",
   "appName": "Cozy Hill",
   "webDir": "www",
-  "backgroundColor": "#f8f1e7",
   "ios": {
     "contentInset": "never",
-    "scrollEnabled": false,
-    "backgroundColor": "#f8f1e7"
+    "scrollEnabled": false
   }
 }
