@@ -1,6 +1,6 @@
 # Cozy Hill Games
 
-A collection of ad-free relaxing games in one iPhone and iPad app: Sandfall, Untangle, Pour, Kindred and Spheresweeper.
+A collection of ad-free relaxing games in one iPhone and iPad app: Untangle, Spheresweeper, Sandfall, Pour and Kindred.
 
 Every game is free to play up to a set number of levels. One purchase, **Unlock everything**, opens every level of every game, including games added later. It is a lifetime unlock: $3.99, paid once.
 
@@ -111,7 +111,7 @@ In Xcode:
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
 - [x] What's free in each mode (table above)
-- [x] Kindred's daily card on the home screen opens straight into the daily deck
+- [x] Untangle's daily card on the home screen opens straight into the daily puzzle
 - [x] In-app purchase "Unlock everything" (StoreKit, local testing)
 - [ ] Create the product in App Store Connect once the membership is active
 - [x] Haptics
