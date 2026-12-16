@@ -16,6 +16,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `scripts/build.mjs` | Fetches each game, builds it if it needs building, and puts it all in `www/` |
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
 | `resources/icon-1024.png` | The App Store icon |
+| `website/` | The cozyhillgames.com home, privacy and support pages (Vercel project `cozy-hill-website`, Root Directory `website`). Not part of the app |
 
 `www/` and `.games-src/` are made by the build and not saved in git.
 
