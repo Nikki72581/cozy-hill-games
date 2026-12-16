@@ -5,9 +5,9 @@
   const { config } = Cozy;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
-  $('todayDate').textContent = `TODAY · ${today}`;
-  $('buyLabel').textContent = `UNLOCK FOR ${Cozy.store.price}`;
+  const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  $('todayDate').textContent = `Today · ${today}`;
+  $('buyLabel').textContent = `Unlock for ${Cozy.store.price}`;
 
   // ---------- Tiles ----------
   function renderTiles() {
@@ -18,10 +18,10 @@
       const label = unlocked ? (p.level ? `Level ${p.level}` : 'Start') : `${Math.min(p.level, free)} / ${free}`;
       const pct = unlocked ? 100 : Math.min(100, Math.round((Math.min(p.level, free) / free) * 100));
       return `<a class="tile" href="games/${esc(g.id)}/index.html">
-        <img src="games/${esc(g.id)}/icons/icon.svg" alt="" />
+        <img class="tile-art" src="art/${esc(g.id)}.svg" alt="" />
         <b>${esc(g.name)}</b>
         <span class="tagline">${esc(g.tagline)}</span>
-        <span class="meter"><span class="bar"><span style="width:${pct}%"></span></span><span class="count">${esc(label)}</span></span>
+        <span class="meter">${unlocked ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}<span class="count">${esc(label)}</span></span>
       </a>`;
     });
     if (!unlocked) {
@@ -29,7 +29,7 @@
         <span class="chips" aria-hidden="true"><span style="background:#7eaea3"></span><span style="background:#eba65d"></span><span style="background:#a497c0"></span><span style="background:#d16942"></span><span style="background:#87a0b3"></span></span>
         <b>Unlock everything</b>
         <span class="tagline">Every level of every game, and the games still to come</span>
-        <span class="pill">${esc(Cozy.store.price)} · ONCE</span>
+        <span class="pill">${esc(Cozy.store.price)} · once</span>
       </button>`);
     }
     $('tiles').innerHTML = tiles.join('');
@@ -43,12 +43,12 @@
   function openPaywall(origin) {
     from = origin;
     const g = origin && config.games.find((x) => x.id === origin.game);
-    const where = !g ? 'COZY HILL GAMES'
+    const where = !g ? 'Cozy Hill Games'
       : origin.mode === 'practice' ? `${g.name} · ${origin.tier} practice`
       : origin.mode === 'zen' ? `${g.name} · zen level ${origin.level}`
       : origin.mode === 'journey' ? `${g.name} · scene ${origin.level}`
       : `${g.name} · level ${origin.level}`;
-    $('pwWhere').textContent = where.toUpperCase();
+    $('pwWhere').textContent = where;
     $('pwCheer').textContent = !g ? 'Everything, for one small price.'
       : origin.mode === 'practice' ? 'Easy practice is free. The harder tiers come with the full collection.'
       : "You've played every free level. Lovely work.";
@@ -106,7 +106,7 @@
   // ---------- Start ----------
   renderTiles();
   // In the app: today's price in the player's currency, and whether they own the unlock.
-  Cozy.store.load().then(() => { $('buyLabel').textContent = `UNLOCK FOR ${Cozy.store.price}`; renderTiles(); });
+  Cozy.store.load().then(() => { $('buyLabel').textContent = `Unlock for ${Cozy.store.price}`; renderTiles(); });
   function fromHash() {
     const m = /^#paywall=(.*)$/.exec(location.hash);
     if (!m) return;
