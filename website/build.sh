@@ -8,11 +8,11 @@ curl -fsSLo untangle.svg $U/icon.svg
 curl -fsSLo cozy-hill.svg $C/app/icons/icon.svg
 curl -fsSLo icon-180.png $C/app/icons/icon-180.png
 curl -fsSLo icon-1024.png $C/resources/icon-1024.png
-# Count visits with Vercel Web Analytics
+# Analytics and footer links are now present in the source HTML.
+# Verify that the build preserved these required elements.
 cd ..
-sed -i 's#</head>#<script defer src="/_vercel/insights/script.js"></script>\n</head>#' index.html
 grep -q '_vercel/insights/script.js' index.html
-# The home page's footer gets its Privacy and Support links here.
-sed -i 's#<p>© 2026 Cozy Hill Games</p></div></footer>#<p>© 2026 Cozy Hill Games</p><nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/support">Support</a></nav></div></footer>#; s#^footer img{width:48px;border-radius:12px}$#&footer div{flex-wrap:wrap}footer nav{display:flex;gap:20px;margin-left:auto}footer nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}#' index.html
 grep -q 'href="/support"' index.html
-grep -q 'footer nav a{' index.html
+grep -q 'href="/privacy"' index.html
+test -s fonts/ManropeVariable.ttf
+for n in sandfall untangle pour kindred spheresweeper; do test -s art/$n.svg; done
