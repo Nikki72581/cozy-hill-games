@@ -114,6 +114,16 @@
       const { purchases } = await IAP.getPurchases({ onlyCurrentEntitlements: true });
       return purchases.some((t) => t.productIdentifier === id && !t.revocationDate);
     };
+    // Each change to the unlock counts up, so a slow check that began before a
+    // purchase can't finish after it and lock everything again.
+    let changes = 0;
+    const setUnlocked = (v) => { changes++; store.set('unlocked', v); };
+    // Asks Apple again. Returns whether they own it, or false if Apple can't say.
+    const recheck = async () => {
+      if (!(await owns().catch(() => false))) return false;
+      setUnlocked(true);
+      return true;
+    };
     const s = {
       price: store.get('price', '$3.99'),
       test: false,
@@ -124,27 +134,42 @@
           const { products } = await IAP.getProducts({ productIdentifiers: [id], productType: 'inapp' });
           if (products[0] && products[0].priceString) { s.price = products[0].priceString; store.set('price', s.price); }
         } catch { /* offline: keep the last price we saw */ }
-        try { store.set('unlocked', await owns()); } catch { /* offline: keep what we knew */ }
+        const before = changes;
+        try { const ok = await owns(); if (before === changes) setUnlocked(ok); } catch { /* offline: keep what we knew */ }
       },
-      // true when bought, false when the player cancelled. Throws on other failures,
-      // with error.pending when a parent has to approve it first (Ask to Buy).
+      // Calls back when a purchase comes through later, outside purchase() below:
+      // a parent approves it, or Apple finishes it after a sign-in.
+      onUnlocked(callback) {
+        if (!IAP || !IAP.addListener) return;
+        IAP.addListener('transactionUpdated', async (t) => {
+          if (t && t.productIdentifier === id && (await recheck())) callback();
+        });
+      },
+      // true when bought, false when it wasn't completed. Apple reports "cancelled"
+      // both when the player cancels and when its own sign-in fails, so this asks
+      // Apple what they own before giving up. Throws on other failures, with
+      // error.pending when a parent has to approve it first (Ask to Buy).
       async purchase() {
         try {
           await IAP.purchaseProduct({ productIdentifier: id, productType: 'inapp', quantity: 1 });
         } catch (e) {
           const msg = String((e && e.message) || e);
+          if (await recheck()) return true;
           if (/cancel/i.test(msg)) return false;
           if (/pending/i.test(msg)) { const err = new Error(msg); err.pending = true; throw err; }
           throw e;
         }
-        store.set('unlocked', true);
+        setUnlocked(true);
         return true;
       },
+      // true or false for whether they own it. Throws if Apple couldn't be asked.
       async restore() {
-        await IAP.restorePurchases();
-        const ok = await owns();
-        store.set('unlocked', ok);
-        return ok;
+        let failed = null;
+        try { await IAP.restorePurchases(); } catch (e) { failed = e; }
+        if (await recheck()) return true;
+        if (failed) throw failed;
+        setUnlocked(false);
+        return false;
       },
       reset() {},
     };
@@ -157,6 +182,7 @@
       price: '$3.99',
       test: true,
       async load() {},
+      onUnlocked() {},
       async purchase() { store.set('unlocked', true); return true; },
       async restore() { return store.get('unlocked', false) === true; },
       reset() { store.set('unlocked', false); },
