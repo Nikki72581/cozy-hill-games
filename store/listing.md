@@ -1,0 +1,78 @@
+# App Store listing
+
+Draft text for App Store Connect (#23). Change anything here first, then paste it in.
+
+| Field | Text | Limit |
+|---|---|---|
+| Name | Cozy Hill Games | 30 |
+| Subtitle | Calm puzzles, no ads | 30 |
+| Keywords | `relaxing,brain,logic,arrow,color sort,sand,word solitaire,offline,daily,zen,quiet,minesweeper` | 100 |
+| Primary category | Games: Puzzle, Casual | |
+| Support URL | https://cozyhillgames.com/support | |
+| Marketing URL | https://cozyhillgames.com | |
+| Privacy policy URL | https://cozyhillgames.com/privacy | |
+| Copyright | 2026, then the name on the developer account | |
+
+## Promotional text (170)
+Five quiet puzzle games in one place. No ads, no account, no hurry. Play a new daily puzzle, or pick up right where you left off.
+
+## Description (4000)
+Little games for a quieter world.
+
+Cozy Hill is five calm puzzle games in one app. There are no ads and no account, and everything plays offline.
+
+UNTANGLE
+Turn the cube and slide each arrow free. Find the one with a clear path, and the tangle slowly opens up.
+
+SPHERESWEEPER
+A turning world of hexagons and hidden mines. Every board can be solved by logic, so you never have to guess.
+
+SANDFALL
+Send the right carts and watch a landscape of colored sand pour away, grain by grain.
+
+POUR
+Sort the colors, bottle by bottle, until each one holds a single color.
+
+KINDRED
+A gentle word solitaire. Gather the words that belong together.
+
+PLAY YOUR WAY
+• A daily puzzle in every game
+• Practice at the level you like
+• Hints and undo when you want them
+• Light and dark themes
+
+FREE TO PLAY
+The first 20 levels of every game are free. Daily puzzles and Easy practice are always free.
+
+UNLOCK EVERYTHING
+One in-app purchase opens every level of every game, including games we add later. You pay once, there is no subscription, and it works with Family Sharing.
+
+## In-app purchase
+| Field | Text | Limit |
+|---|---|---|
+| Type | Non-Consumable | |
+| Reference name | Unlock everything | 64 |
+| Product ID | `com.cozyhillgames.app.unlock` | |
+| Display name | Unlock everything | 30 |
+| Description | Every level, every game, and all new games. | 45 |
+| Price | $3.99 (US) | |
+| Family Sharing | On. Apple doesn't let this be turned off later | |
+
+The first in-app purchase has to be submitted together with the first version of the app.
+
+## App privacy
+**Data Not Collected**, for version 1.0. The app has no analytics, and the optional progress sync is not in it. Update this and the privacy page before accounts arrive in the app (#24).
+
+## Notes for App Review
+Cozy Hill Games is a collection of five original puzzle games that run entirely on the device. No sign-in is needed.
+
+To find the in-app purchase: open the app, scroll to the end of the home screen and tap "Unlock everything". It also appears when level 21 of any game is reached. "Restore purchases" is in that window and in Settings.
+
+The games work with no internet connection (try Airplane Mode) and use iPhone haptics.
+
+## Screenshots
+In `store/screenshots`, in upload order:
+- `iphone-medium` (1206 × 2622): required
+- `iphone-large` (1320 × 2868): recommended for the larger iPhones
+- `ipad-13` (2064 × 2752): required, because the app runs on iPad

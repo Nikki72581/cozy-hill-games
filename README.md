@@ -16,6 +16,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `scripts/build.mjs` | Fetches each game, builds it if it needs building, and puts it all in `www/` |
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
 | `resources/icon-1024.png` | The App Store icon |
+| `store/` | The App Store listing text and screenshots |
 | `website/` | The cozyhillgames.com home, privacy and support pages (Vercel project `cozy-hill-website`, Root Directory `website`). Not part of the app |
 
 `www/` and `.games-src/` are made by the build and not saved in git.
@@ -68,6 +69,16 @@ npm run pin -- untangle    # or only the games you name
 npm run ios:release        # builds those exact versions and opens Xcode
 ```
 `npm run pin` only changes `games.json`. Commit that change, so each release has a record of what went into it. `npm run build:release` makes the same build without opening Xcode.
+
+`npm run ios:release` also gives the Xcode project a new build number (the UTC time, so it always goes up), sets the version players see from `appVersion` in `games.json`, and answers Apple's encryption question. Raise `appVersion` for each App Store update.
+
+### Uploading to TestFlight or the App Store
+1. Run `npm run ios:release`.
+2. In Xcode, choose **Any iOS Device (arm64)** at the top, not your own phone.
+3. **Product › Archive**.
+4. In the window that opens: **Distribute App › App Store Connect**, then follow the steps to upload.
+
+The listing text, purchase details and screenshots are in `store/`.
 
 In the iPhone app the purchase is Apple's real in-app purchase (StoreKit, through `@capgo/native-purchases`), product `com.cozyhillgames.app.unlock` (non-consumable, Family Sharing on). Ownership is checked with Apple each time the home screen opens. In a browser it is a test stand-in that saves a flag on this device, and Settings has **Reset test purchase**.
 
