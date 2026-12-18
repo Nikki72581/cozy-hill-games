@@ -8,30 +8,32 @@
 }
 .collection .wrap { width: min(1400px, calc(100% - 2 * clamp(20px, 2.2vw, 48px))); max-width: 1400px; }
 .collection .site-header { background: transparent; color: var(--ink); border-bottom: 1px solid var(--line); }
-.collection .site-header .nav { min-height: 66px; border: 0; }
-.collection .brand { font-size: 14px; letter-spacing: .115em; text-transform: uppercase; font-weight: 750; }
+.collection .site-header .nav { min-height: 72px; border: 0; }
+.collection .brand { font-size: 19px; letter-spacing: -.04em; font-weight: 740; }
 .collection .brand img { width: 30px; height: 30px; border-radius: 7px; filter: none; }
 .collection .site-header nav { gap: clamp(15px, 3vw, 32px); }
 .collection .site-header nav a { color: var(--soft); font-size: 14px; font-weight: 550; }
 .collection .site-header nav a:hover, .collection .site-header nav a[aria-current] { color: var(--ink); }
 .collection .site-header nav a:hover { text-decoration: underline; }
 .collection .site-header a:focus-visible { outline-color: var(--action); }
-.collection .game-section { padding-block: 30px 48px; }
-.collection .section-heading { display: block; text-align: center; margin: 0 auto 32px; }
-.collection .section-heading h1 { font-size: clamp(40px, 4.5vw, 64px); line-height: 1.1; letter-spacing: -.055em; font-weight: 750; }
-.collection .section-heading p { max-width: 65ch; margin: 12px auto 0; font-size: 16px; color: var(--soft); line-height: 1.6; text-wrap: pretty; }
-.collection .games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.25vw, 20px); }
-.collection .game { display: flex; border-radius: 14px; border-color: var(--line); box-shadow: 0 4px 14px #354c4e0d; background: var(--face); }
+.collection .game-section { padding-block: clamp(36px, 4vw, 62px) clamp(48px, 5vw, 76px); }
+.collection .section-heading { display: block; text-align: center; margin: 0 auto clamp(28px, 3vw, 46px); }
+.collection .section-heading h1 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.1; letter-spacing: -.05em; font-weight: 680; }
+.collection .section-heading p { max-width: 65ch; margin: 10px auto 0; font-size: 16px; color: var(--soft); line-height: 1.6; text-wrap: pretty; }
+.collection .games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.45vw, 22px); }
+.collection .game { display: flex; border-radius: 14px; border-color: color-mix(in srgb, var(--line) 65%, transparent); box-shadow: 0 2px 4px #253d4205, 0 10px 26px #253d4209; background: var(--face); }
 .collection .game:hover { transform: translateY(-3px); box-shadow: 0 8px 18px #26292313; }
-.collection .game-art { aspect-ratio: 1.2; min-height: 0; background: var(--game-art, var(--art)); border-bottom: 1px solid var(--line); }
-.collection .game img { width: 100%; height: 100%; object-fit: contain; }
-.collection .game-copy { padding: clamp(14px, 1.65vw, 24px); gap: 10px; align-items: stretch; }
-.collection .game h3 { font-size: clamp(19px, 1.75vw, 26px); font-weight: 750; letter-spacing: -.045em; overflow-wrap: normal; }
-.collection .game-copy .game-description { color: var(--soft); font-size: 14px; line-height: 1.65; margin: 0; }
-.collection .game-copy .game-tag { align-self: flex-start; border: 1px solid transparent; background: var(--game-art); border-radius: 5px; padding: 3px 8px; margin: auto 0 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: var(--game-button); }
-.collection .play { justify-content: center; border: 0; border-radius: 8px; padding: 9px 12px; background: var(--game-button, var(--action)); color: #fff; min-height: 46px; font-size: 14px; margin: 0; font-weight: 700; }
-.collection .game:hover .play { opacity: .87; }
-.collection .collection-note { text-align: center; margin-top: 25px; color: var(--soft); font-size: 13px; }
+.collection .game-art { aspect-ratio: 1.28; min-height: 0; background: radial-gradient(ellipse at 50% 24%, #ffffff70, transparent 75%), var(--game-art); }
+.collection .game img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 5px #27385313); }
+.collection .game-copy { padding: clamp(14px, 1.5vw, 22px); gap: 8px; align-items: stretch; }
+.collection .game h2 { font-size: clamp(19px, 1.75vw, 26px); font-weight: 700; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.collection .game-copy .game-description { color: var(--soft); font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+.collection .game-copy .game-tag { margin: 0; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; color: var(--game-button); }
+.collection .play { justify-content: center; border: 0; border-radius: 8px; padding: 9px 12px; background: var(--game-button, var(--action)); color: #fff; min-height: 44px; font-size: 14px; margin: auto 0 0; font-weight: 650; gap: 9px; }
+.collection .play span { font: 18px/1 system-ui, sans-serif; transition: transform .2s; }
+.collection .game:is(:hover,:focus-visible) .play { filter: brightness(.92); }
+.collection .game:is(:hover,:focus-visible) .play span { transform: translateX(3px); }
+.collection .collection-note { text-align: center; margin-top: 30px; color: var(--soft); font-size: 13px; }
 .collection .philosophy { background: linear-gradient(115deg, #e2ede7, #e4ebef 60%, #ece7f2); color: var(--ink); border-block: 1px solid var(--line); padding-block: clamp(44px,5vw,72px); }
 .collection .philosophy-heading p, .collection .principle p, .collection .promise p { color: var(--soft); }
 .collection .philosophy .kicker, .collection .promise strong, .collection .principle-icon { color: var(--ink); }
@@ -51,17 +53,17 @@
 }
 @media (max-width: 1150px) {
   .collection .games { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .collection .game h3 { font-size: 24px; }
+  .collection .game h2 { font-size: clamp(19px, 2.5vw, 24px); }
 }
 @media (max-width: 720px) {
   .collection .site-header .nav { flex-wrap: wrap; justify-content: center; gap: 0 24px; padding-block: 8px; }
-  .collection .site-header .brand { font-size: 13px; }
+  .collection .site-header .brand { font-size: 17px; }
   .collection .site-header nav a { font-size: 13px; min-height: 44px; }
   .collection .games { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .collection .game-section { padding-block: 30px 38px; }
   .collection .section-heading { margin-bottom: 24px; }
   .collection .section-heading p { font-size: 14px; }
-  .collection .game h3 { font-size: clamp(17px,3.5vw,22px); }
+  .collection .game h2 { font-size: clamp(17px,3.5vw,22px); }
   .collection .game-copy { padding: 13px; }
   .collection .game-copy .game-description { font-size: 13px; }
 }
@@ -69,9 +71,10 @@
   .collection .games { grid-template-columns: 1fr; }
   .collection .game { display: grid; grid-template-columns: minmax(0, 37%) minmax(0, 1fr); }
   .collection .game-art { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
-  .collection .game h3 { font-size: 20px; }
+  .collection .game h2 { font-size: clamp(17px, 5vw, 20px); }
   .collection .game-copy { gap: 7px; }
-  .collection .game-copy .game-tag { margin-bottom: 3px; }
+  .collection .game-copy .game-tag { font-size: 10px; }
+  .collection .game-copy .game-description { margin-bottom: 4px; }
   .collection .principles { grid-template-columns: 1fr; }
 }
 
@@ -88,5 +91,6 @@
 .collection .site-footer { background: var(--paper-2); }
 @media (prefers-color-scheme: dark) {
   .landing.collection { background: radial-gradient(ellipse at 11% 8%, #344a45, transparent 43%), radial-gradient(ellipse at 92% 5%, #38374d, transparent 38%), var(--paper); }
+  .collection .game-copy .game-tag { color: var(--game-art); }
   .collection .philosophy { background: linear-gradient(115deg, #243a35, #253843 60%, #343344); }
 }
