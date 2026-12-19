@@ -182,3 +182,15 @@ footer a:focus-visible{outline-color:#b8ddce}
 .game h3{overflow-wrap:anywhere}.game-copy{min-width:0}
 @media(max-width:720px){.store-availability{grid-column:1/-1;max-width:none}}
 @media(max-width:400px){.games{grid-template-columns:1fr}.game{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:stretch}.game-art{aspect-ratio:auto;min-height:100%}.game img{object-fit:cover}.game-copy{padding:13px;gap:6px}.game h3{font-size:17px}.play{margin-top:auto;min-height:44px}}
+
+/* App Store launch, Dec 2026 */
+.live-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px;font-size:14px;color:#dfeee8}
+.live-note>span{width:7px;height:7px;border-radius:50%;background:#8fe0b9;box-shadow:0 0 10px #8fe0b980}
+.live-note a{color:#b8ddce;font-weight:650;text-underline-offset:3px}
+.live-note a:hover{color:#fff}
+.store-availability{max-width:none}
+.store-availability p{margin:10px 0 0;max-width:26ch}
+.store-button{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 18px;border-radius:10px;background:var(--action);color:var(--on-action);font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap}
+.store-button:hover{filter:brightness(1.08)}
+.store-button:focus-visible,.live-note a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+@media(max-width:720px){.store-availability{max-width:none}}
