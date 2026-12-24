@@ -8,22 +8,20 @@ Details live in the linked issues. The [milestones](https://github.com/Nikki7258
 - [#1](https://github.com/Nikki72581/cozy-hill-games/issues/1) Point More Games at the cozyhillgames.com addresses in all five games
 - [sandfall#24](https://github.com/Nikki72581/sandfall/issues/24) Board flashes when you hold to speed up on an iPhone held upright
 - [#44](https://github.com/Nikki72581/cozy-hill-games/issues/44) See which games and modes are played most in the app
-- [#20](https://github.com/Nikki72581/cozy-hill-games/issues/20) TestFlight beta with a few friends
 
 ## Next: 1.2
-- [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync between devices, part of the unlock
-- [#26](https://github.com/Nikki72581/cozy-hill-games/issues/26) Extra color themes, part of the unlock
+In this order:
+1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play
+2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Starts only once Android is live
+3. [#26](https://github.com/Nikki72581/cozy-hill-games/issues/26) Extra color themes, part of the unlock
 
 ## Later
-- [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) Optional sign-in for web players
+- [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
 - [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center achievements and a Kindred daily leaderboard
-- [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android version for Google Play
 
 ## Waiting on a decision from Nicole
-- [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Should the web games get the 20-level free limit?
+- [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Before the web limit is built: what do players see where the app isn't available (the EU and mainland China), or on a computer? And is it OK that web progress won't carry into the app until sync exists?
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
-- [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25): the notes on #24 say to build these together, but #25 is under Later. Move it to 1.2, or start with the app only?
-- [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29): the home page says Google Play is "coming soon". Move Android up, or soften the wording?
 - Design previews: [home page](https://github.com/Nikki72581/cozy-hill-games/pull/41), [Pour Garden graphics](https://github.com/Nikki72581/pour/pull/13) and [the same graphics in the app](https://github.com/Nikki72581/cozy-hill-games/pull/43)
 
 ## Decisions
@@ -31,6 +29,9 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 24, 2026 | Android on Google Play moves up to 1.2. |
+| Dec 24, 2026 | Once Android is live, the web games stop at level 20 and players need the app to go on. |
+| Dec 24, 2026 | Cloud sync and web sign-in wait until Later, and are built together. |
 | Dec 24, 2026 | Plan in GitHub, not Linear. New issues for every game go in this repo, with a game label. |
 | Dec 16, 2026 | The website and app lead with Untangle, then Spheresweeper, then the rest. |
 | Dec 16, 2026 | On the App Store everywhere except the EU and mainland China for now. Family Sharing is on for the unlock. |
