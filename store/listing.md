@@ -62,10 +62,22 @@ One in-app purchase opens every level of every game, including games we add late
 The first in-app purchase has to be submitted together with the first version of the app.
 
 ## App privacy
-**Data Not Collected**, for version 1.0. The app has no analytics, and the optional progress sync is not in it. Update this and the privacy page before accounts arrive in the app (#24).
+**From version 1.1, the answer changes** from "Data Not Collected". Change it in App Store Connect (your app, then App Privacy, then Edit) before 1.1 goes live. Version 1.0 really does collect nothing.
+
+| Question | Answer |
+|---|---|
+| Do you collect data from this app? | Yes |
+| Which data? | **Usage Data › Product Interaction** only |
+| What is it used for? | **Analytics** |
+| Is it linked to the user's identity? | **No** |
+| Is it used for tracking? | **No** |
+
+Update this and the privacy page again before accounts arrive in the app (#24).
 
 ## Notes for App Review
-Cozy Hill Games is a collection of five original puzzle games that run entirely on the device. No sign-in is needed.
+Cozy Hill Games is a collection of five original puzzle games that run on the device. No sign-in is needed.
+
+On first opening, a note explains that the app counts which games, modes and levels are played, and asks for permission. The counts are anonymous totals. Nothing is sent before the player agrees, everything works the same if they decline, and Settings has a switch called "Share play counts".
 
 To find the in-app purchase: open the app, scroll to the end of the home screen and tap "Unlock everything". It also appears when level 21 of any game is reached. "Restore purchases" is in that window and in Settings.
 

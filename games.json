@@ -1,5 +1,5 @@
 {
-  "appVersion": "1.0",
+  "appVersion": "1.1",
   "freeLevels": 20,
   "games": [
     {
@@ -55,5 +55,9 @@
       "release": "957c09843f657cef6068afbeafbb6d00a6f2488a"
     }
   ],
+  "counts": {
+    "url": "https://hpfolcidsdibazhiuqje.supabase.co",
+    "key": "sb_publishable_dhu6LDXr-pj2juut2TD78A_Mth3b_C0"
+  },
   "productId": "com.cozyhillgames.app.unlock"
 }

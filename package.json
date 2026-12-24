@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Cozy Hill Games: the ad-free collection app (Sandfall, Untangle, Pour, Kindred, Spheresweeper).",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "build:offline": "node scripts/build.mjs --offline",
     "build:release": "node scripts/build.mjs --release",

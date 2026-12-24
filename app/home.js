@@ -42,6 +42,7 @@
   let from = null;
   function openPaywall(origin) {
     from = origin;
+    Cozy.counts.unlockSeen(origin);
     const g = origin && config.games.find((x) => x.id === origin.game);
     const where = !g ? 'Cozy Hill Games'
       : origin.mode === 'practice' ? `${g.name} · ${origin.tier} practice`
@@ -107,12 +108,26 @@
   function renderSettings() {
     $('setStatus').textContent = Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
     $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
+    $('setCountsRow').hidden = !Cozy.counts.available;
+    $('setCounts').setAttribute('aria-checked', String(Cozy.counts.isOn()));
   }
   $('settingsBtn').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
   $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
+  $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
   $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
+
+  // ---------- The note about play counts ----------
+  // Shown once, on the home screen. Nothing is sent until it's answered.
+  function askAboutCounts() {
+    if (!Cozy.counts.available || Cozy.counts.asked() || !$('paywall').hidden || !$('settings').hidden) return;
+    $('countsNote').hidden = false;
+    $('countsYes').focus({ preventScroll: true });
+  }
+  const answerCounts = (on) => { Cozy.counts.set(on); $('countsNote').hidden = true; };
+  $('countsYes').addEventListener('click', () => answerCounts(true));
+  $('countsNo').addEventListener('click', () => answerCounts(false));
 
   // ---------- Start ----------
   renderTiles();
@@ -131,5 +146,6 @@
   }
   fromHash();
   window.addEventListener('hashchange', fromHash);
+  askAboutCounts();
   window.addEventListener('pageshow', renderTiles); // progress may have changed in a game
 })();
