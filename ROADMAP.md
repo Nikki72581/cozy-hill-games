@@ -29,6 +29,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 24, 2026 | The Xcode project is saved in this repo, in `ios/`. |
 | Dec 24, 2026 | Android on Google Play moves up to 1.2. |
 | Dec 24, 2026 | Once Android is live, the web games stop at level 20 and players need the app to go on. |
 | Dec 24, 2026 | Cloud sync and web sign-in wait until Later, and are built together. |
