@@ -107,7 +107,7 @@ for (const g of config.games) {
     recursive: true,
     filter: (p) => !/(^|\/)(\.git|node_modules|tests?|docs|dist-app|scripts)(\/|$)/.test(path.relative(out, p)) || p === out,
   });
-  for (const f of ['sw.js', 'pwa.js', 'manifest.webmanifest', 'vercel.json', 'README.md']) fs.rmSync(path.join(dest, f), { force: true });
+  for (const f of ['sw.js', 'pwa.js', 'manifest.webmanifest', 'vercel.json', 'README.md', 'CLAUDE.md', 'AGENTS.md']) fs.rmSync(path.join(dest, f), { force: true });
 
   // 4. Adjust the page
   const page = path.join(dest, 'index.html');
