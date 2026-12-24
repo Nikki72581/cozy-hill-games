@@ -14,7 +14,7 @@
           "daily"
         ]
       },
-      "release": "3af39e1cfc63f7631e4c5fa48e1097d15496b1c2"
+      "release": "9d5e45385144253ad2d6b44854cb081ab13a5241"
     },
     {
       "id": "spheresweeper",
@@ -22,7 +22,7 @@
       "tagline": "Clear the sphere, cell by cell",
       "repo": "Nikki72581/spheresweeper",
       "build": "vite",
-      "release": "8a864506a1c7a7ac8b16ac0a0a7b642cd9797ec9"
+      "release": "6961fc23024918f894a19c9e24c0d58eeb4d6fdf"
     },
     {
       "id": "sandfall",
@@ -30,7 +30,7 @@
       "tagline": "Let the colors settle",
       "repo": "Nikki72581/sandfall",
       "build": "static",
-      "release": "bc373a3984972fbf79d7a8c780944426a8d3934f"
+      "release": "859973b3cc540af014b5b4d4d6fd153a1e5d47aa"
     },
     {
       "id": "pour",
@@ -38,7 +38,7 @@
       "tagline": "Sort the colors, bottle by bottle",
       "repo": "Nikki72581/pour",
       "build": "static",
-      "release": "1404104cb81ccfd8c95e127ea4c40a0591db32a5"
+      "release": "6bf1a080d4852a61fb04d3971f414688641af57c"
     },
     {
       "id": "kindred",
@@ -52,7 +52,7 @@
           "\"daily\""
         ]
       },
-      "release": "e2fe857e7881e161e8fc4dee834684926fdd2ae4"
+      "release": "957c09843f657cef6068afbeafbb6d00a6f2488a"
     }
   ],
   "productId": "com.cozyhillgames.app.unlock"
