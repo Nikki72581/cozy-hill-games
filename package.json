@@ -12,7 +12,8 @@
     "ios": "npm run build && npx cap sync ios && node scripts/ios-icon.mjs && npx cap open ios",
     "ios:release": "npm run build:release && npx cap sync ios && node scripts/ios-icon.mjs && node scripts/ios-version.mjs && npx cap open ios",
     "icon": "node scripts/ios-icon.mjs",
-    "build:design-preview": "node scripts/build.mjs --design-preview"
+    "build:design-preview": "node scripts/build.mjs --design-preview",
+    "ios:design-preview": "npm run build:design-preview && npx cap sync ios && node scripts/ios-icon.mjs && npx cap open ios"
   },
   "dependencies": {
     "@capacitor/core": "^9.2.0",
