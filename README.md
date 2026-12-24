@@ -15,6 +15,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `scripts/pin.mjs` | Records which version of each game goes into a release |
 | `scripts/build.mjs` | Fetches each game, builds it if it needs building, and puts it all in `www/` |
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
+| `ios/` | The Xcode project |
 | `resources/icon-1024.png` | The App Store icon |
 | `store/` | The App Store listing text and screenshots |
 | `website/` | The cozyhillgames.com home, privacy and support pages (Vercel project `cozy-hill-website`, Root Directory `website`). Not part of the app |
@@ -105,14 +106,14 @@ First time only:
 git clone https://github.com/Nikki72581/cozy-hill-games
 cd cozy-hill-games
 npm install
-npm run build
-npx cap add ios
 ```
 
 Then, whenever the games or the app change:
 ```
 npm run ios          # builds, copies into the iOS project, opens Xcode
 ```
+
+The Xcode project is in `ios/` and saved in git, so changes made in Xcode (signing, capabilities, version numbers) need committing. The games inside it are copied in by the build and aren't saved.
 
 In Xcode:
 1. Select **App** in the left sidebar, then **Signing & Capabilities**, and choose your team (your Apple Developer account).
@@ -121,6 +122,9 @@ In Xcode:
 
 ### Light and dark
 The home screen, paywall, settings and launch screen follow the phone's light or dark setting, including when it changes while the app is open. The colors are in `app/style.css`. `capacitor.config.json` has no `backgroundColor` on purpose: it takes only one fixed color, which would flash light between screens in dark mode. Each game also follows the phone unless the player picks light or dark in that game.
+
+### Apple's automatic build (Xcode Cloud)
+Each merge to `main` starts a build on Apple's servers. `ios/App/ci_scripts/ci_post_clone.sh` runs there first: it installs Node, then builds the games from the versions recorded in `games.json`. The result shows as a check on the commit in GitHub.
 
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
