@@ -5,7 +5,7 @@ What we're doing now, next and later, and what we've already decided. Updated De
 Details live in the linked issues. The [milestones](https://github.com/Nikki72581/cozy-hill-games/milestones) hold the up-to-date list for each release.
 
 ## Now: 1.1
-- [sandfall#24](https://github.com/Nikki72581/sandfall/issues/24) Board flashes when you hold to speed up on an iPhone held upright
+- [#48](https://github.com/Nikki72581/cozy-hill-games/issues/48) Board flashes or jumps when the message below it changes, in all five games
 - [#44](https://github.com/Nikki72581/cozy-hill-games/issues/44) See which games and modes are played most in the app
 
 ## Next: 1.2
