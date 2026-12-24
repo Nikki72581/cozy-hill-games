@@ -16,6 +16,25 @@ Draft text for App Store Connect (#23). Change anything here first, then paste i
 ## Promotional text (170)
 Five quiet puzzle games in one place. No ads, no account, no hurry. Play a new daily puzzle, or pick up right where you left off.
 
+## What's New in 1.1 (4000)
+Paste into **What's New in This Version**.
+
+Kindred has grown, and every game is a little steadier.
+
+KINDRED
+• Many more words, with nearly three times as many categories
+• New picture groups, where you gather pictures instead of words
+• A tidier table, with every card the same size
+• Category cards can now rest on a word of their own kind while you wait for a slot
+
+ALL FIVE GAMES
+• The board stays still when the message below it changes, with no more flicker or jumping
+
+PLAY COUNTS
+• Cozy Hill can now count which games and levels get played, to help us decide what to make next. We never know who played, and you can say no, or turn it off in Settings at any time.
+
+Thank you for playing. If something feels off, or you have an idea, write to us at support@cozyhillgames.com.
+
 ## Description (4000)
 Little games for a quieter world.
 
