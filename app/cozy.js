@@ -7,7 +7,7 @@
  * loads), and when a level is finished:
  *
  *   if (window.Cozy && !Cozy.gate(level, mode, tier)) return;   // opens the paywall
- *   if (window.Cozy) Cozy.levelDone(level, { mode });
+ *   if (window.Cozy) Cozy.levelDone(level, { mode, tier });   // every mode, daily and practice too
  *
  * What's free (agreed Dec 2026)
  *   challenge, zen, journey   the first `freeLevels` levels (games.json; 20)
@@ -25,6 +25,9 @@
  * App Store (StoreKit, through the @capgo/native-purchases plugin), product
  * `productId` in games.json. In a browser it is a test stand-in that saves
  * the unlock on this device and costs nothing.
+ *
+ * Play counts: the app adds up which games, modes and levels get played, and
+ * sends the totals to our own database (counts/setup.sql). See "Play counts" below.
  *
  * Haptics: the games ask for vibration through navigator.vibrate, which iPhones
  * don't have. In the app this file supplies it and plays each pattern on the
@@ -73,14 +76,15 @@
     },
     // As play is about to start: true to go ahead, or false after opening the paywall.
     gate(level, mode = 'challenge', tier = '') {
-      if (Cozy.canPlay(level, mode, tier)) return true;
+      if (Cozy.canPlay(level, mode, tier)) { countStart(mode, tier); return true; }
       Cozy.showPaywall(level, mode, tier);
       return false;
     },
     freeLevels,
 
     // ---- Progress, for the home screen ----
-    levelDone(level, { mode = 'challenge', stars = 0 } = {}, id = game) {
+    levelDone(level, { mode = 'challenge', tier = '', stars = 0 } = {}, id = game) {
+      if (id) count('done', { game: id, mode, tier, level });
       if (!id || !PROGRESS_MODES.includes(mode)) return;
       const all = store.get('progress', {});
       const p = all[id] || { level: 0, stars: 0 };
@@ -103,6 +107,80 @@
     store: native ? appStore() : testStore(),
   };
   window.Cozy = Cozy;
+
+  // ---------- Play counts ----------
+  // How many times each game was opened, each mode started and each level
+  // finished, and how often the unlock screen was seen. Only in the app, never on
+  // the web. Nothing here says who or which device: the phone adds up its own
+  // numbers and the database only adds them to one shared total.
+  //
+  // On unless the player turns it off (Settings), but Apple wants people asked
+  // first, so nothing is sent until the note on the home screen is answered.
+  // Until then, and with no connection, the numbers wait on the device.
+  const counts = config.counts || {};
+  const counting = native && !!(counts.url && counts.key);
+  const LEVEL_MODES = ['challenge', 'journey', 'zen'];  // where the level number means something
+  const MOST_WAITING = 1000, MOST_SENT = 200;           // different numbers kept, and sent at once
+  const choice = () => store.get('counts.on', null);    // true, false, or null: not asked yet
+
+  function count(what, { game: id = '', mode = '', tier = '', level = 0 } = {}) {
+    if (!counting || choice() === false) return;
+    const n = LEVEL_MODES.includes(mode) ? Math.min(9999, Math.max(0, Math.floor(Number(level)) || 0)) : 0;
+    const key = [new Date().toISOString().slice(0, 10), config.appVersion || '', id || '', what, mode || '', mode === 'practice' ? tier || '' : '', n].join('|');
+    const waiting = store.get('counts.waiting', {});
+    if (!(key in waiting) && Object.keys(waiting).length >= MOST_WAITING) return;
+    waiting[key] = (waiting[key] || 0) + 1;
+    store.set('counts.waiting', waiting);
+  }
+  // Coming back from the menu isn't a new start, so a mode counts once until another is played.
+  let playing = '';
+  function countStart(mode, tier) {
+    const now = mode + (mode === 'practice' ? tier : '');
+    if (now !== playing) count('play', { game, mode, tier });
+    playing = now;
+  }
+  async function sendCounts() {
+    if (!counting || choice() !== true || navigator.onLine === false) return;
+    const waiting = store.get('counts.waiting', {});
+    const batch = Object.entries(waiting).slice(0, MOST_SENT);
+    if (!batch.length) return;
+    // Taken off the pile first: losing a few now and then beats counting them twice.
+    for (const [k] of batch) delete waiting[k];
+    store.set('counts.waiting', waiting);
+    const rows = batch.map(([k, n]) => {
+      const [day, version, id, what, mode, tier, level] = k.split('|');
+      return { day, version, game: id, what, mode, tier, level: Number(level), n };
+    });
+    let refused = false;
+    try {
+      const res = await fetch(`${counts.url}/rest/v1/rpc/add_play_counts`, {
+        method: 'POST', keepalive: true, credentials: 'omit',
+        headers: { apikey: counts.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ counts: rows }),
+      });
+      if (res.ok) return;
+      refused = res.status === 400 || res.status === 413; // it will never be accepted, so let it go
+    } catch { /* no connection */ }
+    if (refused || choice() === false) return;
+    const now = store.get('counts.waiting', {});
+    for (const [k, n] of batch) now[k] = (now[k] || 0) + n;
+    store.set('counts.waiting', now);
+  }
+  Cozy.counts = {
+    available: counting,
+    isOn: () => choice() !== false,
+    asked: () => choice() !== null,
+    set(on) {
+      store.set('counts.on', !!on);
+      if (on) sendCounts(); else store.set('counts.waiting', {});
+    },
+    unlockSeen: (from) => count('unlock', from || {}),
+  };
+  if (counting) {
+    if (game) count('open', { game });
+    setTimeout(sendCounts, 3000); // once the screen has settled, so it never slows opening
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sendCounts(); });
+  }
 
   // ---------- The App Store (iPhone app) ----------
   // One non-consumable product. Owning it is checked with Apple at each launch

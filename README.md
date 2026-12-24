@@ -17,6 +17,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
 | `ios/` | The Xcode project |
 | `resources/icon-1024.png` | The App Store icon |
+| `counts/setup.sql` | The database table behind the play counts |
 | `store/` | The App Store listing text and screenshots |
 | `website/` | The cozyhillgames.com home, privacy and support pages (Vercel project `cozy-hill-website`, Root Directory `website`). Not part of the app |
 
@@ -122,6 +123,15 @@ In Xcode:
 
 ### Light and dark
 The home screen, paywall, settings and launch screen follow the phone's light or dark setting, including when it changes while the app is open. The colors are in `app/style.css`. `capacitor.config.json` has no `backgroundColor` on purpose: it takes only one fixed color, which would flash light between screens in dark mode. Each game also follows the phone unless the player picks light or dark in that game.
+
+### Play counts
+The app adds up how often each game is opened, each mode is started, each level is finished and the unlock screen is seen, and sends the totals to Supabase (`counts` in `games.json`; the key there is meant to be public). The websites don't: they use Vercel Web Analytics.
+
+- **Set up once:** run `counts/setup.sql` in Supabase's SQL Editor.
+- **See the numbers:** in Supabase's Table Editor, open `plays_by_game`, `plays_by_mode`, `plays_by_level` or `plays_by_day`.
+- **What they can't show:** how many different people play, because nothing says who or which device. App Store Connect shows active devices and sales.
+- **Your own testing counts too.** Turn off **Share play counts** in Settings on phones you test with.
+- `npm test` checks the counting.
 
 ### Apple's automatic build (Xcode Cloud)
 Each merge to `main` starts a build on Apple's servers. `ios/App/ci_scripts/ci_post_clone.sh` runs there first: it installs Node, then builds the games from the versions recorded in `games.json`. The result shows as a check on the commit in GitHub.

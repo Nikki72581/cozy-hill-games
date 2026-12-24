@@ -182,3 +182,16 @@ h1{font-size:30px;letter-spacing:-.045em;font-weight:650}
 .big small{letter-spacing:0;font-weight:500}
 button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.tile,.sheet,.veil{animation:none;transition:none}}
+/* Settings: a label with a switch beside it */
+.set-row{display:flex;align-items:center;gap:16px;margin:16px 0 4px;text-align:left}
+.set-row[hidden]{display:none}
+.set-row div{flex:1}
+.set-row b{display:block;font-size:16px;font-weight:600}
+.set-row small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--muted)}
+.switch{flex:none;width:52px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.switch span{display:block;position:relative;width:52px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--muted) 75%,transparent);transition:background .2s}
+.switch span::after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked=true] span{background:var(--dark)}
+.switch[aria-checked=true] span::after{transform:translateX(20px);background:var(--dark-ink)}
+.switch:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:16px}
+@media(prefers-reduced-motion:reduce){.switch span,.switch span::after{transition:none}}

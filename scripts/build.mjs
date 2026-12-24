@@ -42,7 +42,9 @@ fs.mkdirSync(src, { recursive: true });
 fs.cpSync(path.join(root, 'app'), www, { recursive: true });
 // The shell and every game read the same settings from cozy-config.js.
 const publicConfig = {
+  appVersion: config.appVersion,
   freeLevels: config.freeLevels,
+  counts: config.counts,
   productId: config.productId,
   games: config.games.map(({ id, name, tagline, freeLevels, modes }) => ({ id, name, tagline, freeLevels, modes })),
 };
