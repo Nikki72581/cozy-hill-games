@@ -62,9 +62,8 @@ jobs:
           adb shell settings put global window_animation_scale 0
       - name: Try the app
         run: |
-          set -o pipefail
           adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-          python3 scripts/android-check.py 2>&1 | tee check.log || { grep -v '^::' check.log | tail -8 | sed 's/^/::error::/'; exit 1; }
+          node scripts/android-check.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
