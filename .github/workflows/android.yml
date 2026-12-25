@@ -37,6 +37,8 @@ jobs:
         run: |
           set -o pipefail
           chmod +x android/gradlew
+          # Fetch the libraries first, and try again if a download fails
+          for n in 1 2 3; do (cd android && ./gradlew :app:dependencies --console=plain > /dev/null 2>&1) && break; sleep 20; done
           cd android && ./gradlew assembleDebug bundleRelease --console=plain 2>&1 | tee ../gradle.log \
             || { grep -A12 -E 'What went wrong|error:|ERROR' ../gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
       - uses: actions/upload-artifact@v6
