@@ -142,7 +142,7 @@ The same home screen and games, in an Android project. Not on Google Play yet (#
 
 - **Try it without a Mac or Android Studio:** each pull request that touches the app is built on GitHub (`.github/workflows/android.yml`) and opened on an emulated phone. On the run's page, under **Artifacts**, `cozy-hill-android-test-app` is an app you can install on an Android phone, and `android-screenshots` shows every game.
 - **On your Mac:** `npm run android` builds, copies into the Android project and opens Android Studio.
-- **For Google Play:** `npm run android:release` uses the recorded game versions, and sets the version and a new version code.
+- **For Google Play:** the steps, the listing and the form answers are in `store/google-play.md`. GitHub builds the file to upload. On your Mac, `npm run android:release` uses the recorded game versions, and sets the version and a new version code.
 
 What differs from the iPhone app:
 - **The purchase** goes through Google Play, with the same product ID. Google also reports purchases that haven't been paid for yet, and those don't unlock anything until they are (`tests/android.test.mjs`).

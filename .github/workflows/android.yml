@@ -33,6 +33,7 @@ jobs:
       - run: npm test
       - run: npm run build:release
       - run: npx cap sync android
+      - run: node scripts/android-version.mjs
       - name: Build the app
         run: |
           set -o pipefail
@@ -45,6 +46,13 @@ jobs:
         with:
           name: cozy-hill-android-test-app
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      # Unsigned: signing happens on Nicole's Mac (store/google-play.md)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cozy-hill-android-upload
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
           retention-days: 14
       - name: Start an emulator
         run: |
