@@ -39,13 +39,14 @@ jobs:
           chmod +x android/gradlew
           cd android && ./gradlew assembleDebug bundleRelease --console=plain 2>&1 | tee ../gradle.log \
             || { grep -A12 -E 'What went wrong|error:|ERROR' ../gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: cozy-hill-android-test-app
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
       - name: Start an emulator
         run: |
+          set -x
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           SDK=$ANDROID_HOME; BIN=$SDK/cmdline-tools/latest/bin; IMG='system-images;android-36;google_apis;x86_64'
@@ -53,14 +54,17 @@ jobs:
           (yes || true) | $BIN/sdkmanager --licenses > /dev/null
           $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
           echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup   # the emulator needs the space
+          echo 'disk.dataPartition.size=4G' >> "$(find ~ -path '*phone.avd/config.ini' 2>/dev/null | head -1)"
           nohup $SDK/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
-          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emulator.log; exit 1; }
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { (df -h / | tail -1; adb devices; tail -15 emulator.log) | sed 's/^/::error::emulator: /'; exit 1; }
           adb shell settings put global window_animation_scale 0
       - name: Try the app
         run: |
+          set -o pipefail
           adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-          python3 scripts/android-check.py
-      - uses: actions/upload-artifact@v5
+          python3 scripts/android-check.py 2>&1 | tee check.log || { grep -v '^::' check.log | tail -8 | sed 's/^/::error::/'; exit 1; }
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: android-screenshots
