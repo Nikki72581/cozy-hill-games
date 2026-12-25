@@ -57,6 +57,7 @@ jobs:
       - name: Start an emulator
         run: |
           set -x
+          (cd android && ./gradlew --stop) || true   # frees memory for the emulator
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
@@ -65,13 +66,16 @@ jobs:
           (yes || true) | $BIN/sdkmanager --licenses > /dev/null
           $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
           echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
-          nohup $SDK/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          nohup $SDK/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 3 > emulator.log 2>&1 &
           timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { (df -h / | tail -1; adb devices; tail -15 emulator.log) | sed 's/^/::error::emulator: /'; exit 1; }
           adb shell settings put global window_animation_scale 0
       - name: Try the app
         run: |
           adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-          node scripts/android-check.mjs
+          node scripts/android-check.mjs || {
+            (free -m | sed -n 2p; pgrep -fa 'emulator|qemu' | cut -c1-90 | head -3 || echo 'emulator has stopped'; timeout 10 adb devices | tail -n +2; tail -6 emulator.log | cut -c1-250) | grep . | sed 's/^/::warning::machine: /'
+            sudo dmesg | grep -iE 'out of memory|killed process' | tail -2 | sed 's/^/::warning::machine: /'
+            exit 1; }
       - uses: actions/upload-artifact@v6
         if: always()
         with:
