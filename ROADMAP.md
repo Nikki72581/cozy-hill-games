@@ -5,7 +5,6 @@ What we're doing now, next and later, and what we've already decided. Updated De
 Details live in the linked issues. The [milestones](https://github.com/Nikki72581/cozy-hill-games/milestones) hold the up-to-date list for each release.
 
 ## Now: 1.1
-- [#48](https://github.com/Nikki72581/cozy-hill-games/issues/48) Board flashes or jumps when the message below it changes, in all five games
 - [#44](https://github.com/Nikki72581/cozy-hill-games/issues/44) See which games and modes are played most in the app
 
 ## Next: 1.2
@@ -21,13 +20,14 @@ In this order:
 ## Waiting on a decision from Nicole
 - [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Before the web limit is built: what do players see where the app isn't available (the EU and mainland China), or on a computer? And is it OK that web progress won't carry into the app until sync exists?
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
-- Design previews: [home page](https://github.com/Nikki72581/cozy-hill-games/pull/41), [Pour Garden graphics](https://github.com/Nikki72581/pour/pull/13) and [the same graphics in the app](https://github.com/Nikki72581/cozy-hill-games/pull/43)
+- Design previews, parked for later: [Pour Garden graphics](https://github.com/Nikki72581/pour/pull/13) and [the same graphics in the app](https://github.com/Nikki72581/cozy-hill-games/pull/43)
 
 ## Decisions
 Newest first. Add a dated line when something is decided. If a decision changes, add a new line and mark the old one as replaced.
 
 | Date | Decision |
 |---|---|
+| Dec 24, 2026 | The home page keeps its current design. The [collection-first redesign](https://github.com/Nikki72581/cozy-hill-games/pull/41) was turned down. |
 | Dec 24, 2026 | The app counts plays, starting with 1.1. The counts are anonymous totals in our Supabase database, on by default with an off switch in Settings. Apple requires asking first, so a one-time note does that. |
 | Dec 24, 2026 | The Xcode project is saved in this repo, in `ios/`. |
 | Dec 24, 2026 | Android on Google Play moves up to 1.2. |
