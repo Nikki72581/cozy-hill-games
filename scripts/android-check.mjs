@@ -7,6 +7,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
+// Anything unexpected still gets reported on the pull request.
+process.on('uncaughtException', (e) => { console.log(`::error::The check itself failed: ${String(e.stack || e).split('\n').slice(0, 4).join(' / ').slice(0, 600)}`); process.exit(1); });
+
 const APP = 'com.cozyhillgames.app', OUT = 'android-check', PORT = 9333;
 fs.mkdirSync(OUT, { recursive: true });
 const adb = (...a) => execFileSync('adb', a, { timeout: 60000, maxBuffer: 1e8 });
@@ -88,7 +91,9 @@ try {
   console.log(`::notice::Opened ${passed.join(', ')}. Back went home from each, closed the unlock sheet, then left the app`);
 } catch (e) {
   try { shot('problem'); } catch { /* no phone to photograph */ }
-  console.log(`::error::${e.message.split('\n')[0]} (worked: ${passed.join(', ') || 'none'}; app in front: ${inFront()})`);
+  let front = 'unknown';
+  try { front = inFront(); } catch { /* the emulator isn't answering */ }
+  console.log(`::error::${e.message.split('\n').slice(0, 3).join(' / ')} (worked: ${passed.join(', ') || 'none'}; app in front: ${front})`);
   process.exitCode = 1;
 }
 const log = adb('logcat', '-d').toString().split('\n');
