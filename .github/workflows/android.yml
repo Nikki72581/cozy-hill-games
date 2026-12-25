@@ -1,0 +1,69 @@
+# Builds the Android app and tries it on an emulator. The app and the
+# screenshots are kept for 14 days on the run's page, under Artifacts.
+name: Android
+on:
+  pull_request:
+    paths: &paths
+      - 'android/**'
+      - 'app/**'
+      - 'scripts/**'
+      - 'games.json'
+      - 'package*.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android.yml'
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:release
+      - run: npx cap sync android
+      - name: Build the app
+        run: |
+          set -o pipefail
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug bundleRelease --console=plain 2>&1 | tee ../gradle.log \
+            || { grep -A12 -E 'What went wrong|error:|ERROR' ../gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cozy-hill-android-test-app
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDK=$ANDROID_HOME; BIN=$SDK/cmdline-tools/latest/bin; IMG='system-images;android-36;google_apis;x86_64'
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$SDK/platform-tools
+          (yes || true) | $BIN/sdkmanager --licenses > /dev/null
+          $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
+          echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
+          nohup $SDK/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emulator.log; exit 1; }
+          adb shell settings put global window_animation_scale 0
+      - name: Try the app
+        run: |
+          adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+          python3 scripts/android-check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-screenshots
+          path: android-check/
+          if-no-files-found: ignore
+          retention-days: 14

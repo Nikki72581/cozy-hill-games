@@ -12,10 +12,13 @@
     "serve": "python3 -m http.server 5190 --directory www",
     "ios": "npm run build && npx cap sync ios && node scripts/ios-icon.mjs && npx cap open ios",
     "ios:release": "npm run build:release && npx cap sync ios && node scripts/ios-icon.mjs && node scripts/ios-version.mjs && npx cap open ios",
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "android:release": "npm run build:release && npx cap sync android && node scripts/android-version.mjs && npx cap open android",
     "icon": "node scripts/ios-icon.mjs",
     "build:design-preview": "node scripts/build.mjs --design-preview"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
     "@capacitor/core": "^9.2.0",
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.0",

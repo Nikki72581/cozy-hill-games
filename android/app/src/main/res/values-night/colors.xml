@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matches --paper in app/style.css, dark -->
+<resources>
+    <color name="paper">#142c35</color>
+</resources>

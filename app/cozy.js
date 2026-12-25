@@ -22,8 +22,8 @@
  *   - turns each game's "More games" menu button into a way back home
  *
  * The purchase goes through `Cozy.store`. In the iPhone app it is Apple's
- * App Store (StoreKit, through the @capgo/native-purchases plugin), product
- * `productId` in games.json. In a browser it is a test stand-in that saves
+ * App Store (StoreKit) and in the Android app it is Google Play, both through
+ * the @capgo/native-purchases plugin, product `productId` in games.json. In a browser it is a test stand-in that saves
  * the unlock on this device and costs nothing.
  *
  * Play counts: the app adds up which games, modes and levels get played, and
@@ -31,7 +31,7 @@
  *
  * Haptics: the games ask for vibration through navigator.vibrate, which iPhones
  * don't have. In the app this file supplies it and plays each pattern on the
- * iPhone's own haptics (@capacitor/haptics), so the games need no changes.
+ * phone's own haptics (@capacitor/haptics), so the games need no changes.
  */
 (() => {
   'use strict';
@@ -45,10 +45,12 @@
     set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
 
-  // Native plugins, present only inside the iPhone app.
+  // Native plugins, present only inside the iPhone and Android apps.
   const cap = window.Capacitor;
   const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
   const plugin = (name) => (native ? (cap.Plugins && cap.Plugins[name]) || (cap.registerPlugin && cap.registerPlugin(name)) || null : null);
+
+  const android = native && !!cap.getPlatform && cap.getPlatform() === 'android';
 
   const FREE_MODES = ['daily'];          // always free
   const FREE_TIERS = ['easy'];           // practice tiers that are free
@@ -64,6 +66,9 @@
     inApp: true,
     game,
     config,
+    android,
+    // What the player's own shop is called, for messages.
+    shop: android ? { name: 'Google Play', account: 'Google Account' } : { name: 'the App Store', account: 'Apple Account' },
 
     // ---- The purchase ----
     isUnlocked: () => store.get('unlocked', false) === true,
@@ -97,6 +102,14 @@
 
     // ---- Moving between screens ----
     home() { location.href = base + 'index.html'; },
+    // Android's Back button or gesture (MainActivity.java asks this first).
+    // Returns true if it was dealt with here, false to leave the app.
+    // The home screen adds its own answer (home.js).
+    back() {
+      if (!game) return false;
+      Cozy.home();
+      return true;
+    },
     play(id) { location.href = base + `games/${id}/index.html`; },
     showPaywall(level, mode = 'challenge', tier = '', id = game) {
       const parts = [id || '', Number(level) || 0, mode, tier].map((x) => encodeURIComponent(x));
@@ -182,15 +195,17 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sendCounts(); });
   }
 
-  // ---------- The App Store (iPhone app) ----------
-  // One non-consumable product. Owning it is checked with Apple at each launch
+  // ---------- The App Store and Google Play ----------
+  // One non-consumable product. Owning it is checked with the shop at each launch
   // of the home screen, so a refund, a new phone or Family Sharing all come out right.
   function appStore() {
     const IAP = plugin('NativePurchases');
     const id = config.productId;
     const owns = async () => {
       const { purchases } = await IAP.getPurchases({ onlyCurrentEntitlements: true });
-      return purchases.some((t) => t.productIdentifier === id && !t.revocationDate);
+      // Google also lists purchases that aren't paid for yet (cash at a shop, say).
+      // Only state "1" is paid.
+      return purchases.some((t) => t.productIdentifier === id && !t.revocationDate && (!android || String(t.purchaseState) === '1'));
     };
     // Each change to the unlock counts up, so a slow check that began before a
     // purchase can't finish after it and lock everything again.
@@ -233,7 +248,7 @@
         } catch (e) {
           const msg = String((e && e.message) || e);
           if (await recheck()) return true;
-          if (/cancel/i.test(msg)) return false;
+          if (/cancel/i.test(msg) || (e && e.code === 'USER_CANCELED')) return false; // Google says it in the code
           if (/pending/i.test(msg)) { const err = new Error(msg); err.pending = true; throw err; }
           throw e;
         }
@@ -307,6 +322,14 @@
   // game's web-only registration quietly does nothing.
   if (navigator.serviceWorker) {
     try { navigator.serviceWorker.register = () => new Promise(() => {}); } catch { /* read-only: harmless */ }
+  }
+
+  // Wording that differs by shop: <span data-shop="android">..</span> and data-shop="ios".
+  // The page starts with the iPhone wording, and each app shows only its own.
+  if (android && !game) {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-shop]').forEach((el) => { el.hidden = el.dataset.shop !== 'android'; });
+    });
   }
 
   // Inside a game: the menu's "More games" button goes home instead.
