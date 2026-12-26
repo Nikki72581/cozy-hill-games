@@ -1,15 +1,16 @@
 # Cozy Hill roadmap
 
-What we're doing now, next and later, and what we've already decided. Updated Dec 24, 2026.
+What we're doing now, next and later, and what we've already decided. Updated Dec 26, 2026.
 
 Details live in the linked issues. The [milestones](https://github.com/Nikki72581/cozy-hill-games/milestones) hold the up-to-date list for each release.
 
-## Now: 1.1
-- [#44](https://github.com/Nikki72581/cozy-hill-games/issues/44) See which games and modes are played most in the app
+## Released
+- **1.1** on the App Store, Dec 25, 2026
+- **1.0** on the App Store, Dec 19, 2026
 
-## Next: 1.2
+## Now: 1.2
 In this order:
-1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play
+1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
 2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Starts only once Android is live
 3. [#26](https://github.com/Nikki72581/cozy-hill-games/issues/26) Extra color themes, part of the unlock
 
@@ -27,6 +28,10 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 26, 2026 | Google Play Games on PC is off for the app. |
+| Dec 25, 2026 | On Google Play everywhere except the EU and mainland China for now, the same as the App Store. |
+| Dec 25, 2026 | On Google Play the app is for ages 13 and over. |
+| Dec 24, 2026 | Google Play uses an organization (business) developer account, which is set up. Google's 12-tester rule is for personal accounts. |
 | Dec 24, 2026 | The home page keeps its current design. The [collection-first redesign](https://github.com/Nikki72581/cozy-hill-games/pull/41) was turned down. |
 | Dec 24, 2026 | The app counts plays, starting with 1.1. The counts are anonymous totals in our Supabase database, on by default with an off switch in Settings. Apple requires asking first, so a one-time note does that. |
 | Dec 24, 2026 | The Xcode project is saved in this repo, in `ios/`. |

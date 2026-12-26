@@ -58,7 +58,7 @@
         <li>All levels of every game in Cozy Hill</li>
         <li>New games as they arrive, at no extra cost</li>
         <li>Pay once. No ads, no subscription</li>
-        <li>Shared with your family through Family Sharing</li>
+        <li data-shop="ios">Shared with your family through Family Sharing</li>
       </ul>
       <button class="big dark" id="buyBtn"><span id="buyLabel">Unlock for $3.99</span><small>Lifetime unlock, one payment</small></button>
       <button class="big" id="notNowBtn">Not now</button>
@@ -79,7 +79,11 @@
         <div><b id="setCountsLabel">Share play counts</b><small id="setCountsNote">Which games, modes and levels get played. Never who played them.</small></div>
         <button class="switch" id="setCounts" role="switch" aria-checked="true" aria-labelledby="setCountsLabel" aria-describedby="setCountsNote"><span></span></button>
       </div>
-      <p class="pw-links"><a href="privacy.html">Privacy</a></p>
+      <form class="set-review" id="setReviewForm" hidden>
+        <label for="setReviewCode">Code for app reviewers</label>
+        <div><input id="setReviewCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="pill dark" type="submit">Enter</button></div>
+      </form>
+      <p class="pw-links"><a href="privacy.html">Privacy</a><span id="setReviewLink" hidden> · <button class="link" id="setReview" type="button">App review</button></span></p>
       <p class="set-note">Each game's sound, theme and other settings are in its own menu.</p>
       <button class="big dark" id="setClose">Done</button>
     </section>

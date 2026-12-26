@@ -46,6 +46,7 @@ const publicConfig = {
   freeLevels: config.freeLevels,
   counts: config.counts,
   productId: config.productId,
+  reviewCodeHash: config.reviewCodeHash,
   games: config.games.map(({ id, name, tagline, freeLevels, modes }) => ({ id, name, tagline, freeLevels, modes })),
 };
 fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);

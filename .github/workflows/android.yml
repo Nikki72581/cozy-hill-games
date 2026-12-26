@@ -1,0 +1,89 @@
+# Builds the Android app and tries it on an emulator. The app and the
+# screenshots are kept for 14 days on the run's page, under Artifacts.
+name: Android
+on:
+  pull_request:
+    paths: &paths
+      - 'android/**'
+      - 'app/**'
+      - 'scripts/**'
+      - 'games.json'
+      - 'package*.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android.yml'
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:release
+      - run: npx cap sync android
+      - run: node scripts/android-version.mjs
+      - name: Build the app
+        run: |
+          set -o pipefail
+          chmod +x android/gradlew
+          # Fetch the libraries first, and try again if a download fails
+          for n in 1 2 3; do (cd android && ./gradlew :app:dependencies --console=plain > /dev/null 2>&1) && break; sleep 20; done
+          cd android && ./gradlew assembleDebug bundleRelease --console=plain 2>&1 | tee ../gradle.log \
+            || { grep -A12 -E 'What went wrong|error:|ERROR' ../gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cozy-hill-android-test-app
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      # Unsigned: signing happens on Nicole's Mac (store/google-play.md)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cozy-hill-android-upload
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+  # On its own, so an emulator crash doesn't mark a good build as failed
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: actions/download-artifact@v5
+        with:
+          name: cozy-hill-android-test-app
+          path: android/app/build/outputs/apk/debug
+      - name: Set up an emulated phone
+        run: |
+          set -x
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
+          SDK=$ANDROID_HOME; BIN=$SDK/cmdline-tools/latest/bin; IMG='system-images;android-36;google_apis;x86_64'
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"; export PATH=$PATH:$SDK/platform-tools
+          (yes || true) | $BIN/sdkmanager --licenses > /dev/null
+          $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
+          echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
+      - name: Try the app
+        run: bash scripts/android-emulator.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: android-screenshots
+          path: android-check/
+          if-no-files-found: ignore
+          retention-days: 14

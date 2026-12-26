@@ -74,13 +74,13 @@
   $('buyBtn').addEventListener('click', async () => {
     buying = true;
     $('buyBtn').disabled = true;
-    $('pwNote').textContent = 'Contacting the App Store…';
+    $('pwNote').textContent = `Contacting ${Cozy.shop.name}…`;
     try {
       if (await Cozy.store.purchase()) thankYou();
       else $('pwNote').textContent = "The purchase wasn't completed. You haven't been charged.";
     } catch (e) {
       $('pwNote').textContent = e && e.pending
-        ? "Waiting for approval. Everything unlocks once it's approved."
+        ? (Cozy.android ? "Waiting for your payment to go through. Everything unlocks once it does." : "Waiting for approval. Everything unlocks once it's approved.")
         : "The purchase didn't go through. You haven't been charged.";
     }
     $('buyBtn').disabled = false;
@@ -91,12 +91,12 @@
     else closePaywall();
   });
   async function restore(note) {
-    note.textContent = 'Checking with the App Store…';
+    note.textContent = `Checking with ${Cozy.shop.name}…`;
     let message;
     try {
-      message = (await Cozy.store.restore()) ? 'Restored. Everything is unlocked.' : 'No earlier purchase found for this Apple Account.';
+      message = (await Cozy.store.restore()) ? 'Restored. Everything is unlocked.' : `No earlier purchase found for this ${Cozy.shop.account}.`;
     } catch {
-      message = "Couldn't check with the App Store. Please try again.";
+      message = `Couldn't check with ${Cozy.shop.name}. Please try again.`;
     }
     renderTiles(); renderSettings();
     note.textContent = message;
@@ -106,7 +106,10 @@
 
   // ---------- Settings ----------
   function renderSettings() {
-    $('setStatus').textContent = Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
+    $('setReviewLink').hidden = !Cozy.review.available;
+    $('setReview').textContent = Cozy.review.isOn() ? 'End app review' : 'App review';
+    $('setReviewForm').hidden = true;
+    $('setStatus').textContent = Cozy.review.isOn() ? 'Everything is unlocked for app review.' : Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
     $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
     $('setCountsRow').hidden = !Cozy.counts.available;
     $('setCounts').setAttribute('aria-checked', String(Cozy.counts.isOn()));
@@ -115,6 +118,18 @@
   $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
   $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
+  $('setReview').addEventListener('click', () => {
+    if (Cozy.review.isOn()) { Cozy.review.off(); renderTiles(); renderSettings(); return; }
+    $('setReviewForm').hidden = !$('setReviewForm').hidden;
+    if (!$('setReviewForm').hidden) $('setReviewCode').focus();
+  });
+  $('setReviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = await Cozy.review.enter($('setReviewCode').value).catch(() => false);
+    if (!ok) { $('setStatus').textContent = "That code didn't work. Please check it and try again."; return; }
+    $('setReviewCode').value = '';
+    renderTiles(); renderSettings();
+  });
   $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
 
@@ -128,6 +143,16 @@
   const answerCounts = (on) => { Cozy.counts.set(on); $('countsNote').hidden = true; };
   $('countsYes').addEventListener('click', () => answerCounts(true));
   $('countsNo').addEventListener('click', () => answerCounts(false));
+
+  // ---------- Android's Back button ----------
+  // Closes whatever is open. With nothing open, it leaves the app.
+  Cozy.back = () => {
+    if (!$('countsNote').hidden) return false; // still to be answered: ask again next time
+    if (!$('settings').hidden) $('settings').hidden = true;
+    else if (!$('paywall').hidden) { if (!buying) $('notNowBtn').click(); }
+    else return false;
+    return true;
+  };
 
   // ---------- Start ----------
   renderTiles();

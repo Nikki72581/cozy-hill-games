@@ -195,3 +195,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offse
 .switch[aria-checked=true] span::after{transform:translateX(20px);background:var(--dark-ink)}
 .switch:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:16px}
 @media(prefers-reduced-motion:reduce){.switch span,.switch span::after{transition:none}}
+
+/* Settings: the code for app reviewers (Android) */
+.set-review{width:100%;margin:14px 0 4px;text-align:left}
+.set-review label{display:block;font-size:13px;margin-bottom:6px}
+.set-review div{display:flex;gap:8px}
+.set-review input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px}

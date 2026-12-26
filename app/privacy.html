@@ -8,6 +8,9 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f5f2" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#142c35" />
   <link rel="stylesheet" href="style.css" />
+  <script src="cozy-config.js"></script>
+  <script src="cozy.js"></script>
+  <script>Cozy.back = () => { Cozy.home(); return true; };</script>
 </head>
 <body>
   <main class="home prose">
@@ -20,7 +23,7 @@
     <p>Nothing is sent until you've answered a short note about this on the home screen. You can turn it off at any time in the app: open Settings (the gear) and switch off Share play counts. Counting stops, and any counts waiting on your device are deleted. Counts already sent can't be picked out and removed, because nothing in them says whose they were.</p>
     <p>The totals are kept in our database at Supabase, for as long as they're useful for improving the games. As with any internet connection, Supabase receives your device's IP address when counts are sent. We don't store it with the counts or use it.</p>
     <h2>Purchases and email</h2>
-    <p>Purchases are handled by Apple. The app asks Apple whether you own "Unlock everything" so it can open every level. We never see your name or payment details.</p>
+    <p>Purchases are handled by <span data-shop="ios">Apple</span><span data-shop="android" hidden>Google Play</span>. The app asks <span data-shop="ios">Apple</span><span data-shop="android" hidden>Google Play</span> whether you own "Unlock everything" so it can open every level. We never see your name or payment details.</p>
     <p>If you email us, we use your address and message only to reply to you.</p>
     <p>Questions? Write to <a href="mailto:support@cozyhillgames.com">support@cozyhillgames.com</a>.</p>
   </main>
