@@ -51,7 +51,7 @@ if (window.Cozy) Cozy.levelDone(level, { mode });
 | Daily | Always |
 | Practice | The Easy tier |
 
-Playing offline and progress saved on the device are free too. Extra themes and cloud sync will be part of the unlock once they are built; the paywall lists them only then.
+Playing offline and progress saved on the device are free too. Cloud sync will be part of the unlock once it is built; the paywall lists it only then.
 
 Levels count from 1. The check happens only as play starts, so a player who is past the free levels can still open the game, use its menu, and switch to the daily puzzle or easy practice.
 

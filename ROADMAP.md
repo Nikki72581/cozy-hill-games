@@ -12,7 +12,9 @@ Details live in the linked issues. The [milestones](https://github.com/Nikki7258
 In this order:
 1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
 2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
-3. [#26](https://github.com/Nikki72581/cozy-hill-games/issues/26) Extra color themes, part of the unlock
+
+## Being planned
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. The release isn't decided yet
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
@@ -20,13 +22,15 @@ In this order:
 
 ## Waiting on a decision from Nicole
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
-- Design previews, parked for later: [Pour Garden graphics](https://github.com/Nikki72581/pour/pull/13) and [the same graphics in the app](https://github.com/Nikki72581/cozy-hill-games/pull/43)
 
 ## Decisions
 Newest first. Add a dated line when something is decided. If a decision changes, add a new line and mark the old one as replaced.
 
 | Date | Decision |
 |---|---|
+| Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
+| Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
+| Dec 26, 2026 | No extra color themes in the unlock for now. |
 | Dec 26, 2026 | On the web, new players get Easy practice only. Harder practice is in the app. |
 | Dec 26, 2026 | New web players stop at level 20 and are pointed to the App Store and Google Play, on computers too. |
 | Dec 26, 2026 | Web players start again at level 1 in the app until cloud sync exists. |
