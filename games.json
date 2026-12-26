@@ -92,7 +92,7 @@
         "pour.practice.v1.expert.rewards",
         "pour.practice.v1.extreme.rewards"
       ],
-      "release": "11019afbf261f5de3d85fec6ade132b3e55f815a"
+      "release": "2e4d97fcec1d1fa840a7773b5bcec2bd255b001e"
     },
     {
       "id": "kindred",
@@ -115,7 +115,7 @@
         "kindred.practice.v1.expert.rewards",
         "kindred.practice.v1.extreme.rewards"
       ],
-      "release": "dace181417168a47178f82d7e8829ef79b4e12fb"
+      "release": "51c0218b77ea1d685b2295755031f5ddcc2fb65b"
     }
   ],
   "counts": {
