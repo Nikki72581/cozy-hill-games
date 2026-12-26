@@ -13,12 +13,20 @@ In this order:
 1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
 2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
 
+## Next: 1.3
+In this order:
+1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android
+2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements
+3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet
+
+Kept out of 1.2 so nothing changes while Google reviews it.
+
 ## Being planned
 - [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. The release isn't decided yet
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
-- [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center achievements and a Kindred daily leaderboard
+- [#66](https://github.com/Nikki72581/cozy-hill-games/issues/66) Challenge a friend to the daily, through Game Center. After #27
 
 ## Waiting on a decision from Nicole
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
@@ -29,6 +37,9 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Date | Decision |
 |---|---|
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
+| Dec 26, 2026 | Reminders are off until the player says yes, once a day at most, scheduled by the phone itself, and never mention the unlock ([#64](https://github.com/Nikki72581/cozy-hill-games/issues/64)). |
+| Dec 26, 2026 | Game Center has four leaderboards, none timed, and 22 achievements, as listed in [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27). |
+| Dec 26, 2026 | 1.3 is reminders, Game Center and game suggestions. |
 | Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
 | Dec 26, 2026 | No extra color themes in the unlock for now. |
 | Dec 26, 2026 | On the web, new players get Easy practice only. Harder practice is in the app. |

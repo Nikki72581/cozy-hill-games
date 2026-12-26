@@ -11,7 +11,8 @@
 //   - the web-only scripts are left out (pwa.js: the app has no service worker;
 //     more-games.js/.css: the app's home screen replaces them)
 //   - cozy.js is added before the game's own scripts, so the game can ask
-//     window.Cozy about locked levels and the menu's More games button goes home
+//     window.Cozy about locked levels and the menu's More games button goes home,
+//     and reminders.js after it, so finishing a daily updates the reminders
 //   - addresses that start at the site root ("/icons/...") are made relative,
 //     because in the app each game lives in its own folder
 //   - Google Fonts links point at copies bundled in www/fonts/, so the app
@@ -47,7 +48,7 @@ const publicConfig = {
   counts: config.counts,
   productId: config.productId,
   reviewCodeHash: config.reviewCodeHash,
-  games: config.games.map(({ id, name, tagline, freeLevels, modes }) => ({ id, name, tagline, freeLevels, modes })),
+  games: config.games.map(({ id, name, tagline, freeLevels, modes, dailyDone }) => ({ id, name, tagline, freeLevels, modes, dailyDone })),
 };
 fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);
 
@@ -120,7 +121,7 @@ for (const g of config.games) {
     .replace(/<link[^>]*href="[^"]*more-games[^"]*\.css[^"]*"[^>]*>\s*/g, '')
     .replace(/<link[^>]*rel="manifest"[^>]*>\s*/g, '')
     .replace(/(src|href)="\/(?!\/)/g, '$1="./')
-    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
+    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <script src="../../reminders.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
   fs.writeFileSync(page, html);
   console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
 }

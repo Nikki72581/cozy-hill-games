@@ -201,3 +201,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offse
 .set-review label{display:block;font-size:13px;margin-bottom:6px}
 .set-review div{display:flex;gap:8px}
 .set-review input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px}
+
+/* Daily reminders: the offer on the home screen, and the time in Settings */
+.offer{padding:16px;border-radius:14px;background:var(--face);box-shadow:0 0 0 1px var(--line),0 6px 18px var(--shadow)}
+.offer b{font-size:17px;font-weight:650;letter-spacing:-.025em}
+.offer p{margin:4px 0 12px;font-size:14px;line-height:1.5;color:var(--soft)}
+.offer label,.set-time{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:550}
+.offer div{display:flex;gap:10px;margin-top:14px}
+.offer .pill{flex:1;min-height:44px;border:1px solid var(--btn-line);cursor:pointer;font-family:inherit}
+.offer .pill.dark{border-color:var(--dark)}
+.offer input,.set-time input{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;color:inherit;background:var(--paper);border:1px solid var(--btn-line);border-radius:10px}
+.offer-note{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.offer-note:empty{display:none}
+.set-time{width:100%;margin:4px 0}
+.set-time[hidden]{display:none}
+.set-row{width:100%}
