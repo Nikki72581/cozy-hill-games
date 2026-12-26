@@ -48,14 +48,14 @@ UNLOCK EVERYTHING
 One in-app purchase opens every level of every game, including games we add later. You pay once, and there is no subscription.
 
 ## App content answers
-Agreed by Nicole, Dec 25, 2026. If the app changes, check these again.
+Agreed by Nicole and saved in Play Console, Dec 25, 2026. If the app changes, check these again. The content rating answers No to gambling and alcohol: Kindred only has "Poker" and "Blackjack" as card game names and "Rum Raisin" as an ice cream.
 
 | Section | Answer |
 |---|---|
 | Sign in details | **Yes, part of the app is restricted.** Nothing needs a sign-in, but Google also counts paid content, and we have the unlock. Reviewers get in with the code below |
 | Ads | No ads |
 | Content rating | Game. No violence, fear, sexual content, bad language, drugs or gambling. Players can't talk to each other or share their location. **Yes** to digital purchases |
-| Target audience | 13 and over. Including younger children brings in Google's extra Families rules |
+| Target audience | 13 and over. Google's Families policy can still apply to younger teens in some countries, so keep the app free of ads and personal data, or check that policy first |
 | Government, financial, health | No to all three |
 | Advertising ID | Not used. Nothing in the app's code or libraries asks for it. |
 
