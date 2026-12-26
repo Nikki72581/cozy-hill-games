@@ -94,10 +94,11 @@ try {
   await sleep(2000);
   sh('input', 'keyevent', 'KEYCODE_HOME');
   await sleep(2000);
-  sh('am', 'kill', APP); // closed by the phone, not force-stopped, which would also drop the reminders
+  // Closed the way the phone does it. Force-stopping would also drop the reminders.
+  const running = () => { try { return sh('pidof', APP).trim(); } catch { return ''; } };
+  sh('run-as', APP, 'kill', '-9', running());
   await sleep(2000);
-  let closed = true;
-  try { closed = !sh('pidof', APP).trim(); } catch { /* not running */ }
+  if (running()) throw new Error('Could not close the app to try the reminder');
   sh('cmd', 'statusbar', 'expand-notifications');
   await sleep(3000);
   shot('reminder');
@@ -109,7 +110,7 @@ try {
   await until('Tapping the reminder to open the Sandfall daily', "document.readyState==='complete' && window.COZY_GAME==='sandfall' && JSON.parse(localStorage.getItem('sandfall.mode'))==='daily'", 90);
   await sleep(4000);
   shot('reminder-opened');
-  console.log(`::notice::${n} reminders planned. Tapping one${closed ? ' with the app closed' : ''} opened the Sandfall daily`);
+  console.log(`::notice::${n} reminders planned. Tapping one with the app closed opened the Sandfall daily`);
   sh('input', 'keyevent', 'KEYCODE_BACK');
   await until('Back from the reminder', HOME);
 
