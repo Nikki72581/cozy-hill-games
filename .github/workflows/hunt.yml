@@ -1,0 +1,56 @@
+name: Crash hunt
+on: { push: { branches: [emulator-crash-hunt] } }
+permissions: { contents: read }
+concurrency: { group: hunt, cancel-in-progress: true }
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [as-is, no-tracking, tracking-on, no-smoothing, plain-cube, flat-game]
+        round: [1, 2]
+        api: [36]
+        include:
+          - { variant: as-is, round: android-15, api: 35 }
+          - { variant: as-is, round: android-14, api: 34 }
+    name: ${{ matrix.variant }} ${{ matrix.round }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:release
+      - run: node hunt/patch.mjs ${{ matrix.variant }}
+      - run: npx cap sync android
+      - run: |
+          cd android; chmod +x gradlew
+          for n in 1 2 3; do ./gradlew assembleDebug --console=plain -q && break; sleep 20; done; ./gradlew --stop
+          sudo apt-get install -y -q gdb > /dev/null 2>&1 || true
+      - name: Run it
+        run: |
+          sudo chmod 666 /dev/kvm; ulimit -c unlimited; sudo sysctl -q kernel.core_pattern=/tmp/core.%e.%p
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
+          BIN=$ANDROID_HOME/cmdline-tools/latest/bin; IMG='system-images;android-${{ matrix.api }};google_apis;x86_64'; export PATH=$PATH:$ANDROID_HOME/platform-tools
+          (yes || true) | $BIN/sdkmanager --licenses > /dev/null; $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
+          echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
+          $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          phone=$!
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+          node hunt/run.mjs ${{ matrix.variant }}; r=$?
+          exec 3>&1
+          if [ $r != 0 ]; then
+            sleep 2
+            if kill -0 $phone 2>/dev/null; then echo '::warning::the emulator is still running'; timeout 20 adb logcat -d -b crash | tail -12 | cut -c1-200 | sed 's/^/::warning::app log: /'
+            else wait $phone; echo "::warning::the emulator program ended with code $?"
+              c=$(ls -S /tmp/core.* 2>/dev/null | head -1)
+              [ -n "$c" ] && gdb -batch -ex bt "$(ls $ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless)" "$c" 2>/dev/null | grep -E '^#|terminated' | head -7 | cut -c1-230 | sed 's/^/::warning::/'
+              tail -3 emulator.log | cut -c1-230 | sed 's/^/::warning::emulator: /'
+            fi
+          fi
+          exit $r
+        shell: bash {0}
