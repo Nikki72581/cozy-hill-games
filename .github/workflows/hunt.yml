@@ -7,8 +7,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [untangle-as-is, pour-as-is]
-        how: [debugger, mesa, mesa-again, older-emulator, angle]
+        variant: [untangle, spheresweeper, sandfall, pour, kindred]
+        how: [angle-1, angle-2]
     name: ${{ matrix.variant }} ${{ matrix.how }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -38,7 +38,7 @@ jobs:
             mesa*) sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgles2 libglx-mesa0 mesa-utils libxcb-cursor0 libpulse0 libnss3 libxkbfile1 libxkbcommon-x11-0 > /dev/null 2>&1
               Xvfb :99 -screen 0 1280x2600x24 +extension GLX > /dev/null 2>&1 & export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; sleep 3
               glxinfo -B | grep -i 'renderer string'; OPTS="-gpu host" ;;
-            angle) OPTS="-no-window -gpu swangle_indirect" ;;
+            angle*) OPTS="-no-window -gpu swangle_indirect" ;;
             older-emulator) for b in 12414864 11237101 10696886; do curl -sfL -o /tmp/e.zip https://dl.google.com/android/repository/emulator-linux_x64-$b.zip && break; done
               unzip -q /tmp/e.zip -d /tmp/old && EMU=/tmp/old/emulator && cp $ANDROID_HOME/emulator/package.xml $EMU/ 2>/dev/null; export ANDROID_SDK_ROOT=$ANDROID_HOME ;;
           esac

@@ -1,6 +1,6 @@
 // Opens one game over and over and says how many times it survived.
 import { execFileSync } from 'node:child_process';
-const v = process.argv[2], TIMES = 12, APP = 'com.cozyhillgames.app', id = v.startsWith('pour') ? 'pour' : 'untangle';
+const v = process.argv[2], TIMES = 20, APP = 'com.cozyhillgames.app', id = v;
 const sh = (...a) => execFileSync('adb', ['shell', ...a], { timeout: 25000 }).toString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function page(code) {
@@ -17,7 +17,7 @@ try {
   sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);
   await until("document.readyState==='complete' && !!document.querySelector('#tiles .tile')", 120);
   // Real choices, but counts go nowhere in this experiment (hunt/patch.mjs)
-  await page(`(()=>{localStorage.setItem('cozy.counts.on', '${v === 'tracking-on' ? 'true' : 'false'}')})()`);
+  await page(`(()=>{localStorage.setItem('cozy.counts.on', 'true')})()`);
   for (; n < TIMES; n++) {
     await page(`location.href='https://localhost/games/${id}/index.html?n=${n}'`);
     await until(`document.readyState==='complete' && location.search==='?n=${n}'`, 45);
