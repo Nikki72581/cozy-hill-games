@@ -1,6 +1,6 @@
 // Opens one game over and over and says how many times it survived.
 import { execFileSync } from 'node:child_process';
-const v = process.argv[2], TIMES = 12, APP = 'com.cozyhillgames.app', id = v === 'flat-game' ? 'pour' : 'untangle';
+const v = process.argv[2], TIMES = 12, APP = 'com.cozyhillgames.app', id = v.startsWith('pour') ? 'pour' : 'untangle';
 const sh = (...a) => execFileSync('adb', ['shell', ...a], { timeout: 25000 }).toString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function page(code) {
