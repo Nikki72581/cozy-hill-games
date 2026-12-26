@@ -26,6 +26,9 @@ if (!ASC_KEY_ID || !ASC_ISSUER_ID || !ASC_KEY_FILE) {
   console.error('Set ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_FILE first. The steps are in store/game-center.md');
   process.exit(1);
 }
+const stop = (why) => { console.error(`${why}\nNothing was created. The steps are in store/game-center.md`); process.exit(1); };
+if (/your-/.test(ASC_KEY_ID + ASC_ISSUER_ID)) stop('ASC_KEY_ID or ASC_ISSUER_ID still has the example text. Put your own IDs in.');
+if (!fs.existsSync(ASC_KEY_FILE)) stop(`There's no key file at ${ASC_KEY_FILE}`);
 const key = crypto.createPrivateKey(fs.readFileSync(ASC_KEY_FILE));
 const b64 = (v) => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
 function token() {
