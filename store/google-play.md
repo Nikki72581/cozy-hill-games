@@ -52,11 +52,12 @@ Agreed by Nicole, Dec 25, 2026. If the app changes, check these again.
 
 | Section | Answer |
 |---|---|
-| Sign in details | Nothing needs a sign-in |
+| Sign in details | **Yes, part of the app is restricted.** Nothing needs a sign-in, but Google also counts paid content, and we have the unlock. Reviewers need a way in that doesn't involve buying it. Not saved yet: waiting on how we do that |
 | Ads | No ads |
 | Content rating | Game. No violence, fear, sexual content, bad language, drugs or gambling. Players can't talk to each other or share their location. **Yes** to digital purchases |
 | Target audience | 13 and over. Including younger children brings in Google's extra Families rules |
 | Government, financial, health | No to all three |
+| Advertising ID | Not used. Nothing in the app's code or libraries asks for it. Not saved yet: waiting for Nicole's OK |
 
 **Data safety** (matches what we tell Apple)
 
@@ -96,7 +97,7 @@ keytool -genkeypair -v -keystore ~/cozy-hill-upload.jks -alias upload -keyalg RS
 
 It asks for a new password, then your name and business. Save the password and a copy of `cozy-hill-upload.jks` in your password manager. Never put either in GitHub or in a chat.
 
-**2. Get the file.** On the pull request's or `main`'s latest **Android** run on GitHub, open **Summary**, then **Artifacts**, and download `cozy-hill-android-upload`.
+**2. Get the file.** Sign in to GitHub first, because files can't be downloaded signed out. On the pull request's or `main`'s latest **Android** run on GitHub, open **Summary**, scroll down to **Artifacts**, and download `cozy-hill-android-upload`. The file is good if **build** is green, even if **emulator** is red.
 
 **3. Sign it.** In **Terminal**:
 
