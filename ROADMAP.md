@@ -27,6 +27,8 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 25, 2026 | On Google Play everywhere except the EU and mainland China for now, the same as the App Store. |
+| Dec 25, 2026 | On Google Play the app is for ages 13 and over. |
 | Dec 24, 2026 | Google Play uses an organization (business) developer account, which is set up. Google's 12-tester rule is for personal accounts. |
 | Dec 24, 2026 | The home page keeps its current design. The [collection-first redesign](https://github.com/Nikki72581/cozy-hill-games/pull/41) was turned down. |
 | Dec 24, 2026 | The app counts plays, starting with 1.1. The counts are anonymous totals in our Supabase database, on by default with an off switch in Settings. Apple requires asking first, so a one-time note does that. |

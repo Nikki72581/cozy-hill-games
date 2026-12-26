@@ -11,6 +11,7 @@ Text and answers for Play Console (#29). Change anything here first, then paste 
 | Email | support@cozyhillgames.com | |
 | Website | https://cozyhillgames.com | |
 | Privacy policy | https://cozyhillgames.com/privacy | |
+| Countries | Everywhere except the EU and mainland China | |
 
 Graphics are in `store/google-play`: `icon-512.png`, `feature-1024x500.png` and six phone screenshots in `phone`, in upload order. The screenshots are the app's own pages at phone size with a caption added, not photos of a real phone.
 
@@ -47,7 +48,7 @@ UNLOCK EVERYTHING
 One in-app purchase opens every level of every game, including games we add later. You pay once, and there is no subscription.
 
 ## App content answers
-Suggested answers. Nicole confirms them, because they are her declarations to Google.
+Agreed by Nicole, Dec 25, 2026. If the app changes, check these again.
 
 | Section | Answer |
 |---|---|
