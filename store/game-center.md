@@ -27,7 +27,20 @@ node scripts/game-center-setup.mjs --create
 
 It leaves alone what's already there. If it stops, run it again and it carries on.
 
-## 3. With the 1.3 release
-On the 1.3 version's page in App Store Connect, turn on **Game Center**, and add the four leaderboards and 22 achievements. They're reviewed with the app.
+## 3. Make them testable
+Apple only shows new leaderboards and achievements, even in test builds, once they're added to an app version.
 
-The daily leaderboards start at a midnight UTC soon after they're created.
+1. In App Store Connect, open Cozy Hill Games. Beside **iOS App** in the sidebar, press **+** and add version **1.3**.
+2. On the 1.3 page, scroll down to **Game Center**, tick it, and press **Save**.
+3. In the same Terminal window as step 2 above:
+
+```
+node scripts/game-center-setup.mjs --draft
+```
+
+That puts everything in a draft submission. It never sends anything for review.
+
+Test builds use the same Game Center as the live app, so test scores are real. Remove them from the leaderboards in App Store Connect before 1.3 goes live.
+
+## 4. With the 1.3 release
+Submit the draft together with the 1.3 app version. Apple wants the first ones reviewed with the app.

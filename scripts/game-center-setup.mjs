@@ -3,6 +3,8 @@
 //
 //   node scripts/game-center-setup.mjs            only shows what's missing
 //   node scripts/game-center-setup.mjs --create   creates what's missing
+//   node scripts/game-center-setup.mjs --draft    adds them all to a draft submission, which
+//                                                 Apple needs before they can be tested
 //
 // It leaves alone whatever is already there, so it's safe to run again if it stops
 // halfway. The one thing it replaces is a picture that never finished uploading.
@@ -16,8 +18,10 @@ import fs from 'node:fs';
 
 const API = process.env.ASC_API || 'https://api.appstoreconnect.apple.com';
 const create = process.argv.includes('--create');
+const draft = process.argv.includes('--draft');
 const root = new URL('../', import.meta.url);
 const { idPrefix, leaderboards, achievements } = JSON.parse(fs.readFileSync(new URL('game-center.json', root), 'utf8'));
+const { appVersion } = JSON.parse(fs.readFileSync(new URL('games.json', root), 'utf8'));
 const { appId: bundleId } = JSON.parse(fs.readFileSync(new URL('capacitor.config.json', root), 'utf8'));
 const LOCALE = 'en-US';
 
@@ -107,12 +111,40 @@ async function setUp(kind, item, existing, detail) {
   return done.length ? done : ['already there'];
 }
 
+// Adds everything to a draft submission. It stays a draft: this script has no way to submit it.
+async function addToDraft(app, detail) {
+  const version = (await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=50`)).find((v) => v.attributes.versionString === appVersion);
+  if (!version) throw new Error(`There's no iOS version ${appVersion} in App Store Connect yet. Add it there first, and tick Game Center on its page.`);
+  const on = await get(`/v1/appStoreVersions/${version.id}/gameCenterAppVersion`, true);
+  if (!on || !on.data || on.data.attributes.enabled === false) throw new Error(`Game Center isn't ticked for iOS version ${appVersion} in App Store Connect. Tick it on that version's page, and save.`);
+  console.log(`iOS ${appVersion}: Game Center is on\n`);
+  let submission = (await all(`/v1/apps/${app.id}/reviewSubmissions?filter[platform]=IOS&filter[state]=READY_FOR_REVIEW`))[0];
+  if (!submission) submission = await post('/v1/reviewSubmissions', 'reviewSubmissions', { platform: 'IOS' }, { app: to('apps', app.id) });
+  for (const [K, items, list] of [['gameCenterLeaderboard', leaderboards, 'gameCenterLeaderboardsV2'], ['gameCenterAchievement', achievements, 'gameCenterAchievementsV2']]) {
+    const existing = await all(`/v1/gameCenterDetails/${detail.id}/${list}?limit=200`);
+    for (const item of items) {
+      const thing = existing.find((x) => x.attributes.vendorIdentifier === idPrefix + item.id);
+      if (!thing) throw new Error(`${item.name} hasn't been created yet. Run this with --create first.`);
+      const [v] = await all(`/v2/${K}s/${thing.id}/versions`);
+      const add = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED'].includes(v.attributes.state);
+      if (add) await post('/v1/reviewSubmissionItems', 'reviewSubmissionItems', undefined, { reviewSubmission: to('reviewSubmissions', submission.id), [`${K}Version`]: to(`${K}Versions`, v.id) });
+      console.log(`${item.name.padEnd(30)} ${add ? 'added to the draft' : `already ${v.attributes.state.toLowerCase().replaceAll('_', ' ')}`}`);
+    }
+  }
+  console.log('\nDone. Everything is in a draft submission. Nothing has been sent to Apple for review.');
+}
+
 try {
   const app = (await get(`/v1/apps?filter[bundleId]=${bundleId}`)).data.find((a) => a.attributes.bundleId === bundleId);
   if (!app) throw new Error(`This key can't see an app called ${bundleId}`);
-  console.log(`${app.attributes.name} (${bundleId})${create ? '' : ': only looking, nothing will change'}\n`);
+  console.log(`${app.attributes.name} (${bundleId})${create || draft ? '' : ': only looking, nothing will change'}\n`);
   let detail = await get(`/v1/apps/${app.id}/gameCenterDetail`, true).then((r) => r && r.data);
   if (!detail && create) detail = await post('/v1/gameCenterDetails', 'gameCenterDetails', {}, { app: to('apps', app.id) });
+  if (draft) {
+    if (!detail) throw new Error('Nothing has been created yet. Run this with --create first.');
+    await addToDraft(app, detail);
+    process.exit(0);
+  }
   for (const [kind, items, list] of [['leaderboard', leaderboards, 'gameCenterLeaderboardsV2'], ['achievement', achievements, 'gameCenterAchievementsV2']]) {
     const existing = detail ? await all(`/v1/gameCenterDetails/${detail.id}/${list}?limit=200`) : [];
     for (const item of items) console.log(`${kind.padEnd(12)} ${item.name.padEnd(30)} ${(await setUp(kind, item, existing, detail && detail.id)).join(', ')}`);
