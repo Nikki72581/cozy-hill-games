@@ -27,6 +27,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 26, 2026 | On the web, new players get Easy practice only. Harder practice is in the app. |
 | Dec 26, 2026 | New web players stop at level 20 and are pointed to the App Store and Google Play, on computers too. |
 | Dec 26, 2026 | Web players start again at level 1 in the app until cloud sync exists. |
 | Dec 26, 2026 | When the web games stop at level 20, players in the EU and mainland China can keep going, because they can't get the app. |
