@@ -7,10 +7,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [untangle-no-blur, pour-no-blur, plain-cube-blur, untangle-no-sound, pour-as-is]
-        round: [1, 2, 3]
-        api: [36]
-    name: ${{ matrix.variant }} ${{ matrix.round }}
+        variant: [untangle-as-is, pour-as-is]
+        how: [debugger, mesa, mesa-again, older-emulator, angle]
+    name: ${{ matrix.variant }} ${{ matrix.how }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -31,23 +30,37 @@ jobs:
         run: |
           sudo chmod 666 /dev/kvm; ulimit -c unlimited; sudo sysctl -q kernel.core_pattern=/tmp/core.%e.%p
           export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
-          BIN=$ANDROID_HOME/cmdline-tools/latest/bin; IMG='system-images;android-${{ matrix.api }};google_apis;x86_64'; export PATH=$PATH:$ANDROID_HOME/platform-tools
+          BIN=$ANDROID_HOME/cmdline-tools/latest/bin; IMG='system-images;android-36;google_apis;x86_64'; export PATH=$PATH:$ANDROID_HOME/platform-tools
           (yes || true) | $BIN/sdkmanager --licenses > /dev/null; $BIN/sdkmanager emulator platform-tools "$IMG" > /dev/null
           echo no | $BIN/avdmanager create avd -n phone -k "$IMG" -d pixel_7
-          $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          HOW=${{ matrix.how }}; EMU=$ANDROID_HOME/emulator; OPTS="-no-window -gpu swiftshader_indirect"
+          case $HOW in
+            mesa*) sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgles2 libglx-mesa0 mesa-utils libxcb-cursor0 libpulse0 libnss3 libxkbfile1 libxkbcommon-x11-0 > /dev/null 2>&1
+              Xvfb :99 -screen 0 1280x2600x24 +extension GLX > /dev/null 2>&1 & export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; sleep 3
+              glxinfo -B | grep -i 'renderer string'; OPTS="-gpu host" ;;
+            angle) OPTS="-no-window -gpu swangle_indirect" ;;
+            older-emulator) for b in 12414864 11237101 10696886; do curl -sfL -o /tmp/e.zip https://dl.google.com/android/repository/emulator-linux_x64-$b.zip && break; done
+              unzip -q /tmp/e.zip -d /tmp/old && EMU=/tmp/old/emulator && cp $ANDROID_HOME/emulator/package.xml $EMU/ 2>/dev/null; export ANDROID_SDK_ROOT=$ANDROID_HOME ;;
+          esac
+          $EMU/emulator -version 2>/dev/null | grep -m1 -i 'emulator version' | sed 's/^/::notice::/'
+          $EMU/emulator -avd phone -no-audio -no-boot-anim -no-snapshot $OPTS -memory 4096 > emulator.log 2>&1 &
           phone=$!
           timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+          if [ $HOW = debugger ]; then
+            q=$(pgrep -f qemu-system | head -1); echo "attaching to $q"
+            sudo gdb -p $q -batch -ex 'set pagination off' -ex 'handle all nostop noprint pass' -ex 'handle SIGSEGV stop print' -ex 'handle SIGABRT stop print' -ex c -ex 'info threads' -ex bt -ex 'info registers rip' > gdb.log 2>&1 &
+            sleep 25
+          fi
           adb logcat -G 4M; adb logcat -v brief > phone.log 2>/dev/null &
           node hunt/run.mjs ${{ matrix.variant }}; r=$?
           exec 3>&1
           if [ $r != 0 ]; then
-            sleep 2
+            [ $HOW = debugger ] && { sleep 15; grep -E '^#|received signal|SIG' gdb.log | head -9 | cut -c1-240 | sed 's/^/::warning::/'; exit $r; }
+            sleep 20
             if kill -0 $phone 2>/dev/null; then echo '::warning::the emulator is still running'; grep -iE 'F/(DEBUG|libc|chromium)|crashed|render process|cozyhillgames.*(died|kill)|lowmemory' phone.log | tail -14 | cut -c1-230 | sed 's/^/::warning::phone: /'
             else wait $phone; echo "::warning::the emulator program ended with code $?"
-              c=$(ls -S /tmp/core.* 2>/dev/null | head -1)
-              [ -n "$c" ] && gdb -batch -ex bt "$(ls $ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless)" "$c" 2>/dev/null | grep -E '^#|terminated' | head -7 | cut -c1-230 | sed 's/^/::warning::/'
-              tail -3 emulator.log | cut -c1-230 | sed 's/^/::warning::emulator: /'
+              grep -E 'raphics|ERROR|FATAL|render' emulator.log | tail -4 | cut -c1-230 | sed 's/^/::warning::emulator: /'
             fi
           fi
           exit $r
