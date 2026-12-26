@@ -189,7 +189,9 @@ footer a:focus-visible{outline-color:#b8ddce}
 .live-note a{color:#b8ddce;font-weight:650;text-underline-offset:3px}
 .live-note a:hover{color:#fff}
 .store-availability{max-width:none}
-.store-availability p{margin:10px 0 0;max-width:26ch}
+.store-availability{display:grid;gap:10px;justify-content:start}
+.store-availability p{margin:0;max-width:26ch}
+.store-availability .store-button{justify-content:space-between}
 .store-button{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 18px;border-radius:10px;background:var(--action);color:var(--on-action);font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap}
 .store-button:hover{filter:brightness(1.08)}
 .store-button:focus-visible,.live-note a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
