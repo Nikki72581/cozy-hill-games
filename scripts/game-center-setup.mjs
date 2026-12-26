@@ -70,7 +70,7 @@ async function setUp(kind, item, existing, detail) {
       ? { referenceName: item.name, vendorIdentifier, points: item.points, showBeforeEarned: true, repeatable: false }
       : { referenceName: item.name, vendorIdentifier, defaultFormatter: 'INTEGER', submissionType: 'BEST_SCORE', scoreSortType: item.sort,
         // The dailies change at midnight UTC, so their boards do too. The first day is the next one to start.
-        ...(item.daily ? { recurrenceStartDate: new Date(Math.ceil((Date.now() + 3600000) / 86400000) * 86400000).toISOString().replace('.000', ''), recurrenceDuration: 'P1D', recurrenceRule: 'FREQ=DAILY;INTERVAL=1' } : {}) };
+        ...(item.daily ? { recurrenceStartDate: new Date(Math.ceil((Date.now() + 3600000) / 86400000) * 86400000).toISOString().replace('.000', ''), recurrenceDuration: 'PT24H', recurrenceRule: 'FREQ=DAILY;INTERVAL=1' } : {}) };
     thing = await post(`/v2/${K}s`, `${K}s`, attributes,
       { gameCenterDetail: to('gameCenterDetails', detail), versions: { data: [{ type: `${K}Versions`, id: '${first}' }] } },
       [{ type: `${K}Versions`, id: '${first}' }]);

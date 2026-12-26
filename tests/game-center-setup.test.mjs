@@ -76,6 +76,7 @@ test('looks first and changes nothing, then creates everything, and a second run
   assert.match(daily.recurrenceStartDate, /T00:00:00Z$/);
   assert.ok(Date.parse(daily.recurrenceStartDate) > Date.now());
   assert.equal(daily.scoreSortType, 'ASC');
+  assert.equal(daily.recurrenceDuration, 'PT24H'); // Apple turns down P1D
   const before = a.writes.length;
   const again = await a.run('--create');
   assert.equal((again.out.match(/already there/g) || []).length, 26);
