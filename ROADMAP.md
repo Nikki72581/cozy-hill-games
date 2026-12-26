@@ -14,7 +14,7 @@ In this order:
 2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
 
 ## Being planned
-- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. The release isn't decided yet
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
 | Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
 | Dec 26, 2026 | No extra color themes in the unlock for now. |
@@ -53,6 +54,15 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Dec 15, 2026 | Cloud sync uses player accounts, not iCloud. Accounts are never required. The database is Supabase. |
 | Dec 15, 2026 | Using a hint rules out a Perfect, in every game. |
 | Dec 15, 2026 | Keep a copy of the design from before the December refresh (the `before-refresh` branches). Don't delete those branches. |
+
+## How the graphics refresh works
+Merging to a game's `main` updates its website right away, but the apps wait for a new version. So the new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) stay off `main` until every game is ready.
+
+- **Each repo uses the same branch name, `graphics-refresh`.** Create it from `main` when work on that game starts.
+- **Graphics pull requests go into `graphics-refresh`,** never `main`.
+- **Everything else still goes to `main`:** bug fixes, the level 20 limit and store updates. Then bring `main` into `graphics-refresh`, so the two don't drift apart.
+- **To preview all five games together,** the `graphics-refresh` branch of this repo builds the app from the versions listed in `games.design-preview.json`. Update that list after each graphics merge. `games.json`, which real app releases use, isn't touched.
+- **On release day,** when Nicole says so: the new app versions are approved first, then each `graphics-refresh` is merged to `main`.
 
 ## How we plan
 - **New issues go in this repo**, whichever game they're about, with a `game:` label and a priority from `P1` to `P4`. Use no game label if it's about the app, the website or every game.
