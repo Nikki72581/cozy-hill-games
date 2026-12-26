@@ -54,6 +54,50 @@ Use the refined Garden study as the quality benchmark: richer glass, moss, shelv
 
 [Open full-size reference](current/08-twilight.webp)
 
+## Completion-state studies (corked bottles)
+
+These four additional visual studies show the **completed/stoppered bottle state** in both light and dark mode, next to open bottles. The original eight theme mockups remain the primary reference for the overall layout and style.
+
+### Garden — completed bottles
+
+Natural cork topped with a small daisy and leaves.
+
+![Garden completion state, light and dark mode](completion/garden-completed.webp)
+
+[Open full-size reference](completion/garden-completed.webp)
+
+### Woodland Cabin — completed bottles
+
+Warm, tactile acorn-shaped stopper.
+
+![Woodland Cabin completion state, light and dark mode](completion/woodland-cabin-completed.webp)
+
+[Open full-size reference](completion/woodland-cabin-completed.webp)
+
+### Classic Paper — completed bottles
+
+Simple tapered natural cork with fine pores.
+
+![Classic Paper completion state, light and dark mode](completion/classic-paper-completed.webp)
+
+[Open full-size reference](completion/classic-paper-completed.webp)
+
+### Neon — completed bottles
+
+Graphite plug with a cool cyan illuminated glass orb. Proposed refresh of the existing orb, not a new gameplay mechanic.
+
+![Neon completion state, light and dark mode](completion/neon-completed.webp)
+
+[Open full-size reference](completion/neon-completed.webp)
+
+### Implementation notes
+
+- A stopper appears only when a bottle contains a full, single-color stack, using the existing completion logic and animation. Empty, partial and mixed bottles stay open. The mockup liquid quantities and progress indicators are illustrative, not valid puzzle data or UI specifications.
+- Fit the stopper to the existing bottle neck and preserve the mouth geometry, glass layering, existing layout and live liquid rendering. The stopper is a separate asset/layer with a consistent mouth anchor, not baked into the bottle or background.
+- Match the lighting in both modes. Keep the completion silhouette visibly distinct, with restrained material texture and ornament; respect Reduced Motion and existing accessibility settings.
+- Preserve theme-specific stopper identities. Additional themes not pictured here retain their existing completion concept: Twilight — natural cork; Candy Shop — colorful lollipop (balanced rainbow); Winter Frost — ice crystal; Zen Stone — stacked pebbles. These still need individual visual studies if required.
+- These examples are design references for review, not final production artwork or changes to the live game.
+
 ## Earlier studies
 
 Historical iterations; use the current studies above as the implementation target.

@@ -1,14 +1,14 @@
 # Cozy Hill Games — graphics reference gallery
 
-Versioned archive of 46 design mockups from the Cozy Hill Graphics Studio, December 2026. These are **visual references**, not production-ready sprites, textures or code. The archive preserves all saved mockups, including 29 current studies and 17 earlier iterations. Images are full-dimension WebP copies of the original studio PNGs.
+Versioned archive of 50 design mockups and completion-state studies, December 2026. These are **visual references**, not production-ready sprites, textures or code. The archive preserves all saved mockups, including 29 current theme studies, 4 supplemental Pour completion-state studies, and 17 earlier iterations. Images are full-dimension WebP reference copies.
 
-| Game | Current | Earlier |
-| --- | ---: | ---: |
-| [Pour](pour/README.md) | 8 | 16 |
-| [Untangle](untangle/README.md) | 7 | 1 |
-| [Spheresweeper](spheresweeper/README.md) | 7 | 0 |
-| [Sandfall](sandfall/README.md) | 7 | 0 |
-| Kindred | 0 | 0 |
+| Game | Current | Earlier | Completion-state studies |
+| --- | ---: | ---: | ---: |
+| [Pour](pour/README.md) | 8 | 16 | [4](pour/README.md#completion-state-studies-corked-bottles) |
+| [Untangle](untangle/README.md) | 7 | 1 | 0 |
+| [Spheresweeper](spheresweeper/README.md) | 7 | 0 | 0 |
+| [Sandfall](sandfall/README.md) | 7 | 0 | 0 |
+| Kindred | 0 | 0 | 0 |
 
 ## Implementation principles
 
