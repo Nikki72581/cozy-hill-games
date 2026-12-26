@@ -11,7 +11,7 @@ Details live in the linked issues. The [milestones](https://github.com/Nikki7258
 ## Now: 1.2
 In this order:
 1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
-2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Starts only once Android is live
+2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
 3. [#26](https://github.com/Nikki72581/cozy-hill-games/issues/26) Extra color themes, part of the unlock
 
 ## Later
@@ -19,7 +19,6 @@ In this order:
 - [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center achievements and a Kindred daily leaderboard
 
 ## Waiting on a decision from Nicole
-- [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Before the web limit is built: what do players see where the app isn't available (the EU and mainland China), or on a computer? And is it OK that web progress won't carry into the app until sync exists?
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
 - Design previews, parked for later: [Pour Garden graphics](https://github.com/Nikki72581/pour/pull/13) and [the same graphics in the app](https://github.com/Nikki72581/cozy-hill-games/pull/43)
 
@@ -28,6 +27,10 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 26, 2026 | New web players stop at level 20 and are pointed to the App Store and Google Play, on computers too. |
+| Dec 26, 2026 | Web players start again at level 1 in the app until cloud sync exists. |
+| Dec 26, 2026 | When the web games stop at level 20, players in the EU and mainland China can keep going, because they can't get the app. |
+| Dec 26, 2026 | Web players already past level 20 can keep playing. They see a note that the app is available to download. |
 | Dec 26, 2026 | Google Play Games on PC is off for the app. |
 | Dec 25, 2026 | On Google Play everywhere except the EU and mainland China for now, the same as the App Store. |
 | Dec 25, 2026 | On Google Play the app is for ages 13 and over. |
