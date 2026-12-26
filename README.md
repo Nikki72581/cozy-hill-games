@@ -16,6 +16,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `scripts/build.mjs` | Fetches each game, builds it if it needs building, and puts it all in `www/` |
 | `capacitor.config.json` | The native app settings (bundle ID `com.cozyhillgames.app`, name "Cozy Hill") |
 | `ios/` | The Xcode project |
+| `android/` | The Android Studio project (not released yet, #29) |
 | `resources/icon-1024.png` | The App Store icon |
 | `counts/setup.sql` | The database table behind the play counts |
 | `store/` | The App Store listing text and screenshots |
@@ -135,6 +136,20 @@ The app adds up how often each game is opened, each mode is started, each level 
 
 ### Apple's automatic build (Xcode Cloud)
 Each merge to `main` starts a build on Apple's servers. `ios/App/ci_scripts/ci_post_clone.sh` runs there first: it installs Node, then builds the games from the versions recorded in `games.json`. The result shows as a check on the commit in GitHub.
+
+## Android
+The same home screen and games, in an Android project. Not on Google Play yet (#29).
+
+- **Try it without a Mac or Android Studio:** each pull request that touches the app is built on GitHub (`.github/workflows/android.yml`) and opened on an emulated phone. On the run's page, under **Artifacts**, `cozy-hill-android-test-app` is an app you can install on an Android phone, and `android-screenshots` shows every game.
+- **On your Mac:** `npm run android` builds, copies into the Android project and opens Android Studio.
+- **For Google Play:** the steps, the listing and the form answers are in `store/google-play.md`. GitHub builds the file to upload. On your Mac, `npm run android:release` uses the recorded game versions, and sets the version and a new version code.
+
+What differs from the iPhone app:
+- **The purchase** goes through Google Play, with the same product ID. Google also reports purchases that haven't been paid for yet, and those don't unlock anything until they are (`tests/android.test.mjs`).
+- **Back** goes from a game to the home screen, closes an open sheet, and leaves the app from the home screen (`Cozy.back`).
+- **Wording:** mark text for one shop only with `data-shop="ios"` or `data-shop="android"`. In code, use `Cozy.shop`.
+- **Backups:** Google's cloud backup is off, so the privacy page stays true (progress is only on the device, and deleting the app deletes it).
+- **Play counts** go to the same totals as the iPhone app, with nothing to tell the two apart.
 
 ## Still to do
 - [x] Each game checks `Cozy.gate` as play starts and calls `Cozy.levelDone` after a level
