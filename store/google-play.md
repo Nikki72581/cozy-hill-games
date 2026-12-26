@@ -52,12 +52,12 @@ Agreed by Nicole, Dec 25, 2026. If the app changes, check these again.
 
 | Section | Answer |
 |---|---|
-| Sign in details | **Yes, part of the app is restricted.** Nothing needs a sign-in, but Google also counts paid content, and we have the unlock. Reviewers need a way in that doesn't involve buying it. Not saved yet: waiting on how we do that |
+| Sign in details | **Yes, part of the app is restricted.** Nothing needs a sign-in, but Google also counts paid content, and we have the unlock. Reviewers get in with the code below |
 | Ads | No ads |
 | Content rating | Game. No violence, fear, sexual content, bad language, drugs or gambling. Players can't talk to each other or share their location. **Yes** to digital purchases |
 | Target audience | 13 and over. Including younger children brings in Google's extra Families rules |
 | Government, financial, health | No to all three |
-| Advertising ID | Not used. Nothing in the app's code or libraries asks for it. Not saved yet: waiting for Nicole's OK |
+| Advertising ID | Not used. Nothing in the app's code or libraries asks for it. |
 
 **Data safety** (matches what we tell Apple)
 
@@ -71,6 +71,13 @@ Agreed by Nicole, Dec 25, 2026. If the app changes, check these again.
 | Why? | Analytics |
 | Encrypted on the way? | Yes |
 | Can people ask for it to be deleted? | No. The counts are totals, with nothing to say whose they were |
+
+### For Google's reviewers
+The code itself is not in this repo. Nicole has it. Under **Sign in details › Yes › Add details**, leave the username and password empty and paste this into **Additional guidance**, with the code filled in:
+
+> No account or sign-in is needed. One in-app purchase, "Unlock everything", opens levels past 20 in each game. To review them without buying: on the home screen, tap the gear (Settings), tap "App review", type the code [CODE] and tap Enter. Every level of every game opens. The code can be used any number of times, anywhere, and doesn't expire.
+
+The code works from the first build made after Dec 25, 2026. To replace it, put the SHA-256 of a new code (capital letters and digits only, no dashes) in `reviewCodeHash` in `games.json`, and release an update.
 
 ## The unlock
 In **Monetize with Play**, once a first upload is in. Google needs to see an app that can take payments before it lets you add one.

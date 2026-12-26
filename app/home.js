@@ -106,7 +106,10 @@
 
   // ---------- Settings ----------
   function renderSettings() {
-    $('setStatus').textContent = Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
+    $('setReviewLink').hidden = !Cozy.review.available;
+    $('setReview').textContent = Cozy.review.isOn() ? 'End app review' : 'App review';
+    $('setReviewForm').hidden = true;
+    $('setStatus').textContent = Cozy.review.isOn() ? 'Everything is unlocked for app review.' : Cozy.isUnlocked() ? 'Everything is unlocked. Thank you!' : `Free levels: the first ${config.freeLevels} of each game.`;
     $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
     $('setCountsRow').hidden = !Cozy.counts.available;
     $('setCounts').setAttribute('aria-checked', String(Cozy.counts.isOn()));
@@ -115,6 +118,18 @@
   $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
   $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
+  $('setReview').addEventListener('click', () => {
+    if (Cozy.review.isOn()) { Cozy.review.off(); renderTiles(); renderSettings(); return; }
+    $('setReviewForm').hidden = !$('setReviewForm').hidden;
+    if (!$('setReviewForm').hidden) $('setReviewCode').focus();
+  });
+  $('setReviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = await Cozy.review.enter($('setReviewCode').value).catch(() => false);
+    if (!ok) { $('setStatus').textContent = "That code didn't work. Please check it and try again."; return; }
+    $('setReviewCode').value = '';
+    renderTiles(); renderSettings();
+  });
   $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
 

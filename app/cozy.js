@@ -62,6 +62,25 @@
     return g && Number.isFinite(g.freeLevels) ? g.freeLevels : config.freeLevels;
   };
 
+  // ---------- App review (Android only) ----------
+  // Google's reviewers can't buy the unlock, so a code in Settings opens every
+  // level for them. games.json holds only the code's SHA-256, since this repo is
+  // public. Changing it there turns the old code off everywhere. It never touches
+  // the purchase. Apple doesn't allow unlock codes, so the iPhone app has none.
+  const review = {
+    available: android && !!config.reviewCodeHash,
+    isOn: () => review.available && store.get('review', '') === config.reviewCodeHash,
+    async enter(code) {
+      const text = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+      const hash = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (!review.available || hash !== config.reviewCodeHash) return false;
+      store.set('review', hash);
+      return true;
+    },
+    off: () => store.set('review', ''),
+  };
+
   const Cozy = {
     inApp: true,
     game,
@@ -71,7 +90,8 @@
     shop: android ? { name: 'Google Play', account: 'Google Account' } : { name: 'the App Store', account: 'Apple Account' },
 
     // ---- The purchase ----
-    isUnlocked: () => store.get('unlocked', false) === true,
+    isUnlocked: () => store.get('unlocked', false) === true || review.isOn(),
+    review,
 
     // Can this level be played? Levels count from 1.
     canPlay(level, mode = 'challenge', tier = '', id = game) {
