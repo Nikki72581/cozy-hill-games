@@ -24,7 +24,7 @@ function open({ saved = {}, game = null, native = true, permission = 'granted', 
     COZY_GAME: game, COZY_CONFIG: { freeLevels: 20, games },
     localStorage: { getItem: (k) => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v); } },
     navigator: {}, document: { hidden: false, addEventListener: (n, f) => { page[n] = f; } }, location: { search: '', href: '' },
-    history: {}, URLSearchParams, Date: Clock, setTimeout: () => {},
+    history: {}, URLSearchParams, Date: Clock, setTimeout: (f) => setImmediate(f),
   };
   if (native) w.Capacitor = { isNativePlatform: () => true, getPlatform: () => platform, Plugins: { LocalNotifications: LN } };
   w.window = w;

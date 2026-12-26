@@ -171,6 +171,12 @@
     $('remindNote').textContent = on ? 'All set. You can change this in Settings.' : PHONE_SAID_NO;
   });
 
+  // ---------- Game Center (gamecenter.js, iPhone and iPad) ----------
+  const GC = Cozy.gameCenter;
+  $('gameCenterBtn').hidden = !GC.available;
+  $('gameCenterBtn').addEventListener('click', () => { $('gameCenterNote').textContent = ''; GC.open(); });
+  GC.onDeclined = () => { $('gameCenterNote').textContent = "You're not signed in to Game Center. You can sign in from your device's Settings, under Game Center."; };
+
   // ---------- The note about play counts ----------
   // Shown once, on the home screen. Nothing is sent until it's answered.
   function askAboutCounts() {

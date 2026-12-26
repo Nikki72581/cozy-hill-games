@@ -9,6 +9,9 @@
  *   if (window.Cozy && !Cozy.gate(level, mode, tier)) return;   // opens the paywall
  *   if (window.Cozy) Cozy.levelDone(level, { mode, tier });   // every mode, daily and practice too
  *
+ * A daily with a leaderboard also passes { day, score }: the puzzle's date, and
+ * the score, or null if this finish isn't ranked (gamecenter.js).
+ *
  * What's free (agreed Dec 2026)
  *   challenge, zen, journey   the first `freeLevels` levels (games.json; 20)
  *   daily                     always
@@ -81,6 +84,7 @@
     off: () => store.set('review', ''),
   };
 
+  const heard = []; // who wants to know about a finished level: reminders.js and gamecenter.js
   const Cozy = {
     inApp: true,
     game,
@@ -108,9 +112,10 @@
     freeLevels,
 
     // ---- Progress, for the home screen ----
-    levelDone(level, { mode = 'challenge', tier = '', stars = 0 } = {}, id = game) {
+    levelDone(level, { mode = 'challenge', tier = '', stars = 0, day = '', score = null } = {}, id = game) {
       if (id) count('done', { game: id, mode, tier, level });
-      if (Cozy.onLevelDone) Cozy.onLevelDone(level, { mode, tier, game: id }); // reminders.js
+      if (id) store.set('finished', { ...store.get('finished', {}), [id]: true }); // any level, in any mode
+      setTimeout(() => heard.forEach((f) => f({ game: id, mode, tier, level, day, score })), 0);
       if (!id || !PROGRESS_MODES.includes(mode)) return;
       const all = store.get('progress', {});
       const p = all[id] || { level: 0, stars: 0 };
@@ -119,6 +124,8 @@
       all[id] = p;
       store.set('progress', all);
     },
+    // Calls back after a finished level, once the game has saved everything about it.
+    onLevelDone: (f) => heard.push(f),
     progress: (id) => (store.get('progress', {})[id] || { level: 0, stars: 0 }),
 
     // ---- Moving between screens ----

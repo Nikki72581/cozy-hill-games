@@ -135,7 +135,7 @@
   tidy();
   sync();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tidy(); sync(); } });
-  Cozy.onLevelDone = (level, { mode }) => { if (mode === 'daily') sync(); }; // the games save the date first
+  Cozy.onLevelDone(({ mode }) => { if (mode === 'daily') sync(); });
 
   // ---------- Tapping one ----------
   // The phone holds on to the tap until a page is listening, so this works from a closed app too.
