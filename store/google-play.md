@@ -2,6 +2,8 @@
 
 Text and answers for Play Console (#29). Change anything here first, then paste it in. The App Store version is in `listing.md`.
 
+**Status:** submitted for Google's review on Dec 26, 2026. Managed publishing is off, so the app goes live by itself once approved. Leave the release and the listing alone until then, unless Google asks for a change.
+
 ## Store listing
 | Field | Text | Limit |
 |---|---|---|
