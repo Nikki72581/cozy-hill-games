@@ -3,7 +3,7 @@
  * Loaded after cozy.js, by the home screen and by every game in the app. The list
  * is in game-center.json. The Apple side is ios/App/App/GameCenter.swift.
  *
- * It does nothing until the player taps the Game Center button on the home screen,
+ * It does nothing until the player opens a list from the trophy on the home screen,
  * because turning it on can bring up Apple's sign-in. After that it connects by itself.
  *
  * Nothing about Game Center is worked out as you play. Each time, everything is
@@ -76,14 +76,14 @@
   const isOn = () => read('cozy.gc.on', false) === true;
   const sync = (banner = false) => { if (GC && isOn()) GC.report({ ...report(), banner }).catch(() => {}); };
 
-  let wanted = false; // they tapped the button, so show Game Center once they're signed in
+  let wanted = ''; // the list they asked for, to show once they're signed in: 'achievements' or 'leaderboards'
   function changed({ signedIn, declined }) {
     const asked = wanted;
-    wanted = false;
+    wanted = '';
     if (signedIn) {
       write('cozy.gc.on', true);
       sync();
-      if (asked) GC.show().catch(() => {});
+      if (asked) GC.show({ list: asked }).catch(() => {});
       return;
     }
     // Signed out, or said no: don't connect by itself again, so Apple's sign-in doesn't keep coming back.
@@ -95,10 +95,10 @@
     available: !!GC && !!list,
     isOn,
     report,
-    // The home screen's button: opens Game Center, signing in first if need be.
-    async open() {
+    // From the home screen: opens one of Game Center's lists, signing in first if need be.
+    async open(what = 'achievements') {
       if (!Cozy.gameCenter.available) return;
-      wanted = true;
+      wanted = what;
       const { signedIn } = await GC.connect().catch(() => ({}));
       if (signedIn && wanted) changed({ signedIn });
       // Otherwise Apple's sign-in is showing, and "change" says how it went.

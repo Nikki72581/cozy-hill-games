@@ -16,7 +16,7 @@ function open({ saved = {}, game = null, platform = 'ios', signedIn = false, now
   const GameCenter = {
     connect: async () => { calls.push('connect'); return { signedIn: apple.signedIn }; },
     report: async (r) => { calls.push('report'); reports.push(r); },
-    show: async () => { calls.push('show'); },
+    show: async ({ list }) => { calls.push(`show ${list}`); },
     addListener: (n, f) => { heard[n] = f; },
   };
   class Clock extends Date { constructor(...a) { super(...(a.length ? a : [Date.parse(now)])); } }
@@ -62,9 +62,12 @@ test('tapping the button signs in, sends earlier progress without banners, then 
   assert.deepEqual(a.calls, ['connect']);
   a.heard.change({ signedIn: true });
   await a.settle();
-  assert.deepEqual(a.calls, ['connect', 'report', 'show']);
+  assert.deepEqual(a.calls, ['connect', 'report', 'show achievements']);
   assert.equal(a.reports[0].banner, false);
   assert.equal(a.Cozy.gameCenter.isOn(), true);
+  a.apple.signedIn = true;
+  await a.Cozy.gameCenter.open('leaderboards');
+  assert.equal(a.calls.at(-1), 'show leaderboards');
 });
 
 test('saying no: a note, and it never connects by itself', async () => {

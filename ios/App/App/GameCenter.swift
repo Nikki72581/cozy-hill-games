@@ -120,15 +120,17 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    /// Opens Apple's Game Center screen, over the app.
+    /// Opens Apple's achievements, or its leaderboards, over the app. Not its dashboard: before
+    /// the game's first release with Game Center, that can look empty even when the lists aren't.
     @objc func show(_ call: CAPPluginCall) {
+        let state: GKGameCenterViewControllerState = call.getString("list") == "leaderboards" ? .leaderboards : .achievements
         DispatchQueue.main.async {
             guard GKLocalPlayer.local.isAuthenticated else {
                 call.resolve(["signedIn": false])
                 return
             }
             GKAccessPoint.shared.parentWindow = self.bridge?.viewController?.view.window
-            GKAccessPoint.shared.trigger(state: .dashboard) {}
+            GKAccessPoint.shared.trigger(state: state) {}
             call.resolve(["signedIn": true])
         }
     }
