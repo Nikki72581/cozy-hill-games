@@ -22,7 +22,8 @@ function open({ saved = {}, game = null, native = true, permission = 'granted', 
   class Clock extends Date { constructor(...a) { super(...(a.length ? a : [Clock.at])); } static at = Date.parse(now); static now() { return Clock.at; } }
   const w = {
     COZY_GAME: game, COZY_CONFIG: { freeLevels: 20, games },
-    localStorage: { getItem: (k) => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v); } },
+    // Like a browser's: the saved keys can be listed
+    localStorage: new Proxy({}, { get: (_, p) => ({ getItem: (k) => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = String(v); } })[p], ownKeys: () => Object.keys(saved), getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) }),
     navigator: {}, document: { hidden: false, addEventListener: (n, f) => { page[n] = f; } }, location: { search: '', href: '' },
     history: {}, URLSearchParams, Date: Clock, setTimeout: (f) => setImmediate(f),
   };
@@ -162,6 +163,88 @@ test('never mentions the unlock or a price', NY(async () => {
   const a = open({ saved: ON() });
   await a.settle();
   for (const n of a.pending.values()) assert.doesNotMatch(n.title + n.body, /unlock|\$|buy|price/i);
+}));
+
+// ---------- Suggesting a game ----------
+const SUGGEST = { 'cozy.suggest.on': 'true' };
+const idea = (a) => a.pending.get(6410);
+const day = (a, n) => { a.Clock.at += n * 86400000; a.page.visibilitychange(); return a.settle(); };
+
+test('suggestions: the first comes a few days after saying yes, for the first game never opened', NY(async () => {
+  const a = open({ saved: { 'untangle.level': '4' } });
+  assert.equal(await a.R.setSuggesting(true), true);
+  assert.equal(a.pending.size, 1); // the daily reminder is a separate yes
+  assert.equal(idea(a).title, "Haven't met Spheresweeper yet?");
+  assert.equal(idea(a).schedule.at.toISOString(), '2026-12-31T14:00:00.000Z');
+  a.heard.localNotificationActionPerformed({ actionId: 'tap', notification: idea(a) });
+  assert.equal(a.w.location.href, './games/spheresweeper/index.html');
+}));
+
+test('suggestions: opening the app does not keep putting it off', NY(async () => {
+  const a = open({ saved: { ...SUGGEST, 'untangle.level': '4' } });
+  await a.settle();
+  await day(a, 1); await day(a, 1);
+  assert.equal(idea(a).schedule.at.toISOString(), '2026-12-31T14:00:00.000Z');
+}));
+
+test('suggestions: a week apart, each game once, then none', NY(async () => {
+  const a = open({ saved: { ...SUGGEST, 'untangle.level': '4', 'kindred.level': '2' } });
+  await a.settle();
+  const seen = [];
+  for (let i = 0; i < 60; i++) {
+    const n = idea(a), at = n && n.schedule.at.getTime();
+    await day(a, 1);
+    if (at && at <= a.Clock.at) seen.push([n.extra.game, at]);
+  }
+  assert.deepEqual(seen.map(([g]) => g), ['spheresweeper', 'sandfall', 'pour']);
+  for (let i = 1; i < seen.length; i++) assert.ok(seen[i][1] - seen[i - 1][1] >= 7 * 86400000 - 3600000);
+  assert.equal(idea(a), undefined);
+}));
+
+test('suggestions: takes the place of that day\'s daily reminder, so never two in a day', NY(async () => {
+  const a = open({ saved: ON({ ...SUGGEST, 'untangle.level': '4' }) });
+  await a.settle();
+  const days = a.times().map((t) => t.slice(0, 10));
+  assert.equal(new Set(days).size, days.length);
+  assert.equal(a.times().filter((t) => t.startsWith('2026-12-31')).length, 1);
+  assert.equal(idea(a).schedule.at.toISOString().slice(0, 10), '2026-12-31');
+}));
+
+test('suggestions: opening the game first drops it, and moves on to the next', NY(async () => {
+  const a = open({ saved: { ...SUGGEST, 'untangle.level': '4' } });
+  await a.settle();
+  open({ saved: a.saved, game: 'spheresweeper' }); // opened, nothing played
+  await day(a, 0);
+  assert.equal(idea(a).extra.game, 'sandfall');
+}));
+
+test('suggestions: someone who stops coming gets one, not a stream', NY(async () => {
+  const a = open({ saved: { ...SUGGEST, 'untangle.level': '4' } });
+  await a.settle();
+  assert.equal([...a.pending.values()].filter((n) => n.title.startsWith("Haven't met")).length, 1);
+  await day(a, 90); // back after three months: the next is later, not at once
+  assert.ok(idea(a).schedule.at.getTime() > a.Clock.at);
+  assert.equal(idea(a).extra.game, 'sandfall');
+}));
+
+test('suggestions: each switch works alone, and off means off', NY(async () => {
+  const a = open({ saved: ON({ ...SUGGEST, 'untangle.level': '4' }), platform: 'android' });
+  await a.settle();
+  await a.R.set(false);
+  assert.deepEqual([...a.pending.keys()], [6410]);
+  await a.R.setTime('18:00');
+  assert.equal(idea(a).schedule.at.getHours(), 18);
+  await a.R.setSuggesting(false);
+  assert.equal(a.pending.size, 0);
+  await a.R.set(true);
+  assert.equal(idea(a), undefined);
+}));
+
+test('suggestions: never mention the unlock, and none once every game has been opened', NY(async () => {
+  for (const g of games) assert.doesNotMatch(g.name + g.tagline, /unlock|\$|buy|price|free level/i);
+  const a = open({ saved: { ...SUGGEST, 'cozy.opened': JSON.stringify(Object.fromEntries(games.map((g) => [g.id, true]))) } });
+  await a.settle();
+  assert.equal(a.pending.size, 0);
 }));
 
 test('in a browser there are no reminders', () => {

@@ -15,9 +15,9 @@ In this order:
 
 ## Next: 1.3
 In this order:
-1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android
-2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements
-3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet
+1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android. Built, and tested on Nicole's iPhone ([#67](https://github.com/Nikki72581/cozy-hill-games/pull/67))
+2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements. Built, and tested on Nicole's iPhone ([#68](https://github.com/Nikki72581/cozy-hill-games/pull/68))
+3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet. Built, not tested on a phone yet
 
 Kept out of 1.2 so nothing changes while Google reviews it.
 
@@ -37,6 +37,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Date | Decision |
 |---|---|
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
+| Dec 26, 2026 | The new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) come after 1.3, as 1.4 or 2.0. |
 | Dec 26, 2026 | Reminders are off until the player says yes, once a day at most, scheduled by the phone itself, and never mention the unlock ([#64](https://github.com/Nikki72581/cozy-hill-games/issues/64)). |
 | Dec 26, 2026 | Game Center has four leaderboards, none timed, and 22 achievements, as listed in [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27). |
 | Dec 26, 2026 | 1.3 is reminders, Game Center and game suggestions. |

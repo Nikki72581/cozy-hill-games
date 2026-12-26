@@ -114,6 +114,17 @@ try {
   sh('input', 'keyevent', 'KEYCODE_BACK');
   await until('Back from the reminder', HOME);
 
+  // Suggesting a game: as if Pour had never been opened
+  const idea = await page(`(async () => { for (const k of Object.keys(localStorage)) if (k.startsWith('pour.')) localStorage.removeItem(k);
+    localStorage.setItem('cozy.opened', '{}'); await Cozy.reminders.setSuggesting(true);
+    const { notifications } = await Capacitor.Plugins.LocalNotifications.getPending(); return (notifications.find((x) => x.id === 6410) || {}).title; })()`);
+  if (idea !== "Haven't met Pour yet?") throw new Error(`Expected a suggestion for Pour, found ${idea}`);
+  console.log('::notice::A game suggestion was planned for Pour, the one game not opened');
+  await page('location.reload()');
+  await sleep(1000);
+  await until('Home again', HOME);
+  shot('new-to-you');
+
   await page("document.getElementById('unlockCard').click()");
   await sleep(1000);
   shot('unlock');

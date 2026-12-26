@@ -126,6 +126,14 @@
     },
     // Calls back after a finished level, once the game has saved everything about it.
     onLevelDone: (f) => heard.push(f),
+    // Games never opened on this device. A game saves something as soon as it opens, so
+    // this also knows about games opened before the app kept its own note.
+    unopened() {
+      const opened = store.get('opened', {});
+      let keys = [];
+      try { keys = Object.keys(localStorage); } catch { /* private mode */ }
+      return config.games.filter((g) => !opened[g.id] && !keys.some((k) => k.startsWith(`${g.id}.`)));
+    },
     progress: (id) => (store.get('progress', {})[id] || { level: 0, stars: 0 }),
 
     // ---- Moving between screens ----
@@ -148,6 +156,7 @@
     store: native ? appStore() : testStore(),
   };
   window.Cozy = Cozy;
+  if (game) store.set('opened', { ...store.get('opened', {}), [game]: true });
 
   // ---------- Play counts ----------
   // How many times each game was opened, each mode started and each level

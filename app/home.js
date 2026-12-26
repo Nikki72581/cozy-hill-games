@@ -12,6 +12,8 @@
   // ---------- Tiles ----------
   function renderTiles() {
     const unlocked = Cozy.isUnlocked();
+    // Only once they've opened something: on a first visit every game is new.
+    const unopened = Cozy.unopened(), fresh = new Set(unopened.length < config.games.length ? unopened.map((g) => g.id) : []);
     const tiles = config.games.map((g) => {
       const p = Cozy.progress(g.id);
       const free = Cozy.freeLevels(g.id);
@@ -19,7 +21,7 @@
       const pct = unlocked ? 100 : Math.min(100, Math.round((Math.min(p.level, free) / free) * 100));
       return `<a class="tile" href="games/${esc(g.id)}/index.html">
         <img class="tile-art" src="art/${esc(g.id)}.svg" alt="" />
-        <b>${esc(g.name)}</b>
+        ${fresh.has(g.id) ? '<span class="new-mark">New to you</span>' : ''}<b>${esc(g.name)}</b>
         <span class="tagline">${esc(g.tagline)}</span>
         <span class="meter">${unlocked ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}<span class="count">${esc(label)}</span></span>
       </a>`;
@@ -137,28 +139,40 @@
   // ---------- Daily reminders (reminders.js) ----------
   const R = Cozy.reminders;
   const PHONE_SAID_NO = "Notifications are off for Cozy Hill. You can allow them in your phone's Settings.";
-  const REMIND_NOTE = $('setRemindNote').textContent;
-  async function renderReminders(note = REMIND_NOTE) {
+  // Settings has two switches, one for each kind, and one time for both.
+  const KINDS = [
+    { sw: 'setRemind', on: R.isOn, set: R.set, note: $('setRemindNote').textContent },
+    { sw: 'setSuggest', on: R.suggesting, set: R.setSuggesting, note: $('setSuggestNote').textContent },
+  ];
+  async function renderReminders(refused = null) {
+    const left = Cozy.unopened().length > 0;
     $('setRemindRow').hidden = !R.available;
+    $('setSuggestRow').hidden = !(R.available && (left || R.suggesting())); // nothing left to suggest
     $('setRemindTime').value = R.time();
-    const draw = (on, text) => {
-      $('setRemind').setAttribute('aria-checked', String(on));
-      $('setRemindTimeRow').hidden = !(R.available && on);
-      $('setRemindNote').textContent = text;
-    };
-    draw(R.isOn(), note);
     // They may have turned notifications off in the phone's own settings since.
-    if (R.available && R.isOn() && !(await R.allowed())) draw(false, PHONE_SAID_NO);
+    const draw = (allowed) => {
+      for (const k of KINDS) {
+        const on = k.on() && allowed;
+        $(k.sw).setAttribute('aria-checked', String(on));
+        $(`${k.sw}Note`).textContent = k === refused || (k.on() && !allowed) ? PHONE_SAID_NO : k.sw === 'setSuggest' && !left ? "You've tried them all." : k.note;
+      }
+      $('setRemindTimeRow').hidden = !(R.available && allowed && KINDS.some((k) => k.on()));
+    };
+    draw(true);
+    if (R.available && KINDS.some((k) => k.on()) && !(await R.allowed())) draw(false);
   }
-  $('setRemind').addEventListener('click', async () => {
-    const want = $('setRemind').getAttribute('aria-checked') !== 'true';
-    const on = await R.set(want);
-    renderOffer();
-    renderReminders(want && !on ? PHONE_SAID_NO : undefined);
-  });
+  for (const k of KINDS) {
+    $(k.sw).addEventListener('click', async () => {
+      const want = $(k.sw).getAttribute('aria-checked') !== 'true';
+      const on = await k.set(want);
+      renderOffer();
+      renderReminders(want && !on ? k : null);
+    });
+  }
   $('setRemindTime').addEventListener('change', () => R.setTime($('setRemindTime').value));
   function renderOffer() {
     $('remindOffer').hidden = !R.shouldOffer();
+    $('remindSuggestRow').hidden = !Cozy.unopened().length;
     if (!$('remindTime').value) $('remindTime').value = R.time();
   }
   $('remindNo').addEventListener('click', () => { R.answered(); renderOffer(); });
@@ -166,6 +180,7 @@
     $('remindYes').disabled = true;
     await R.setTime($('remindTime').value);
     const on = await R.set(true);
+    if (on && !$('remindSuggestRow').hidden && $('remindSuggest').checked) await R.setSuggesting(true);
     $('remindYes').disabled = false;
     renderOffer();
     $('remindNote').textContent = on ? 'All set. You can change this in Settings.' : PHONE_SAID_NO;
