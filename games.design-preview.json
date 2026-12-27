@@ -13,7 +13,7 @@
           "daily"
         ]
       },
-      "release": "227c03c28bb23c0361d2ac9a2da9c4ac32b1b598"
+      "release": "8c466e0b96c39d5f23c0a799b10e84767ce18848"
     },
     {
       "id": "spheresweeper",
@@ -21,7 +21,7 @@
       "tagline": "Clear the sphere, cell by cell",
       "repo": "Nikki72581/spheresweeper",
       "build": "vite",
-      "release": "b0abc249fa165c421037e2a5ff7e5720bd78a140"
+      "release": "600f50c817308abbb3611e157815584eb3f3fa15"
     },
     {
       "id": "sandfall",
