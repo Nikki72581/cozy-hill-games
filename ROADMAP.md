@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Problem reports (errors, freezes and sudden closes) are part of 1.3 ([#73](https://github.com/Nikki72581/cozy-hill-games/issues/73)). One switch in Settings covers them and the play counts, and reports are kept for 90 days. |
 | Dec 27, 2026 | Spheresweeper's Classic Paper keeps a plain background too. The study's notebook lines aren't used. |
 | Dec 27, 2026 | Spheresweeper's level 1 is a 92-tile sphere with only a few mines, so it's easier to start. |
 | Dec 27, 2026 | Untangle's arrows have the same shape in every theme: a slim strip with a plain rounded end, and no circle at the tail. Caterpillars are the exception. |
