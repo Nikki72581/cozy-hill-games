@@ -1,6 +1,6 @@
 # Cozy Hill roadmap
 
-What we're doing now, next and later, and what we've already decided. Updated Dec 26, 2026.
+What we're doing now, next and later, and what we've already decided. Updated Dec 27, 2026.
 
 Details live in the linked issues. The [milestones](https://github.com/Nikki72581/cozy-hill-games/milestones) hold the up-to-date list for each release.
 
@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Untangle's Classic Paper stays close to the plain design that's live today, with a finer finish. The school notebook study isn't used. |
 | Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
 | Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
