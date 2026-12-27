@@ -28,6 +28,8 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Spheresweeper's Classic Paper keeps a plain background too. The study's notebook lines aren't used. |
+| Dec 27, 2026 | Spheresweeper's level 1 is a 92-tile sphere with only a few mines, so it's easier to start. |
 | Dec 27, 2026 | Untangle's arrows have the same shape in every theme: a slim strip with a plain rounded end, and no circle at the tail. Caterpillars are the exception. |
 | Dec 27, 2026 | Untangle's Classic Paper stays close to the plain design that's live today, with a finer finish. The school notebook study isn't used. |
 | Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
