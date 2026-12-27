@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Untangle's arrows have the same shape in every theme: a slim strip with a plain rounded end, and no circle at the tail. Caterpillars are the exception. |
 | Dec 27, 2026 | Untangle's Classic Paper stays close to the plain design that's live today, with a finer finish. The school notebook study isn't used. |
 | Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
