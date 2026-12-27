@@ -1,6 +1,6 @@
 # Cozy Hill roadmap
 
-What we're doing now, next and later, and what we've already decided. Updated Dec 26, 2026.
+What we're doing now, next and later, and what we've already decided. Updated Dec 27, 2026.
 
 Details live in the linked issues. The [milestones](https://github.com/Nikki72581/cozy-hill-games/milestones) hold the up-to-date list for each release.
 
@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Untangle's existing Caterpillar Garden is being refined to the chosen hybrid study: living-leaf cube from A and slim silk inchworms from B. Preview in [untangle#64](https://github.com/Nikki72581/untangle/pull/64), collecting into `graphics-refresh`; no new theme or release-date change. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
 | Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
 | Dec 26, 2026 | No extra color themes in the unlock for now. |
