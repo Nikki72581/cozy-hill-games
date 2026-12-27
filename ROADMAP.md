@@ -22,7 +22,7 @@ In this order:
 Kept out of 1.2 so nothing changes while Google reviews it.
 
 ## Being planned
-- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. The release isn't decided yet
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. This is version 2.0
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
@@ -37,7 +37,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Date | Decision |
 |---|---|
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
-| Dec 26, 2026 | The new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) come after 1.3, as 1.4 or 2.0. |
+| Dec 26, 2026 | The new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) come after 1.3, as version 2.0. |
 | Dec 26, 2026 | Reminders are off until the player says yes, once a day at most, scheduled by the phone itself, and never mention the unlock ([#64](https://github.com/Nikki72581/cozy-hill-games/issues/64)). |
 | Dec 26, 2026 | Game Center has four leaderboards, none timed, and 22 achievements, as listed in [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27). |
 | Dec 26, 2026 | 1.3 is reminders, Game Center and game suggestions. |
