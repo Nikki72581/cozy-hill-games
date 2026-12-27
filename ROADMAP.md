@@ -73,4 +73,5 @@ Merging to a game's `main` updates its website right away, but the apps wait for
 - **Milestones are app releases.** Every game ships in one app, so a release covers them all. `Later` is for things we want but haven't scheduled.
 - **No milestone** means it hasn't been planned yet.
 - **Code changes still go in the game's own repo.** To close an issue here from a pull request there, write `Fixes Nikki72581/cozy-hill-games#123`.
+- **Vercel allows 100 builds a day**, across every project. Branches named `docs/…`, `roadmap-…` or `no-preview/…` don't build, and in the game repos (Kindred not yet) neither does `graphics-refresh`. The website builds only from `main` and from branches named `website/…`.
 - A few older issues are still in the game repos. They can stay there until they're done.
