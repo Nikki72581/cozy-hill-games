@@ -1,9 +1,7 @@
 set -e
-# The icons are kept in public/icons, so a build doesn't depend on another site being up.
-# If a game's icon changes, copy the new one there (games: public/icons/icon.svg in untangle,
-# and public/icons/games/ for the others; the app: app/icons and resources in this repo).
+# The icons come from docs/art/icons.py in this repo.
 cd public
-for n in sandfall pour kindred spheresweeper untangle cozy-hill; do test -s icons/$n.svg; done
+test -s icons/cozy-hill.webp; test -s icons/favicon.png
 test -s icons/icon-180.png
 test -s icons/icon-1024.png
 # Analytics and footer links are now present in the source HTML.

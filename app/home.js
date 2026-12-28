@@ -55,7 +55,7 @@
     $('pwCheer').textContent = !g ? 'Everything, for one small price.'
       : origin.mode === 'practice' ? 'Easy practice is free. The harder tiers come with the full collection.'
       : "You've played every free level. Lovely work.";
-    $('pwIcons').innerHTML = config.games.map((x) => `<img src="games/${esc(x.id)}/icons/icon.svg" alt="" />`).join('');
+    $('pwIcons').innerHTML = config.games.map((x) => `<img src="games/${esc(x.id)}/icons/icon.webp" alt="" />`).join('');
     $('pwNote').textContent = '';
     $('paywall').hidden = false;
   }
