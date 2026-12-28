@@ -13,6 +13,7 @@ cozyhillgames.com/timeline tells players how Cozy Hill came to be, what happened
 ## What belongs here
 - Things players can see, play or look forward to, in a calm and friendly voice. Short sentences.
 - Only what is true today. "Finished", "in testing" and "live" mean exactly that.
+- The new artwork is for version 2.0. Until 2.0 is out, always say it isn't in the games yet.
 - No dates for things that aren't out. Say the order instead.
 - **Leave out:** money and fees, store rejections, test findings, play counts, crashes, security, players' details, business decisions, and Nicole's name.
 - **Don't announce** a change to what's free, the web level limit, a new game or anything else that hasn't been announced, until it's live or Nicole says to.
