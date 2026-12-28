@@ -1,6 +1,7 @@
 """The home page's pictures.
 
-    python3 docs/art/home.py SHOTS KINDRED app/art     # pip install numpy opencv-python-headless pillow
+    python3 docs/art/home.py SHOTS KINDRED app/art              # pip install numpy opencv-python-headless pillow
+    python3 docs/art/home.py --site SHOTS KINDRED website/public/art     the same tiles for the website: bigger, a little taller, no banner
 
 SHOTS holds pictures of the games themselves, GAME-light.png and GAME-dark.png, with nothing covering the puzzle:
   untangle        Woodland Cabin, level 2, on a 900 by 700 screen
@@ -16,12 +17,14 @@ Make them again whenever a theme's artwork changes.
 import cv2, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SHOTS, KINDRED, OUT = sys.argv[-3:]
-W, H = 560, 350
+SITE = '--site' in sys.argv; W, H, K2 = (560, 385, 1.6) if SITE else (560, 350, 1); SIZE = round(W * K2), round(H * K2)
 save = lambda im, name, q=82: im.convert('RGB').save(f'{OUT}/{name}.webp', quality=q, method=6)
 
 CROPS = dict(untangle=(900, 60, 158, 828), spheresweeper=(900, 59, 88, 843), sandfall=(402, 36, 126, 366), pour=(402, 0, 150, 402))  # how wide the screen is, then left, top and right
 for game, (wide, x0, y0, x1) in CROPS.items():
-    for t in ('light', 'dark'): im = Image.open(f'{SHOTS}/{game}-{t}.png').convert('RGB'); k = im.width / wide; save(im.crop(tuple(round(v * k) for v in (x0, y0, x1, y0 + (x1 - x0) * H / W))).resize((W, H), Image.LANCZOS), f'{game}-{t}')
+    if game in ('untangle', 'pour'): y0 -= (x1 - x0) * (H - 350) / W / 2       # a taller tile shows a little more above and below
+    else: trim = (x1 - x0) * (1 - 350 / H) / 2; x0 += trim; x1 -= trim          # or a little less at the sides, where the game's own bar is too close
+    for t in ('light', 'dark'): im = Image.open(f'{SHOTS}/{game}-{t}.png').convert('RGB'); k = im.width / wide; save(im.crop(tuple(round(v * k) for v in (x0, y0, x1, y0 + (x1 - x0) * H / W))).resize(SIZE, Image.LANCZOS), f'{game}-{t}')
 
 # ---- Kindred: a word on each side of a card back, on the iced table
 S = 3; font = ImageFont.truetype(f'{KINDRED}/fonts/CabinCondensed-SemiBold.woff2', 40 * S)
@@ -34,7 +37,9 @@ for t, cloth, face, line, edge, ink in (('light', ((216, 200, 240), (203, 185, 2
         else: b = 7 * S; inner = Image.new('L', (cw - 2 * b, ch - 2 * b)); ImageDraw.Draw(inner).rounded_rectangle((0, 0, cw - 2 * b - 1, ch - 2 * b - 1), r - b, fill=255); body.paste(Image.open(f'{KINDRED}/assets/candy/back-{t}.webp').convert('RGB').resize(inner.size, Image.LANCZOS), (b, b), inner)
         full = Image.new('RGBA', (cw + 80 * S, ch + 80 * S)); full.paste(edge, (40 * S, 44 * S), shape); full.paste(body, (40 * S, 40 * S), shape); full = full.rotate(turn, Image.BICUBIC); a = full.getchannel('A'); at = (round(x * S - full.width / 2), round(y * S - full.height / 2))
         shade = Image.new('RGBA', full.size, (40, 18, 60, 0)); shade.putalpha(a.filter(ImageFilter.GaussianBlur(9 * S)).point(lambda v: int(v * .45))); im.alpha_composite(shade, (at[0] + 4 * S, at[1] + 9 * S)) if min(at) >= 0 else im.paste(shade, (at[0] + 4 * S, at[1] + 9 * S), shade); im.paste(full, at, full)
-    card(118, 184, 9, 'FERN'); card(442, 184, -9, 'MOSS'); card(280, 170, 0, None); save(im.resize((W, H), Image.LANCZOS), f'kindred-{t}')
+    dy = (H - 350) // 2; card(118, 184 + dy, 9, 'FERN'); card(442, 184 + dy, -9, 'MOSS'); card(280, 170 + dy, 0, None); save(im.resize(SIZE, Image.LANCZOS), f'kindred-{t}')
+
+if SITE: sys.exit()
 
 # ---- the banner, drawn the way Kindred's Classic Paper card back is
 K, U, V = 12, 160, 80

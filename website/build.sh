@@ -12,4 +12,4 @@ grep -q '_vercel/insights/script.js' index.html
 grep -q 'href="/support"' index.html
 grep -q 'href="/privacy"' index.html
 test -s fonts/ManropeVariable.ttf
-for n in sandfall untangle pour kindred spheresweeper; do test -s art/$n.svg; done
+for n in sandfall untangle pour kindred spheresweeper; do test -s art/$n-light.webp; test -s art/$n-dark.webp; done
