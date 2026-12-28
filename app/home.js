@@ -5,8 +5,10 @@
   const { config } = Cozy;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  $('todayDate').textContent = `Today · ${today}`;
+  // The daily puzzle's own date. Every game starts a new one at midnight UTC, which can be the evening before here.
+  function renderDaily() {
+    $('todayDate').textContent = `Daily · ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`;
+  }
   $('buyLabel').textContent = `Unlock for ${Cozy.store.price}`;
 
   // ---------- Tiles ----------
@@ -18,7 +20,7 @@
       const label = unlocked ? (p.level ? `Level ${p.level}` : 'Start') : `${Math.min(p.level, free)} / ${free}`;
       const pct = unlocked ? 100 : Math.min(100, Math.round((Math.min(p.level, free) / free) * 100));
       return `<a class="tile" href="games/${esc(g.id)}/index.html">
-        <img class="tile-art" src="art/${esc(g.id)}.svg" alt="" />
+        <picture><source media="(prefers-color-scheme: dark)" srcset="art/${esc(g.id)}-dark.webp" /><img class="tile-art" src="art/${esc(g.id)}-light.webp" alt="" /></picture>
         <b>${esc(g.name)}</b>
         <span class="tagline">${esc(g.tagline)}</span>
         <span class="meter">${unlocked ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}<span class="count">${esc(label)}</span></span>
@@ -155,6 +157,7 @@
   };
 
   // ---------- Start ----------
+  renderDaily();
   renderTiles();
   // In the app: today's price in the player's currency, and whether they own the unlock.
   Cozy.store.load().then(() => { $('buyLabel').textContent = `Unlock for ${Cozy.store.price}`; renderTiles(); });
@@ -172,5 +175,6 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
   askAboutCounts();
-  window.addEventListener('pageshow', renderTiles); // progress may have changed in a game
+  window.addEventListener('pageshow', () => { renderDaily(); renderTiles(); }); // progress may have changed in a game
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderDaily(); }); // the app may have been left open overnight
 })();

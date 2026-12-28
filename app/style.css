@@ -161,17 +161,21 @@ h1{font-size:30px;letter-spacing:-.045em;font-weight:650}
 .eyebrow,.today-text .eyebrow,.sheet .eyebrow,.footnote{font-size:12px;letter-spacing:0;font-weight:500}
 .round{border-width:1px}
 .welcome{position:relative;overflow:hidden;border-radius:18px;min-height:180px;isolation:isolate;background:#142c35;color:#f3eee5;display:flex;align-items:flex-end;padding:20px}
-.welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.welcome::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,34,.86),rgba(11,29,34,.18));z-index:-1}
+.welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 50%;z-index:-2}
+.welcome::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,34,.72),rgba(11,29,34,.42) 55%,rgba(11,29,34,0) 85%);z-index:-1}
 .welcome p{margin:0 0 5px;font-size:12px;color:#b8ddce}
 .welcome h2{font-size:25px;letter-spacing:-.04em;line-height:1.15;margin:0 0 5px;font-weight:650}
 .welcome span{font-size:12px;color:#e1e9e8}
+@media(max-width:375px){.welcome>div{max-width:64%}}
 .section-title{font-size:18px;letter-spacing:-.025em;font-weight:650;margin:0}
 .today,.tile{border-radius:14px;box-shadow:0 0 0 1px var(--line),0 6px 18px var(--shadow)}
 .today-text b,.tile b{font-weight:650;letter-spacing:-.025em;font-size:17px}
 .today-text i{font-style:normal;font-size:12px}
 .pill,.big,.tile.unlock .pill{border-radius:10px;letter-spacing:0;font-weight:600}
 .tile{padding:10px;gap:8px;overflow:hidden}
+.tile picture,.today picture{display:contents}
+picture source{display:none}
+.today img{object-fit:cover}
 .tile img.tile-art{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;box-shadow:none}
 .tagline{font-size:12px;line-height:1.4}
 .meter .count{font-weight:550}
