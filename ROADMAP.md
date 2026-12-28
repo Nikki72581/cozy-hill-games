@@ -28,6 +28,8 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
+| Dec 27, 2026 | Kindred's and Sandfall's Classic Paper keep a plain background, like the other games'. |
 | Dec 27, 2026 | The website gets a public [timeline](website/TIMELINE.md), updated every week. |
 | Dec 27, 2026 | Spheresweeper's Classic Paper keeps a plain background too. The study's notebook lines aren't used. |
 | Dec 27, 2026 | Spheresweeper's level 1 is a 92-tile sphere with only a few mines, so it's easier to start. |
@@ -66,7 +68,7 @@ Merging to a game's `main` updates its website right away, but the apps wait for
 - **Each repo uses the same branch name, `graphics-refresh`.** Create it from `main` when work on that game starts.
 - **Graphics pull requests go into `graphics-refresh`,** never `main`.
 - **Everything else still goes to `main`:** bug fixes, the level 20 limit and store updates. Then bring `main` into `graphics-refresh`, so the two don't drift apart.
-- **To preview all five games together,** the `graphics-refresh` branch of this repo builds the app from the versions listed in `games.design-preview.json`. Update that list after each graphics merge. `games.json`, which real app releases use, isn't touched.
+- **To preview all five games together,** the `graphics-refresh` branch of this repo builds the app from the versions listed in `games.design-preview.json`. Update that list after each graphics merge. `games.json`, which real app releases use, isn't touched. The latest build is always at [preview.cozyhillgames.com](https://preview.cozyhillgames.com), behind a Vercel login.
 - **On release day,** when Nicole says so: the new app versions are approved first, then each `graphics-refresh` is merged to `main`.
 
 ## How we plan
@@ -74,5 +76,5 @@ Merging to a game's `main` updates its website right away, but the apps wait for
 - **Milestones are app releases.** Every game ships in one app, so a release covers them all. `Later` is for things we want but haven't scheduled.
 - **No milestone** means it hasn't been planned yet.
 - **Code changes still go in the game's own repo.** To close an issue here from a pull request there, write `Fixes Nikki72581/cozy-hill-games#123`.
-- **Vercel allows 100 builds a day**, across every project. Branches named `docs/…`, `roadmap-…` or `no-preview/…` don't build, and in the game repos (Kindred not yet) neither does `graphics-refresh`. The website builds only from `main` and from branches named `website/…`.
+- **Vercel allows 100 builds a day**, across every project. Branches named `docs/…`, `roadmap-…` or `no-preview/…` don't build, and in the game repos neither does `graphics-refresh`. The website builds only from `main` and from branches named `website/…`.
 - A few older issues are still in the game repos. They can stay there until they're done.
