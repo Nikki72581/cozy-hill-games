@@ -357,7 +357,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const btn = document.getElementById('mGames');
       if (!btn) return;
-      btn.textContent = 'ALL GAMES';
+      btn.textContent = 'All games';
       btn.addEventListener('click', (e) => { e.stopImmediatePropagation(); e.preventDefault(); Cozy.home(); }, true);
     });
   }
