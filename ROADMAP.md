@@ -30,6 +30,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 |---|---|
 | Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
 | Dec 27, 2026 | Kindred's and Sandfall's Classic Paper keep a plain background, like the other games'. |
+| Dec 27, 2026 | The website gets a public [timeline](website/TIMELINE.md), updated every week. |
 | Dec 27, 2026 | Spheresweeper's Classic Paper keeps a plain background too. The study's notebook lines aren't used. |
 | Dec 27, 2026 | Spheresweeper's level 1 is a 92-tile sphere with only a few mines, so it's easier to start. |
 | Dec 27, 2026 | Untangle's arrows have the same shape in every theme: a slim strip with a plain rounded end, and no circle at the tail. Caterpillars are the exception. |
