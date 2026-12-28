@@ -28,7 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
-| Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. |
+| Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. The little square by the progress bar goes away; "All games" in the menu does its job. The website gets the same new game pictures, live with 2.0. |
 | Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
 | Dec 27, 2026 | Kindred's and Sandfall's Classic Paper keep a plain background, like the other games'. |
 | Dec 27, 2026 | The website gets a public [timeline](website/TIMELINE.md), updated every week. |
