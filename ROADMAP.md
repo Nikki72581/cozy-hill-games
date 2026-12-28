@@ -14,7 +14,7 @@ In this order:
 2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
 
 ## Being planned
-- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
@@ -28,6 +28,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. |
 | Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
 | Dec 27, 2026 | Kindred's and Sandfall's Classic Paper keep a plain background, like the other games'. |
 | Dec 27, 2026 | The website gets a public [timeline](website/TIMELINE.md), updated every week. |
