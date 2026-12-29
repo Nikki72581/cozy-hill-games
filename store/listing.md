@@ -16,6 +16,29 @@ Draft text for App Store Connect (#23). Change anything here first, then paste i
 ## Promotional text (170)
 Five quiet puzzle games in one place. No ads, no account, no hurry. Play a new daily puzzle, or pick up right where you left off.
 
+## What's New in 1.3 (4000)
+Paste into **What's New in This Version**, on the 1.3 page in App Store Connect.
+
+A few gentle reasons to come back, and only if you want them.
+
+DAILY REMINDERS
+• Ask for a nudge when there's a new daily puzzle, at a time you choose. Once a day at most, and never if you've already played.
+
+GAME CENTER
+• Earn 22 achievements across the five games
+• Compare scores on four leaderboards, with no timers on any of them
+• It's optional. Nothing connects until you open it from the trophy on the home screen.
+
+SOMETHING NEW TO YOU
+• The home screen now marks the games you haven't opened yet
+• If you like, we can suggest one to try, once a week at most
+
+WHEN SOMETHING GOES WRONG
+• Cozy Hill can now tell us about errors and freezes, so we can fix them. We never know who you are, and we ask first. One switch in Settings turns this and play counts on or off.
+• Report a problem, in Settings, starts an email to us with the details filled in
+
+Thank you for playing. If something feels off, or you have an idea, write to us at support@cozyhillgames.com.
+
 ## What's New in 1.1 (4000)
 Paste into **What's New in This Version**.
 

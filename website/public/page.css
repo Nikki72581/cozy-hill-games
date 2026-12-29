@@ -12,7 +12,7 @@ header img{width:44px;border-radius:11px}
 header>*,main>*{max-width:740px;margin-inline:auto}
 main{padding-block:32px 72px}
 h1,h2,h3{letter-spacing:-.035em;line-height:1.15;font-weight:650}
-h1{font-size:clamp(36px,6vw,52px);margin:0 0 20px}
+h1{font-size:clamp(36px,6vw,52px);margin-block:0 20px}
 h2{font-size:25px;margin-block:36px 12px}
 h3{font-size:19px;margin-block:24px 6px}
 p{margin-block:0 14px}
