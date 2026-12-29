@@ -75,6 +75,45 @@ try {
     passed.push(name);
   }
 
+  // Daily reminders: say yes to the offer, look for the schedule, then tap one with the app closed.
+  sh('pm', 'grant', APP, 'android.permission.POST_NOTIFICATIONS');
+  await page("localStorage.setItem('untangle.daily.v1.completed', '[\"2026-01-01\"]'); location.reload()");
+  await sleep(1000);
+  await until('The reminder offer', `${HOME} && !document.getElementById('remindOffer').hidden`);
+  shot('reminder-offer');
+  await page("document.getElementById('remindYes').click()");
+  await until('Reminders turning on', 'Cozy.reminders.isOn()');
+  const planned = () => page('Capacitor.Plugins.LocalNotifications.getPending().then((r) => r.notifications.length)');
+  let n = 0;
+  for (let i = 0; i < 15 && n < 7; i++) { await sleep(1000); n = await planned(); }
+  if (n < 7 || n > 8) throw new Error(`Expected 7 or 8 reminders, found ${n}`);
+  const alarms = (sh('dumpsys', 'alarm').match(/TimedNotificationPublisher/g) || []).length;
+  if (!alarms) throw new Error('Android has no alarms set for the reminders');
+  // One right now, made the same way
+  await page(`Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 6499, title: 'Reminder check', body: 'One small puzzle, whenever you like.', channelId: 'daily', autoCancel: true, isExactNotification: false, extra: { game: 'sandfall', mode: 'daily' } }] }).then(() => true)`);
+  await sleep(2000);
+  sh('input', 'keyevent', 'KEYCODE_HOME');
+  await sleep(2000);
+  // Closed the way the phone does it. Force-stopping would also drop the reminders.
+  const running = () => { try { return sh('pidof', APP).trim(); } catch { return ''; } };
+  sh('run-as', APP, 'kill', '-9', running());
+  await sleep(2000);
+  if (running()) throw new Error('Could not close the app to try the reminder');
+  sh('cmd', 'statusbar', 'expand-notifications');
+  await sleep(3000);
+  shot('reminder');
+  sh('uiautomator', 'dump', '/sdcard/screen.xml');
+  const spot = /text="Reminder check"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(sh('cat', '/sdcard/screen.xml'));
+  if (!spot) throw new Error('The reminder is not in the notification list');
+  const [x1, y1, x2, y2] = spot.slice(1).map(Number);
+  sh('input', 'tap', String((x1 + x2) >> 1), String((y1 + y2) >> 1));
+  await until('Tapping the reminder to open the Sandfall daily', "document.readyState==='complete' && window.COZY_GAME==='sandfall' && JSON.parse(localStorage.getItem('sandfall.mode'))==='daily'", 90);
+  await sleep(4000);
+  shot('reminder-opened');
+  console.log(`::notice::${n} reminders planned. Tapping one with the app closed opened the Sandfall daily`);
+  sh('input', 'keyevent', 'KEYCODE_BACK');
+  await until('Back from the reminder', HOME);
+
   await page("document.getElementById('unlockCard').click()");
   await sleep(1000);
   shot('unlock');

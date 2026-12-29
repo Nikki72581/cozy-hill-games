@@ -110,6 +110,7 @@
     // ---- Progress, for the home screen ----
     levelDone(level, { mode = 'challenge', tier = '', stars = 0 } = {}, id = game) {
       if (id) count('done', { game: id, mode, tier, level });
+      if (Cozy.onLevelDone) Cozy.onLevelDone(level, { mode, tier, game: id }); // reminders.js
       if (!id || !PROGRESS_MODES.includes(mode)) return;
       const all = store.get('progress', {});
       const p = all[id] || { level: 0, stars: 0 };
@@ -130,7 +131,7 @@
       Cozy.home();
       return true;
     },
-    play(id) { location.href = base + `games/${id}/index.html`; },
+    play(id, mode = '') { location.href = base + `games/${id}/index.html${mode ? `?mode=${mode}` : ''}`; },
     showPaywall(level, mode = 'challenge', tier = '', id = game) {
       const parts = [id || '', Number(level) || 0, mode, tier].map((x) => encodeURIComponent(x));
       location.href = base + `index.html#paywall=${parts.join(':')}`;
