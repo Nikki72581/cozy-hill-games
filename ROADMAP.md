@@ -10,15 +10,15 @@ Issues and release milestones are in Linear, which has the up-to-date list for e
 - **1.1** on the App Store, Dec 25, 2026
 - **1.0** on the App Store, Dec 19, 2026
 
-## Now: 1.3
-All five pieces are built and on `main`, but not in players' hands yet:
-1. Daily puzzle reminders, on iPhone and Android. Tested on Nicole's iPhone
-2. Game Center: four leaderboards and 22 achievements. Tested on Nicole's iPhone
+## Now: 1.3, on iPhone, iPad and Mac
+Submitted to Apple on Dec 29, 2026, and waiting for review. It goes live by itself once approved. What's in it:
+1. Daily puzzle reminders. Tested on Nicole's iPhone
+2. Game Center: four leaderboards and 22 achievements, submitted with the app. Tested on Nicole's iPhone
 3. Suggesting games a player hasn't tried yet. Not recorded as tested on a phone
 4. Problem reports. Tested on Nicole's iPhone, with the reports arriving in the database
 5. Spheresweeper's easier level 1, already on the web. Not tested on a phone
 
-Before sending it to the stores: try problem reports on a real Android phone, and update the App Store privacy answers (`store/listing.md`) and Google Play's Data safety form (`store/google-play.md`).
+**Google Play stays on 1.2** and goes straight to 2.0, which brings all of this except Game Center to Android. Before 2.0 goes to Google: try reminders, game suggestions and problem reports on a real Android phone, and update the Data safety form (`store/google-play.md`).
 
 ## Being planned
 - [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. This is version 2.0. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
@@ -35,6 +35,8 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | Google Play most likely skips 1.3. The next Android version is 2.0, released on both stores. |
+| Dec 29, 2026 | Nicole's own Game Center scores stay on the leaderboards. |
 | Dec 29, 2026 | Spheresweeper's easier level 1 goes into 1.3, instead of waiting for 2.0. |
 | Dec 29, 2026 | Issues move from GitHub to Linear, for every game. GitHub is for code and pull requests. Replaces the Dec 24 choice of GitHub for planning. |
 | Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. The little square by the progress bar goes away; "All games" in the menu does its job. The website gets the same new game pictures, live with 2.0. |

@@ -40,7 +40,7 @@ node scripts/game-center-setup.mjs --draft
 
 That puts everything in a draft submission. It never sends anything for review.
 
-Test builds use the same Game Center as the live app, so test scores are real. Remove them from the leaderboards in App Store Connect before 1.3 goes live.
+Test builds use the same Game Center as the live app, so test scores are real. They can be removed in App Store Connect. Nicole chose to leave hers in for 1.3 (Dec 29, 2026).
 
 ## 4. With the 1.3 release
 Submit the draft together with the 1.3 app version. Apple wants the first ones reviewed with the app.
