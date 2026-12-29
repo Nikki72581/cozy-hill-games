@@ -1,8 +1,8 @@
 // Opens the built app on an Android emulator and tries it (.github/workflows/android.yml).
 //
 // Opens every game, presses Android's own Back button, and saves screenshots in
-// android-check/. It answers "Don't count my play" first, so these visits never
-// reach the real play counts. It talks to the app's page the way Chrome's
+// android-check/. It answers "Don't share" first, so these visits never
+// reach the real play counts or problem reports. It talks to the app's page the way Chrome's
 // developer tools do, which only works in test (debug) builds.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -133,6 +133,36 @@ try {
   sh('input', 'keyevent', 'KEYCODE_BACK');
   await sleep(3000);
   if (inFront()) throw new Error('Back on the home screen did not leave the app');
+
+  // Problem reports: a real error, freeze and sudden close. In airplane mode, so they wait
+  // on the phone to be read here, and never reach the real reports.
+  sh('cmd', 'connectivity', 'airplane-mode', 'enable');
+  sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  await until('Home for the problem reports', HOME);
+  await until('Airplane mode', 'navigator.onLine === false');
+  await page('Cozy.counts.set(true)');
+  await page(`document.querySelector('a.tile[href*="games/pour/"]').click()`);
+  await until('Pour for the problem reports', "document.readyState==='complete' && window.COZY_GAME==='pour'");
+  await sleep(3000);
+  await page("Cozy.gate(3, 'challenge'); CozyProblems.test.error(); setTimeout(() => CozyProblems.test.freeze(8), 100); true");
+  await sleep(20000); // the freeze, and time for the phone to save
+  sh('run-as', APP, 'kill', '-9', running());
+  await sleep(2000);
+  sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  await until('Home after the sudden close', HOME, 90);
+  await sleep(5000);
+  const reports = await page("JSON.parse(localStorage.getItem('cozy.problems.waiting') || '[]')");
+  const got = reports.map((r) => `${r.kind} in ${r.game || 'home'} ${r.mode} ${r.level} on ${r.device}, ${r.os}: ${r.message}`);
+  console.log(`::notice::Problem reports: ${got.join(' / ') || 'none'}`);
+  await page('Cozy.counts.set(false)');
+  sh('cmd', 'connectivity', 'airplane-mode', 'disable');
+  // A slow emulator can freeze by itself, so other freezes are fine
+  for (const [kind, message] of [['error', 'Test error'], ['freeze', 'Stopped responding for'], ['closed', 'Possibly closed suddenly']]) {
+    if (!reports.some((r) => r.kind === kind && r.message.startsWith(message) && r.game === 'pour' && r.level === 3)) throw new Error(`No report of the test ${kind}. Found: ${got.join(' / ') || 'none'}`);
+  }
+  if (await page("localStorage.getItem('cozy.problems.waiting')")) throw new Error('Switching off left reports on the phone');
+  sh('input', 'keyevent', 'KEYCODE_HOME');
+  await sleep(1000);
 
   sh('cmd', 'uimode', 'night', 'yes');
   sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);

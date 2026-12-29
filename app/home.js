@@ -107,6 +107,7 @@
   $('paywall').addEventListener('click', (e) => { if (e.target === $('paywall')) $('notNowBtn').click(); });
 
   // ---------- Settings ----------
+  const SUPPORT = 'support@cozyhillgames.com';
   function renderSettings() {
     $('setReviewLink').hidden = !Cozy.review.available;
     $('setReview').textContent = Cozy.review.isOn() ? 'End app review' : 'App review';
@@ -115,12 +116,18 @@
     $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
     $('setCountsRow').hidden = !Cozy.counts.available;
     $('setCounts').setAttribute('aria-checked', String(Cozy.counts.isOn()));
+    $('setProblem').href = window.CozyProblems ? CozyProblems.email(SUPPORT) : `mailto:${SUPPORT}`;
+    $('setTests').hidden = !(config.testing && Cozy.counts.available);
     renderReminders();
   }
   $('settingsBtn').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
   $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
   $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
+  // Only in test builds: makes a problem on purpose, to see it arrive (README, "Problem reports").
+  $('setTestError').addEventListener('click', () => { CozyProblems.test.error(); $('setTestsNote').textContent = 'Made an error.'; });
+  $('setTestFreeze').addEventListener('click', () => { $('setTestsNote').textContent = 'Freezing for 8 seconds…'; setTimeout(() => { CozyProblems.test.freeze(); $('setTestsNote').textContent = 'Back again.'; }, 100); });
+  $('setTestClose').addEventListener('click', () => { CozyProblems.test.close(); $('setTestsNote').textContent = 'Now swipe the app closed, and open it again.'; });
   $('setReview').addEventListener('click', () => {
     if (Cozy.review.isOn()) { Cozy.review.off(); renderTiles(); renderSettings(); return; }
     $('setReviewForm').hidden = !$('setReviewForm').hidden;
@@ -197,10 +204,17 @@
   $('gameCenter').addEventListener('click', (e) => { if (e.target === $('gameCenter')) $('gameCenter').hidden = true; });
   GC.onDeclined = () => { $('gameCenterNote').textContent = "You're not signed in to Game Center. You can sign in from your device's Settings, under Game Center."; };
 
-  // ---------- The note about play counts ----------
-  // Shown once, on the home screen. Nothing is sent until it's answered.
+  // ---------- The note about play counts and problem reports ----------
+  // Shown once, on the home screen. Nothing is sent until it's answered. Players who
+  // said yes to play counts before problem reports existed see it once more, worded for
+  // them. Meanwhile their counts carry on, and no problem reports are sent.
   function askAboutCounts() {
     if (!Cozy.counts.available || Cozy.counts.asked() || !$('paywall').hidden || !$('settings').hidden) return;
+    if (Cozy.counts.saidYesBefore()) {
+      $('countsTitle').textContent = 'Can we also know when something breaks?';
+      $('countsText').textContent = "You already let Cozy Hill count which games get played. It can now also tell us about errors, freezes and sudden closes, with the type of device, so we can fix them. There's still no name, account or device ID. One switch covers both, so saying no turns off the play counts too.";
+      $('countsNo').textContent = 'No, turn both off';
+    }
     $('countsNote').hidden = false;
     $('countsYes').focus({ preventScroll: true });
   }

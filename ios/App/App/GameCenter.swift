@@ -1,5 +1,6 @@
 import Capacitor
 import GameKit
+import WebKit
 
 // Game Center for app/gamecenter.js. That file works out the scores and
 // achievements; this one passes them to Apple.
@@ -9,6 +10,18 @@ import GameKit
 
 /// The app's page, with our own plugin added to the ones from npm.
 class CozyViewController: CAPBridgeViewController {
+    /// Tells every page the kind of device and the real version of iOS, for problem reports
+    /// (app/problems.js). Since iOS 26, a page that asks the browser gets an old version.
+    /// "launch" is random and new each time the app starts. It only tells "the page was
+    /// shut down" from "the app was closed", and never leaves the device.
+    override func webView(with frame: CGRect, configuration: WKWebViewConfiguration) -> WKWebView {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let type = ProcessInfo.processInfo.isiOSAppOnMac ? "Mac" : UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+        let source = "window.COZY_DEVICE = { type: '\(type)', os: '\(version.majorVersion).\(version.minorVersion)', launch: '\(UUID().uuidString)' };"
+        configuration.userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        return super.webView(with: frame, configuration: configuration)
+    }
+
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(GameCenterPlugin())
     }

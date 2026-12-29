@@ -91,12 +91,21 @@ The first in-app purchase has to be submitted together with the first version of
 | Is it linked to the user's identity? | **No** |
 | Is it used for tracking? | **No** |
 
+**From version 1.3, add the problem reports.** Do this before 1.3 goes live. Keep Product Interaction as it is, and add:
+
+| Question | Answer |
+|---|---|
+| Which data? | **Diagnostics › Crash Data** and **Diagnostics › Other Diagnostic Data** |
+| What is it used for? | **App Functionality** (Apple's own wording includes fixing crashes) |
+| Is it linked to the user's identity? | **No** |
+| Is it used for tracking? | **No** |
+
 Update this and the privacy page again before accounts arrive in the app (#24).
 
 ## Notes for App Review
 Cozy Hill Games is a collection of five original puzzle games that run on the device. No sign-in is needed.
 
-On first opening, a note explains that the app counts which games, modes and levels are played, and asks for permission. The counts are anonymous totals. Nothing is sent before the player agrees, everything works the same if they decline, and Settings has a switch called "Share play counts".
+On first opening, a note explains that the app counts which games, modes and levels are played, and sends reports of errors, freezes and sudden closes, and asks for permission. Neither says who the player is. Nothing is sent before the player agrees, everything works the same if they decline, and Settings has one switch for both, called "Share play counts and problem reports".
 
 To find the in-app purchase: open the app, scroll to the end of the home screen and tap "Unlock everything". It also appears when level 21 of any game is reached. "Restore purchases" is in that window and in Settings.
 

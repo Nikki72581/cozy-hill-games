@@ -31,6 +31,7 @@
  *
  * Play counts: the app adds up which games, modes and levels get played, and
  * sends the totals to our own database (counts/setup.sql). See "Play counts" below.
+ * One switch covers them and the problem reports, which are in problems.js.
  *
  * Haptics: the games ask for vibration through navigator.vibrate, which iPhones
  * don't have. In the app this file supplies it and plays each pattern on the
@@ -84,6 +85,7 @@
     off: () => store.set('review', ''),
   };
 
+  const problems = window.CozyProblems || null; // problems.js, loaded before this
   const heard = []; // who wants to know about a finished level: reminders.js and gamecenter.js
   const Cozy = {
     inApp: true,
@@ -105,7 +107,7 @@
     },
     // As play is about to start: true to go ahead, or false after opening the paywall.
     gate(level, mode = 'challenge', tier = '') {
-      if (Cozy.canPlay(level, mode, tier)) { countStart(mode, tier); return true; }
+      if (Cozy.canPlay(level, mode, tier)) { countStart(mode, tier); if (problems) problems.playing({ mode, tier, level }); return true; }
       Cozy.showPaywall(level, mode, tier);
       return false;
     },
@@ -219,9 +221,12 @@
   Cozy.counts = {
     available: counting,
     isOn: () => choice() !== false,
-    asked: () => choice() !== null,
+    // Players who said yes before problem reports existed are asked once more.
+    asked: () => choice() !== null && (!problems || problems.asked()),
+    saidYesBefore: () => choice() === true,
     set(on) {
       store.set('counts.on', !!on);
+      if (problems) problems.set(!!on);
       if (on) sendCounts(); else store.set('counts.waiting', {});
     },
     unlockSeen: (from) => count('unlock', from || {}),

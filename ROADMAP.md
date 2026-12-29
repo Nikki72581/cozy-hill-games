@@ -11,19 +11,13 @@ Issues and release milestones are in Linear, which has the up-to-date list for e
 - **1.0** on the App Store, Dec 19, 2026
 
 ## Now: 1.3
-Everything is built and waiting to be merged, in this order:
-1. Daily puzzle reminders ([#67](https://github.com/Nikki72581/cozy-hill-games/pull/67))
-2. Game Center leaderboards and achievements ([#68](https://github.com/Nikki72581/cozy-hill-games/pull/68))
-3. Suggesting games not tried yet ([#69](https://github.com/Nikki72581/cozy-hill-games/pull/69))
-4. Problem reports ([#98](https://github.com/Nikki72581/cozy-hill-games/pull/98))
+All four pieces are built and on `main`, but not in players' hands yet:
+1. Daily puzzle reminders, on iPhone and Android. Tested on Nicole's iPhone
+2. Game Center: four leaderboards and 22 achievements. Tested on Nicole's iPhone
+3. Suggesting games a player hasn't tried yet. Not recorded as tested on a phone
+4. Problem reports. Tested on Nicole's iPhone, with the reports arriving in the database
 
-## Next: 1.3
-In this order:
-1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android. Built, and tested on Nicole's iPhone ([#67](https://github.com/Nikki72581/cozy-hill-games/pull/67))
-2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements. Built, and tested on Nicole's iPhone ([#68](https://github.com/Nikki72581/cozy-hill-games/pull/68))
-3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet. Built, not tested on a phone yet
-
-Kept out of 1.2 so nothing changes while Google reviews it.
+Before sending it to the stores: try problem reports on a real Android phone, and update the App Store privacy answers (`store/listing.md`) and Google Play's Data safety form (`store/google-play.md`).
 
 ## Being planned
 - [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. This is version 2.0. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
