@@ -1,0 +1,61 @@
+# Builds the iPhone app and opens it on a simulator, to catch anything that
+# doesn't compile. Nothing is signed or uploaded: releases still go through Xcode.
+name: iPhone
+on:
+  pull_request:
+    paths: &paths
+      - 'ios/**'
+      - 'app/**'
+      - 'scripts/build.mjs'
+      - 'scripts/ios-*'
+      - 'games.json'
+      - 'games.design-preview.json'
+      - 'game-center.json'
+      - 'package*.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/ios.yml'
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:release
+      - run: npx cap sync ios
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -version | tr '\n' ' ' | sed 's/^/::notice::/'; echo
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcode.log | tail -5 \
+            || { grep -E 'error:' xcode.log | sort -u | head -20 | sed 's/^/::error::/'; exit 1; }
+          grep -E 'ios/App/App/.*warning:' xcode.log | sort -u | head -5 | sed 's/^/::warning::/' || true
+      - name: Open it on a simulator
+        run: bash scripts/ios-simulator.sh
+      # The separate 2.0 test app (npm run ios:design-preview), last because it changes the project
+      - name: Build and open the 2.0 test app
+        run: |
+          set -o pipefail
+          npm run build:design-preview
+          npx cap sync ios
+          node scripts/ios-icon.mjs
+          node scripts/ios-preview.mjs
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcode.log | tail -5 \
+            || { grep -E 'error:' xcode.log | sort -u | head -20 | sed 's/^/::error::/'; exit 1; }
+          bash scripts/ios-simulator.sh preview
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: simulator, path: preview.png, if-no-files-found: ignore }

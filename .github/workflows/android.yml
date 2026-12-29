@@ -40,8 +40,13 @@ jobs:
           chmod +x android/gradlew
           # Fetch the libraries first, and try again if a download fails
           for n in 1 2 3; do (cd android && ./gradlew :app:dependencies --console=plain > /dev/null 2>&1) && break; sleep 20; done
-          cd android && ./gradlew assembleDebug bundleRelease --console=plain 2>&1 | tee ../gradle.log \
-            || { grep -A12 -E 'What went wrong|error:|ERROR' ../gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
+          # The app for the store first. Then the test app, which also has the buttons in
+          # Settings that make a problem on purpose (README, "Problem reports").
+          (cd android && ./gradlew bundleRelease --console=plain \
+            && sed -i 's/"testing": false/"testing": true/' app/src/main/assets/public/cozy-config.js \
+            && grep -q '"testing": true' app/src/main/assets/public/cozy-config.js \
+            && ./gradlew assembleDebug --console=plain) 2>&1 | tee gradle.log \
+            || { grep -A12 -E 'What went wrong|error:|ERROR' gradle.log | head -30 | sed 's/^/::error::/'; exit 1; }
       - uses: actions/upload-artifact@v6
         with:
           name: cozy-hill-android-test-app
@@ -54,6 +59,12 @@ jobs:
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
+      # For reading where in the code a problem report points to (scripts/where.mjs)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cozy-hill-code-maps
+          path: maps
+          retention-days: 90
   # On its own, so an emulator crash doesn't mark a good build as failed
   emulator:
     needs: build

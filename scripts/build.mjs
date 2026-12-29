@@ -9,9 +9,13 @@
 // Each game stays in its own repo and keeps deploying to its own Vercel site.
 // This script only changes the copy that goes into the app:
 //   - the web-only scripts are left out (pwa.js: the app has no service worker;
-//     more-games.js/.css: the app's home screen replaces them)
+//     more-games.js/.css: the app's home screen replaces them; web-limit.js/.css and
+//     badges/: the web's level 20 stop, which points to the app stores)
+//   - problems.js is added before everything else, so it also catches errors while
+//     the game is loading
 //   - cozy.js is added before the game's own scripts, so the game can ask
-//     window.Cozy about locked levels and the menu's More games button goes home
+//     window.Cozy about locked levels and the menu's More games button goes home,
+//     and reminders.js after it, so finishing a daily updates the reminders
 //   - addresses that start at the site root ("/icons/...") are made relative,
 //     because in the app each game lives in its own folder
 //   - Google Fonts links point at copies bundled in www/fonts/, so the app
@@ -28,6 +32,7 @@ if (offline && release) throw new Error('Use --offline or --release, not both');
 const config = JSON.parse(fs.readFileSync(path.join(root, preview ? 'games.design-preview.json' : 'games.json'), 'utf8'));
 const src = path.join(root, '.games-src');
 const www = path.join(root, 'www');
+const maps = path.join(root, 'maps');
 if (release) {
   const unpinned = config.games.filter((g) => !/^[0-9a-f]{40}$/.test(g.release || '')).map((g) => g.id);
   if (unpinned.length) throw new Error(`No release version recorded for ${unpinned.join(', ')}: run npm run pin`);
@@ -35,19 +40,33 @@ if (release) {
 const run = (cmd, cwd) => execSync(cmd, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString();
 
 fs.rmSync(www, { recursive: true, force: true });
+fs.rmSync(maps, { recursive: true, force: true });
 fs.mkdirSync(path.join(www, 'games'), { recursive: true });
 fs.mkdirSync(src, { recursive: true });
 
 // 1. The shell
 fs.cpSync(path.join(root, 'app'), www, { recursive: true });
+const gc = JSON.parse(fs.readFileSync(path.join(root, 'game-center.json'), 'utf8'));
+// Which version of the shell this is, for problem reports
+let shell = '';
+try { shell = run('git rev-parse --short=7 HEAD', root).trim(); } catch { /* not a git copy */ }
 // The shell and every game read the same settings from cozy-config.js.
 const publicConfig = {
+  build: shell,
+  preview: preview || undefined, // the 2.0 test app: its unlock is a free stand-in, and it isn't in Game Center
+  testing: !release, // shows the buttons in Settings that make a problem on purpose
   appVersion: config.appVersion,
   freeLevels: config.freeLevels,
   counts: config.counts,
   productId: config.productId,
   reviewCodeHash: config.reviewCodeHash,
-  games: config.games.map(({ id, name, tagline, freeLevels, modes }) => ({ id, name, tagline, freeLevels, modes })),
+  // Only what the app needs. The names and wording are Apple's to show.
+  gameCenter: preview ? undefined : {
+    idPrefix: gc.idPrefix,
+    leaderboards: gc.leaderboards.map(({ id, daily }) => ({ id, daily })),
+    achievements: gc.achievements.map(({ id, measure, game, goal }) => ({ id, measure, game, goal })),
+  },
+  games: config.games.map(({ id, name, tagline, freeLevels, modes, dailyDone, perfectRuns }) => ({ id, name, tagline, freeLevels, modes, dailyDone, perfectRuns })),
 };
 fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);
 
@@ -96,31 +115,38 @@ for (const g of config.games) {
     else run(`git clone --depth 1 https://github.com/${g.repo} ${g.id}`, src);
   }
   if (!fs.existsSync(dir)) throw new Error(`${g.id}: no source in .games-src (run without --offline)`);
-  const sha = run('git rev-parse --short HEAD', dir).trim();
+  const sha = run('git rev-parse --short=7 HEAD', dir).trim();
 
   // 3. Build (Vite games) or take the files as they are
   let out = dir;
   if (g.build === 'vite') {
     if (!fs.existsSync(path.join(dir, 'node_modules'))) run('npm ci --no-audit --no-fund', dir);
-    run('npx vite build --base ./ --outDir dist-app --emptyOutDir', dir);
+    run('npx vite build --base ./ --outDir dist-app --emptyOutDir --sourcemap hidden', dir);
     out = path.join(dir, 'dist-app');
+    // The maps back to the readable code stay out of the app. scripts/where.mjs reads them.
+    const keep = path.join(maps, `${g.id}-${sha}`);
+    for (const f of fs.readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.map'))) {
+      fs.mkdirSync(path.dirname(path.join(keep, f)), { recursive: true });
+      fs.renameSync(path.join(out, f), path.join(keep, f));
+    }
   }
   const dest = path.join(www, 'games', g.id);
   fs.cpSync(out, dest, {
     recursive: true,
     filter: (p) => !/(^|\/)(\.git|node_modules|tests?|docs|dist-app|scripts)(\/|$)/.test(path.relative(out, p)) || p === out,
   });
+  for (const f of ['web-limit.js', 'web-limit.css', 'badges', 'region']) fs.rmSync(path.join(dest, f), { recursive: true, force: true });
   for (const f of ['sw.js', 'pwa.js', 'manifest.webmanifest', 'vercel.json', 'README.md', 'CLAUDE.md', 'AGENTS.md']) fs.rmSync(path.join(dest, f), { force: true });
 
   // 4. Adjust the page
   const page = path.join(dest, 'index.html');
   let html = fs.readFileSync(page, 'utf8');
   html = localFonts(html, '../../')
-    .replace(/<script[^>]*src="[^"]*(pwa|more-games)[^"]*"[^>]*><\/script>\s*/g, '')
-    .replace(/<link[^>]*href="[^"]*more-games[^"]*\.css[^"]*"[^>]*>\s*/g, '')
+    .replace(/<script[^>]*src="[^"]*(pwa|more-games|web-limit)[^"]*"[^>]*><\/script>\s*/g, '')
+    .replace(/<link[^>]*href="[^"]*(more-games|web-limit)[^"]*\.css[^"]*"[^>]*>\s*/g, '')
     .replace(/<link[^>]*rel="manifest"[^>]*>\s*/g, '')
     .replace(/(src|href)="\/(?!\/)/g, '$1="./')
-    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
+    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)}; window.COZY_BUILD = ${JSON.stringify(sha)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../problems.js"></script>\n  <script src="../../cozy.js"></script>\n  <script src="../../reminders.js"></script>\n  <script src="../../gamecenter.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
   fs.writeFileSync(page, html);
   console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
 }

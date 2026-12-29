@@ -9,6 +9,9 @@
  *   if (window.Cozy && !Cozy.gate(level, mode, tier)) return;   // opens the paywall
  *   if (window.Cozy) Cozy.levelDone(level, { mode, tier });   // every mode, daily and practice too
  *
+ * A daily with a leaderboard also passes { day, score }: the puzzle's date, and
+ * the score, or null if this finish isn't ranked (gamecenter.js).
+ *
  * What's free (agreed Dec 2026)
  *   challenge, zen, journey   the first `freeLevels` levels (games.json; 20)
  *   daily                     always
@@ -28,6 +31,7 @@
  *
  * Play counts: the app adds up which games, modes and levels get played, and
  * sends the totals to our own database (counts/setup.sql). See "Play counts" below.
+ * One switch covers them and the problem reports, which are in problems.js.
  *
  * Haptics: the games ask for vibration through navigator.vibrate, which iPhones
  * don't have. In the app this file supplies it and plays each pattern on the
@@ -81,6 +85,8 @@
     off: () => store.set('review', ''),
   };
 
+  const problems = window.CozyProblems || null; // problems.js, loaded before this
+  const heard = []; // who wants to know about a finished level: reminders.js and gamecenter.js
   const Cozy = {
     inApp: true,
     game,
@@ -101,15 +107,17 @@
     },
     // As play is about to start: true to go ahead, or false after opening the paywall.
     gate(level, mode = 'challenge', tier = '') {
-      if (Cozy.canPlay(level, mode, tier)) { countStart(mode, tier); return true; }
+      if (Cozy.canPlay(level, mode, tier)) { countStart(mode, tier); if (problems) problems.playing({ mode, tier, level }); return true; }
       Cozy.showPaywall(level, mode, tier);
       return false;
     },
     freeLevels,
 
     // ---- Progress, for the home screen ----
-    levelDone(level, { mode = 'challenge', tier = '', stars = 0 } = {}, id = game) {
+    levelDone(level, { mode = 'challenge', tier = '', stars = 0, day = '', score = null } = {}, id = game) {
       if (id) count('done', { game: id, mode, tier, level });
+      if (id) store.set('finished', { ...store.get('finished', {}), [id]: true }); // any level, in any mode
+      setTimeout(() => heard.forEach((f) => f({ game: id, mode, tier, level, day, score })), 0);
       if (!id || !PROGRESS_MODES.includes(mode)) return;
       const all = store.get('progress', {});
       const p = all[id] || { level: 0, stars: 0 };
@@ -117,6 +125,16 @@
       p.stars += Number(stars) || 0;
       all[id] = p;
       store.set('progress', all);
+    },
+    // Calls back after a finished level, once the game has saved everything about it.
+    onLevelDone: (f) => heard.push(f),
+    // Games never opened on this device. A game saves something as soon as it opens, so
+    // this also knows about games opened before the app kept its own note.
+    unopened() {
+      const opened = store.get('opened', {});
+      let keys = [];
+      try { keys = Object.keys(localStorage); } catch { /* private mode */ }
+      return config.games.filter((g) => !opened[g.id] && !keys.some((k) => k.startsWith(`${g.id}.`)));
     },
     progress: (id) => (store.get('progress', {})[id] || { level: 0, stars: 0 }),
 
@@ -130,16 +148,17 @@
       Cozy.home();
       return true;
     },
-    play(id) { location.href = base + `games/${id}/index.html`; },
+    play(id, mode = '') { location.href = base + `games/${id}/index.html${mode ? `?mode=${mode}` : ''}`; },
     showPaywall(level, mode = 'challenge', tier = '', id = game) {
       const parts = [id || '', Number(level) || 0, mode, tier].map((x) => encodeURIComponent(x));
       location.href = base + `index.html#paywall=${parts.join(':')}`;
     },
 
     // ---- The store ----
-    store: native ? appStore() : testStore(),
+    store: native && !config.preview ? appStore() : testStore(), // the 2.0 test app has nothing in the App Store to buy
   };
   window.Cozy = Cozy;
+  if (game) store.set('opened', { ...store.get('opened', {}), [game]: true });
 
   // ---------- Play counts ----------
   // How many times each game was opened, each mode started and each level
@@ -202,9 +221,12 @@
   Cozy.counts = {
     available: counting,
     isOn: () => choice() !== false,
-    asked: () => choice() !== null,
+    // Players who said yes before problem reports existed are asked once more.
+    asked: () => choice() !== null && (!problems || problems.asked()),
+    saidYesBefore: () => choice() === true,
     set(on) {
       store.set('counts.on', !!on);
+      if (problems) problems.set(!!on);
       if (on) sendCounts(); else store.set('counts.waiting', {});
     },
     unlockSeen: (from) => count('unlock', from || {}),

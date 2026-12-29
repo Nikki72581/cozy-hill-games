@@ -13,7 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="cozy-config.js"></script>
+  <script src="problems.js"></script>
   <script src="cozy.js"></script>
+  <script src="reminders.js"></script>
+  <script src="gamecenter.js"></script>
 </head>
 <body>
   <main class="home">
@@ -22,11 +25,17 @@
         <h1>Cozy Hill</h1>
         <p class="eyebrow">Little games for a quieter world.</p>
       </div>
-      <button class="round" id="settingsBtn" aria-label="Settings">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
-      </button>
+      <div class="top-buttons">
+        <button class="round" id="gameCenterBtn" aria-label="Game Center: leaderboards and achievements" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H4V7a3 3 0 0 0 3.200 3M17 5.500h3V7a3 3 0 0 1-3.200 3M12 14v3.500M8.500 20.500h7M9.500 20.500c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg>
+        </button>
+        <button class="round" id="settingsBtn" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
+        </button>
+      </div>
     </header>
 
+    <p class="offer-note" id="gameCenterNote" role="status"></p>
     <section class="welcome" aria-label="Welcome to Cozy Hill"><img src="art/hill.webp" alt="" /><div><p>Take a moment.</p><h2>Play at your own pace.</h2><span>Five quiet worlds, one little escape.</span></div></section>
     <a class="today" id="today" href="games/untangle/index.html?mode=daily">
       <picture><source media="(prefers-color-scheme: dark)" srcset="art/untangle-dark.webp" /><img src="art/untangle-light.webp" alt="" /></picture>
@@ -37,6 +46,16 @@
       </span>
       <span class="pill dark">Play</span>
     </a>
+
+    <!-- Shown after a first finished daily, until it's answered (reminders.js) -->
+    <section class="offer" id="remindOffer" aria-labelledby="remindTitle" hidden>
+      <b id="remindTitle">A nudge for the daily?</b>
+      <p>We can remind you when there's a puzzle waiting. Once a day at most, and not if you've already played.</p>
+      <label for="remindTime">Remind me at <input type="time" id="remindTime" required /></label>
+      <label class="check" id="remindSuggestRow"><input type="checkbox" id="remindSuggest" /> <span>Also suggest a game I haven't tried, once a week at most</span></label>
+      <div><button class="pill" id="remindNo">No thanks</button><button class="pill dark" id="remindYes">Remind me</button></div>
+    </section>
+    <p class="offer-note" id="remindNote" role="status"></p>
 
     <!-- Game tiles and the unlock card, drawn by home.js from cozy-config.js -->
     <h2 class="section-title">Your games</h2>
@@ -67,6 +86,18 @@
     </section>
   </div>
 
+  <!-- Game Center (iPhone and iPad). Signing in waits until one of these is tapped -->
+  <div class="veil" id="gameCenter" hidden>
+    <section class="sheet" role="dialog" aria-labelledby="gcTitle">
+      <span class="grabber" aria-hidden="true"></span>
+      <h2 id="gcTitle">Game Center</h2>
+      <p class="pw-lead">Badges for your quiet moments, and today's best scores.</p>
+      <button class="big dark" id="gcAchievements">Achievements</button>
+      <button class="big" id="gcLeaderboards">Leaderboards</button>
+      <button class="big" id="gcClose">Not now</button>
+    </section>
+  </div>
+
   <!-- Settings -->
   <div class="veil" id="settings" hidden>
     <section class="sheet" role="dialog" aria-labelledby="setTitle">
@@ -75,9 +106,25 @@
       <p class="set-status" id="setStatus"></p>
       <button class="big" id="setRestore">Restore purchases</button>
       <button class="big" id="setTestReset" hidden>Reset test purchase</button>
+      <div class="set-row" id="setRemindRow" hidden>
+        <div><b id="setRemindLabel">Daily reminder</b><small id="setRemindNote">Once a day at most, and not if you've already played.</small></div>
+        <button class="switch" id="setRemind" role="switch" aria-checked="false" aria-labelledby="setRemindLabel" aria-describedby="setRemindNote"><span></span></button>
+      </div>
+      <div class="set-row" id="setSuggestRow" hidden>
+        <div><b id="setSuggestLabel">Suggest a game</b><small id="setSuggestNote">One you haven't tried yet, once a week at most.</small></div>
+        <button class="switch" id="setSuggest" role="switch" aria-checked="false" aria-labelledby="setSuggestLabel" aria-describedby="setSuggestNote"><span></span></button>
+      </div>
+      <label class="set-time" id="setRemindTimeRow" for="setRemindTime" hidden>Remind me at <input type="time" id="setRemindTime" required /></label>
       <div class="set-row" id="setCountsRow" hidden>
-        <div><b id="setCountsLabel">Share play counts</b><small id="setCountsNote">Which games, modes and levels get played. Never who played them.</small></div>
+        <div><b id="setCountsLabel">Share play counts and problem reports</b><small id="setCountsNote">What gets played, and when something goes wrong. Never who you are.</small></div>
         <button class="switch" id="setCounts" role="switch" aria-checked="true" aria-labelledby="setCountsLabel" aria-describedby="setCountsNote"><span></span></button>
+      </div>
+      <a class="big" id="setProblem" href="mailto:support@cozyhillgames.com">Report a problem</a>
+      <!-- Test builds only (scripts/build.mjs) -->
+      <div class="set-tests" id="setTests" hidden>
+        <b>Test build: make a problem</b>
+        <div><button class="pill" id="setTestError">Error</button><button class="pill" id="setTestFreeze">Freeze</button><button class="pill" id="setTestClose">Sudden close</button></div>
+        <p id="setTestsNote" role="status"></p>
       </div>
       <form class="set-review" id="setReviewForm" hidden>
         <label for="setReviewCode">Code for app reviewers</label>
@@ -89,14 +136,14 @@
     </section>
   </div>
 
-  <!-- Shown once: play counts are on unless the player says no -->
+  <!-- Shown once: play counts and problem reports. home.js rewords it for players who already said yes to the counts -->
   <div class="veil" id="countsNote" hidden>
     <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="countsTitle" aria-describedby="countsText">
       <span class="grabber" aria-hidden="true"></span>
       <h2 id="countsTitle">Help us make better puzzles</h2>
-      <p class="pw-lead" id="countsText">Cozy Hill counts which games, modes and levels get played, so we know what to work on next. There's no name, account or device ID, so we can't tell who played.</p>
+      <p class="pw-lead" id="countsText">Cozy Hill counts which games, modes and levels get played, so we know what to work on next. It also tells us about errors, freezes and sudden closes, with the type of device, so we can fix them. There's no name, account or device ID, so we can't tell who you are.</p>
       <button class="big dark" id="countsYes">That's fine</button>
-      <button class="big" id="countsNo">Don't count my play</button>
+      <button class="big" id="countsNo">Don't share</button>
       <p class="pw-links">You can change this in Settings · <a href="privacy.html">Privacy</a></p>
     </section>
   </div>

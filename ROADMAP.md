@@ -5,20 +5,27 @@ What we're doing now, next and later, and what we've already decided. Updated De
 Issues and release milestones are in Linear, which has the up-to-date list for each release. The issue links below open the closed GitHub copies ([how we plan](#how-we-plan)).
 
 ## Released
+- **The web games stop at level 20** and point players to the app, Dec 29, 2026
+- **Android** on [Google Play](https://play.google.com/store/apps/details?id=com.cozyhillgames.app), Dec 29, 2026: the main part of the 1.2 milestone
 - **1.1** on the App Store, Dec 25, 2026
 - **1.0** on the App Store, Dec 19, 2026
 
-## Now: 1.2
-In this order:
-1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
-2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
+## Now: 1.3
+All five pieces are built and on `main`, but not in players' hands yet:
+1. Daily puzzle reminders, on iPhone and Android. Tested on Nicole's iPhone
+2. Game Center: four leaderboards and 22 achievements. Tested on Nicole's iPhone
+3. Suggesting games a player hasn't tried yet. Not recorded as tested on a phone
+4. Problem reports. Tested on Nicole's iPhone, with the reports arriving in the database
+5. Spheresweeper's easier level 1, already on the web. Not tested on a phone
+
+Before sending it to the stores: try problem reports on a real Android phone, and update the App Store privacy answers (`store/listing.md`) and Google Play's Data safety form (`store/google-play.md`).
 
 ## Being planned
-- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. This is version 2.0. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
-- [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center achievements and a Kindred daily leaderboard
+- [#66](https://github.com/Nikki72581/cozy-hill-games/issues/66) Challenge a friend to the daily, through Game Center. After #27
 
 ## Waiting on a decision from Nicole
 - [pour#6](https://github.com/Nikki72581/pour/issues/6) Is Extreme too easy with the extra bottle?
@@ -28,6 +35,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | Spheresweeper's easier level 1 goes into 1.3, instead of waiting for 2.0. |
 | Dec 29, 2026 | Issues move from GitHub to Linear, for every game. GitHub is for code and pull requests. Replaces the Dec 24 choice of GitHub for planning. |
 | Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. The little square by the progress bar goes away; "All games" in the menu does its job. The website gets the same new game pictures, live with 2.0. |
 | Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
@@ -40,6 +48,10 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Dec 27, 2026 | Untangle's Classic Paper stays close to the plain design that's live today, with a finer finish. The school notebook study isn't used. |
 | Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
+| Dec 26, 2026 | The new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) come after 1.3, as version 2.0. |
+| Dec 26, 2026 | Reminders are off until the player says yes, once a day at most, scheduled by the phone itself, and never mention the unlock ([#64](https://github.com/Nikki72581/cozy-hill-games/issues/64)). |
+| Dec 26, 2026 | Game Center has four leaderboards, none timed, and 22 achievements, as listed in [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27). |
+| Dec 26, 2026 | 1.3 is reminders, Game Center and game suggestions. |
 | Dec 26, 2026 | No new themes in any game. Keep the ones we have, or combine similar ones. |
 | Dec 26, 2026 | No extra color themes in the unlock for now. |
 | Dec 26, 2026 | On the web, new players get Easy practice only. Harder practice is in the app. |
