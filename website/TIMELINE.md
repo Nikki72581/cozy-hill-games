@@ -8,7 +8,6 @@ cozyhillgames.com/timeline tells players how Cozy Hill came to be, what happened
 3. Rewrite `THIS WEEK` with two to four things a player would care about, and its dates. In a quiet week, say so in a line. Don't pad it.
 4. Bring `NEXT` up to date: move things along, and take out what has shipped.
 5. Change the date in `UPDATED`.
-6. When Android is live, add its store link to "Come and play" too.
 
 ## What belongs here
 - Things players can see, play or look forward to, in a calm and friendly voice. Short sentences.

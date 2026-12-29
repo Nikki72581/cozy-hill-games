@@ -191,8 +191,11 @@ footer a:focus-visible{outline-color:#b8ddce}
 .store-availability{max-width:none}
 .store-availability{display:grid;gap:10px;justify-content:start}
 .store-availability p{margin:0;max-width:26ch}
-.store-availability .store-button{justify-content:space-between}
-.store-button{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 18px;border-radius:10px;background:var(--action);color:var(--on-action);font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap}
-.store-button:hover{filter:brightness(1.08)}
-.store-button:focus-visible,.live-note a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+/* Apple's and Google's own badges (public/badges). Don't recolor, crop or redraw them. Same height, at least
+   40px, with a quarter of that kept clear all round. The trademark line in the footer goes with them. */
+.store-badges{display:flex;flex-wrap:wrap;gap:14px}
+.store-badges a{display:block;border-radius:8px;line-height:0}
+.store-badges img{display:block;width:auto;height:48px}
+.site-footer .store-marks{margin-top:18px;font-size:11px;line-height:1.6;color:#a9bfc0}
+.store-badges a:focus-visible,.live-note a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
 @media(max-width:720px){.store-availability{max-width:none}}
