@@ -11,7 +11,7 @@ ID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['devices']
 print([p['udid'] for r in sorted(d) if 'iOS' in r for p in d[r] if p['name'].startswith('iPhone')][-1])")
-xcrun simctl boot "$ID"
+xcrun simctl boot "$ID" 2> /dev/null || true # it may be running already
 xcrun simctl bootstatus "$ID" -b > /dev/null
 xcrun simctl install "$ID" "$APP"
 xcrun simctl launch --console-pty "$ID" "$BUNDLE" > app.log 2>&1 &
