@@ -1,20 +1,48 @@
 # App Store listing
 
-Draft text for App Store Connect (#23). Change anything here first, then paste it in.
+The text in App Store Connect for version 1.3, as saved there on Dec 29, 2026. Change anything here first, then paste it in.
+
+**Copy from GitHub's Raw view** (the **Raw** button above the file), not the formatted page. The formatted page loses the line breaks, so headings and bullets run together.
 
 | Field | Text | Limit |
 |---|---|---|
 | Name | Cozy Hill Games | 30 |
-| Subtitle | Calm puzzles, no ads | 30 |
-| Keywords | `relaxing,brain,logic,arrow,color sort,sand,word solitaire,offline,daily,zen,quiet,minesweeper` | 100 |
+| Subtitle | Calm, ad-free puzzle games | 30 |
+| Keywords | `untangle,relaxing,minesweeper,solitaire,word,color,sort,arrow,sand,daily,offline,brain,logic,cozy` | 100 |
 | Primary category | Games: Puzzle, Casual | |
 | Support URL | https://cozyhillgames.com/support | |
 | Marketing URL | https://cozyhillgames.com | |
 | Privacy policy URL | https://cozyhillgames.com/privacy | |
-| Copyright | 2026, then the name on the developer account | |
+| Copyright | 2026 Cozy Hill Games | |
 
 ## Promotional text (170)
-Five quiet puzzle games in one place. No ads, no account, no hurry. Play a new daily puzzle, or pick up right where you left off.
+Start with Untangle: turn the cube and free every arrow. Then explore four more calm puzzle games. A new daily puzzle in each. No ads, no account, no rush.
+
+## What's New in 1.3 (4000)
+Paste into **What's New in This Version**, on the 1.3 page in App Store Connect.
+
+A few gentle reasons to come back, and only if you want them.
+
+DAILY REMINDERS
+• Ask for a nudge when there's a new daily puzzle, at a time you choose. Once a day at most, and never if you've already played.
+
+GAME CENTER
+• Earn 22 achievements across the five games
+• Compare scores on four leaderboards, with no timers on any of them
+• It's optional. Nothing connects until you open it from the trophy on the home screen.
+
+SPHERESWEEPER
+• An easier first level: a bigger sphere with only a few mines
+
+SOMETHING NEW TO YOU
+• The home screen now marks the games you haven't opened yet
+• If you like, we can suggest one to try, once a week at most
+
+WHEN SOMETHING GOES WRONG
+• Cozy Hill can now tell us about errors and freezes, so we can fix them. We never know who you are, and we ask first. One switch in Settings turns this and play counts on or off.
+• Report a problem, in Settings, starts an email to us with the details filled in
+
+Thank you for playing. If something feels off, or you have an idea, write to us at support@cozyhillgames.com.
 
 ## What's New in 1.1 (4000)
 Paste into **What's New in This Version**.
@@ -38,34 +66,42 @@ Thank you for playing. If something feels off, or you have an idea, write to us 
 ## Description (4000)
 Little games for a quieter world.
 
-Cozy Hill is five calm puzzle games in one app. There are no ads and no account, and everything plays offline.
+Cozy Hill is a collection of five calm puzzle games in one app. There are no ads, no accounts and no timers rushing you along. Pick a game, take your time, and stop whenever you like.
 
-UNTANGLE
-Turn the cube and slide each arrow free. Find the one with a clear path, and the tangle slowly opens up.
+THE GAMES
 
-SPHERESWEEPER
-A turning world of hexagons and hidden mines. Every board can be solved by logic, so you never have to guess.
+Untangle: Free every arrow. Colorful arrows wind around a 3D cube. Turn it, find one with a clear path, and tap to slide it away. Every level can be solved.
 
-SANDFALL
-Send the right carts and watch a landscape of colored sand pour away, grain by grain.
+Spheresweeper: Clear the sphere, cell by cell. A mine-finding puzzle on a turning globe of hexagons and pentagons. You never have to guess. Logic always gets you there.
 
-POUR
-Sort the colors, bottle by bottle, until each one holds a single color.
+Sandfall: Let the colors settle. Send out carts to gather falling sand, color by color, from landscapes made of thousands of tiny grains.
 
-KINDRED
-A gentle word solitaire. Gather the words that belong together.
+Pour: Sort the colors, bottle by bottle. Pour until every bottle holds a single color.
+
+Kindred: Gather the words that belong. A word solitaire where every card has a family to find.
 
 PLAY YOUR WAY
-• A daily puzzle in every game
-• Practice at the level you like
-• Hints and undo when you want them
-• Light and dark themes
 
-FREE TO PLAY
-The first 20 levels of every game are free. Daily puzzles and Easy practice are always free.
+• A new daily puzzle in every game, the same for everyone
+• Numbered levels that grow with you, and Practice from Easy to Extreme
+• Zen mode in Untangle, Spheresweeper, Pour and Kindred, for play without the pressure
+• Themes to suit your mood, each in light and dark
+• Larger text and high contrast or color symbol options
+• Optional daily reminders, at a time you choose
+• Optional Game Center leaderboards and achievements
+• Plays offline, with your progress saved on your device
 
-UNLOCK EVERYTHING
-One in-app purchase opens every level of every game, including games we add later. You pay once, there is no subscription, and it works with Family Sharing.
+FREE TO PLAY, ONE SIMPLE UNLOCK
+
+The first 20 levels of every game are free. So are all the daily puzzles and Easy practice.
+
+If you'd like more, Unlock everything is a single purchase that opens every level of every game, including games we add later. It's not a subscription. You pay once, and you can share it with your family through Family Sharing.
+
+YOUR PRIVACY
+
+No name, no account, and nothing that identifies you. The app can count which games and levels get played, and tell us when something goes wrong, to help us improve it. We ask first, and you can turn that off at any time.
+
+Questions or ideas? Write to support@cozyhillgames.com.
 
 ## In-app purchase
 | Field | Text | Limit |
@@ -91,16 +127,34 @@ The first in-app purchase has to be submitted together with the first version of
 | Is it linked to the user's identity? | **No** |
 | Is it used for tracking? | **No** |
 
+**From version 1.3, add the problem reports.** Do this before 1.3 goes live. Keep Product Interaction as it is, and add:
+
+| Question | Answer |
+|---|---|
+| Which data? | **Diagnostics › Crash Data** and **Diagnostics › Other Diagnostic Data** |
+| What is it used for? | **App Functionality** (Apple's own wording includes fixing crashes) |
+| Is it linked to the user's identity? | **No** |
+| Is it used for tracking? | **No** |
+
 Update this and the privacy page again before accounts arrive in the app (#24).
 
 ## Notes for App Review
-Cozy Hill Games is a collection of five original puzzle games that run on the device. No sign-in is needed.
+Cozy Hill Games is a collection of five puzzle games. No account or sign-in is needed, and the app plays offline.
 
-On first opening, a note explains that the app counts which games, modes and levels are played, and asks for permission. The counts are anonymous totals. Nothing is sent before the player agrees, everything works the same if they decline, and Settings has a switch called "Share play counts".
+How to find the in-app purchase "Unlock everything" (com.cozyhillgames.app.unlock, non-consumable):
+1. Open the app. The home screen lists the five games.
+2. Tap Unlock everything on the home screen to open the purchase screen.
 
-To find the in-app purchase: open the app, scroll to the end of the home screen and tap "Unlock everything". It also appears when level 21 of any game is reached. "Restore purchases" is in that window and in Settings.
+Restore purchases is on the purchase screen, and in Settings (the gear on the home screen).
 
-The games work with no internet connection (try Airplane Mode) and use iPhone haptics.
+Free without buying: the first 20 levels of each game's numbered modes, every daily puzzle, and Easy practice. The purchase opens the rest.
+
+New in 1.3:
+- Problem reports. A note on the home screen asks permission for anonymous play counts and for reports of errors, freezes and sudden closes. Nothing is sent before the player agrees, and everything works the same if they choose "Don't share". One switch in Settings, "Share play counts and problem reports", turns both off.
+- Game Center is optional. Tap the trophy on the home screen to connect.
+- Daily reminders and game suggestions are optional, off by default, and scheduled on the device.
+
+The app has no ads and does not track people across other apps or websites.
 
 ## Screenshots
 In `store/screenshots`, in upload order:

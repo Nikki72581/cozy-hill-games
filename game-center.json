@@ -1,0 +1,34 @@
+{
+  "note": "Game Center (cozy-hill-games#27). The app and scripts/game-center-setup.mjs both read this. An id can't change once it's live.",
+  "idPrefix": "com.cozyhillgames.app.",
+  "leaderboards": [
+    {"id": "untangle_level", "name": "Untangle: highest level", "description": "The highest Challenge level finished in Untangle.", "sort": "DESC", "suffix": "level", "suffixes": "levels"},
+    {"id": "daily_streak", "name": "Daily streak", "description": "The most days in a row with a daily puzzle finished, in any game.", "sort": "DESC", "suffix": "day", "suffixes": "days"},
+    {"id": "kindred_daily", "name": "Kindred daily deck", "description": "Today's deck in the fewest moves. A miss counts as a move, and hints aren't ranked.", "sort": "ASC", "daily": true, "suffix": "move", "suffixes": "moves"},
+    {"id": "pour_daily", "name": "Pour daily puzzle", "description": "Today's puzzle in the fewest pours, with no undo, extra bottle or hint.", "sort": "ASC", "daily": true, "suffix": "pour", "suffixes": "pours"}
+  ],
+  "achievements": [
+    {"id": "first_light", "name": "First light", "points": 5, "measure": "anyLevel", "goal": 1, "before": "Finish your first level in any game.", "after": "You finished your first level."},
+    {"id": "around_the_hill", "name": "Around the hill", "points": 25, "measure": "gamesPlayed", "goal": 5, "before": "Finish a level in all five games.", "after": "You finished a level in all five games."},
+    {"id": "todays_puzzle", "name": "Today's puzzle", "points": 5, "measure": "streak", "goal": 1, "before": "Finish a daily puzzle.", "after": "You finished a daily puzzle."},
+    {"id": "three_quiet_days", "name": "Three quiet days", "points": 10, "measure": "streak", "goal": 3, "before": "Finish a daily puzzle three days in a row.", "after": "Three days in a row."},
+    {"id": "a_quiet_week", "name": "A quiet week", "points": 25, "measure": "streak", "goal": 7, "before": "Finish a daily puzzle seven days in a row.", "after": "Seven days in a row."},
+    {"id": "a_quiet_month", "name": "A quiet month", "points": 50, "measure": "streak", "goal": 30, "before": "Finish a daily puzzle thirty days in a row.", "after": "Thirty days in a row."},
+    {"id": "full_basket", "name": "Full basket", "points": 40, "measure": "dailiesInOneDay", "goal": 5, "before": "Finish all five of a day's daily puzzles.", "after": "You finished all five of a day's puzzles."},
+    {"id": "untangle_20", "name": "Untangle: Settling in", "points": 10, "measure": "level", "game": "untangle", "goal": 20, "before": "Finish 20 levels in Untangle.", "after": "You finished 20 levels in Untangle."},
+    {"id": "untangle_100", "name": "Untangle: At home here", "points": 30, "measure": "level", "game": "untangle", "goal": 100, "before": "Finish 100 levels in Untangle.", "after": "You finished 100 levels in Untangle."},
+    {"id": "untangle_perfect", "name": "Untangle: Perfect streak", "points": 20, "measure": "perfects", "game": "untangle", "goal": 3, "before": "Get three Perfects in a row in Untangle.", "after": "Three Perfects in a row in Untangle."},
+    {"id": "spheresweeper_20", "name": "Spheresweeper: Settling in", "points": 10, "measure": "level", "game": "spheresweeper", "goal": 20, "before": "Finish 20 levels in Spheresweeper.", "after": "You finished 20 levels in Spheresweeper."},
+    {"id": "spheresweeper_100", "name": "Spheresweeper: At home here", "points": 30, "measure": "level", "game": "spheresweeper", "goal": 100, "before": "Finish 100 levels in Spheresweeper.", "after": "You finished 100 levels in Spheresweeper."},
+    {"id": "spheresweeper_perfect", "name": "Spheresweeper: Perfect streak", "points": 20, "measure": "perfects", "game": "spheresweeper", "goal": 3, "before": "Get three Perfects in a row in Spheresweeper.", "after": "Three Perfects in a row in Spheresweeper."},
+    {"id": "sandfall_20", "name": "Sandfall: Settling in", "points": 10, "measure": "level", "game": "sandfall", "goal": 20, "before": "Finish 20 scenes in Sandfall.", "after": "You finished 20 scenes in Sandfall."},
+    {"id": "sandfall_100", "name": "Sandfall: At home here", "points": 30, "measure": "level", "game": "sandfall", "goal": 100, "before": "Finish 100 scenes in Sandfall.", "after": "You finished 100 scenes in Sandfall."},
+    {"id": "sandfall_perfect", "name": "Sandfall: Perfect streak", "points": 20, "measure": "perfects", "game": "sandfall", "goal": 3, "before": "Get three Perfects in a row in Sandfall.", "after": "Three Perfects in a row in Sandfall."},
+    {"id": "pour_20", "name": "Pour: Settling in", "points": 10, "measure": "level", "game": "pour", "goal": 20, "before": "Finish 20 levels in Pour.", "after": "You finished 20 levels in Pour."},
+    {"id": "pour_100", "name": "Pour: At home here", "points": 30, "measure": "level", "game": "pour", "goal": 100, "before": "Finish 100 levels in Pour.", "after": "You finished 100 levels in Pour."},
+    {"id": "pour_perfect", "name": "Pour: Perfect streak", "points": 20, "measure": "perfects", "game": "pour", "goal": 3, "before": "Get three Perfects in a row in Pour.", "after": "Three Perfects in a row in Pour."},
+    {"id": "kindred_20", "name": "Kindred: Settling in", "points": 10, "measure": "level", "game": "kindred", "goal": 20, "before": "Finish 20 levels in Kindred.", "after": "You finished 20 levels in Kindred."},
+    {"id": "kindred_100", "name": "Kindred: At home here", "points": 30, "measure": "level", "game": "kindred", "goal": 100, "before": "Finish 100 levels in Kindred.", "after": "You finished 100 levels in Kindred."},
+    {"id": "kindred_perfect", "name": "Kindred: Perfect streak", "points": 20, "measure": "perfects", "game": "kindred", "goal": 3, "before": "Get three Perfects in a row in Kindred.", "after": "Three Perfects in a row in Kindred."}
+  ]
+}

@@ -1,5 +1,7 @@
 {
+  "appVersion": "2.0",
   "freeLevels": 20,
+  "productId": "com.cozyhillgames.app.unlock",
   "games": [
     {
       "id": "untangle",
@@ -13,7 +15,16 @@
           "daily"
         ]
       },
-      "release": "a5505f8e445a1a919b13f291e27519d787c8fd22"
+      "dailyDone": "untangle.daily.v1.completed",
+      "perfectRuns": [
+        "untangle.rewards.v1.challenge",
+        "untangle.rewards.v1.practice.easy",
+        "untangle.rewards.v1.practice.medium",
+        "untangle.rewards.v1.practice.hard",
+        "untangle.rewards.v1.practice.expert",
+        "untangle.rewards.v1.practice.extreme"
+      ],
+      "release": "0ea04b121f70efd93a3f70179723ccb4abda878e"
     },
     {
       "id": "spheresweeper",
@@ -21,7 +32,22 @@
       "tagline": "Clear the sphere, cell by cell",
       "repo": "Nikki72581/spheresweeper",
       "build": "vite",
-      "release": "cffbae6b8904eeb6ced3852b3f591868b331ee8a"
+      "modes": {
+        "daily": [
+          "spheresweeper.mode",
+          "daily"
+        ]
+      },
+      "dailyDone": "spheresweeper.daily.v1.completed",
+      "perfectRuns": [
+        "spheresweeper.challenge.v1.rewards",
+        "spheresweeper.practice.v1.easy.rewards",
+        "spheresweeper.practice.v1.medium.rewards",
+        "spheresweeper.practice.v1.hard.rewards",
+        "spheresweeper.practice.v1.expert.rewards",
+        "spheresweeper.practice.v1.extreme.rewards"
+      ],
+      "release": "5ee8a1d93b6f55b8fd08281a82a3a9b20b724a5b"
     },
     {
       "id": "sandfall",
@@ -29,7 +55,22 @@
       "tagline": "Let the colors settle",
       "repo": "Nikki72581/sandfall",
       "build": "static",
-      "release": "47684118e0c454006e43f1b458e17aacf6736904"
+      "modes": {
+        "daily": [
+          "sandfall.mode",
+          "\"daily\""
+        ]
+      },
+      "dailyDone": "sandfall.daily.completed",
+      "perfectRuns": [
+        "sandfall.streak",
+        "sandfall.practice.easy.streak",
+        "sandfall.practice.medium.streak",
+        "sandfall.practice.hard.streak",
+        "sandfall.practice.expert.streak",
+        "sandfall.practice.extreme.streak"
+      ],
+      "release": "3836206430ff8a135e5ee22558f69095725b3d55"
     },
     {
       "id": "pour",
@@ -37,7 +78,22 @@
       "tagline": "Sort the colors, bottle by bottle",
       "repo": "Nikki72581/pour",
       "build": "static",
-      "release": "fc12b6b0a24749f08a241d2470c272df890d8876"
+      "modes": {
+        "daily": [
+          "pour.mode",
+          "\"daily\""
+        ]
+      },
+      "dailyDone": "pour.daily.v1.completed",
+      "perfectRuns": [
+        "pour.rewards",
+        "pour.practice.v1.easy.rewards",
+        "pour.practice.v1.medium.rewards",
+        "pour.practice.v1.hard.rewards",
+        "pour.practice.v1.expert.rewards",
+        "pour.practice.v1.extreme.rewards"
+      ],
+      "release": "edfeaa4ec4e6e258a704bae2f70c761f9b1a37f7"
     },
     {
       "id": "kindred",
@@ -51,8 +107,16 @@
           "\"daily\""
         ]
       },
-      "release": "32173bdb33df38146d91cee393dcfce9295d3042"
+      "dailyDone": "kindred.daily.v1.completed",
+      "perfectRuns": [
+        "kindred.rewards",
+        "kindred.practice.v1.easy.rewards",
+        "kindred.practice.v1.medium.rewards",
+        "kindred.practice.v1.hard.rewards",
+        "kindred.practice.v1.expert.rewards",
+        "kindred.practice.v1.extreme.rewards"
+      ],
+      "release": "81a9399010e5178b5f59f18e826bbce8e4246a16"
     }
-  ],
-  "productId": "com.cozyhillgames.app.unlock"
+  ]
 }
