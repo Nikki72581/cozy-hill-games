@@ -9,7 +9,8 @@
 // Each game stays in its own repo and keeps deploying to its own Vercel site.
 // This script only changes the copy that goes into the app:
 //   - the web-only scripts are left out (pwa.js: the app has no service worker;
-//     more-games.js/.css: the app's home screen replaces them)
+//     more-games.js/.css: the app's home screen replaces them; web-limit.js/.css and
+//     badges/: the web's level 20 stop, which points to the app stores)
 //   - problems.js is added before everything else, so it also catches errors while
 //     the game is loading
 //   - cozy.js is added before the game's own scripts, so the game can ask
@@ -133,14 +134,15 @@ for (const g of config.games) {
     recursive: true,
     filter: (p) => !/(^|\/)(\.git|node_modules|tests?|docs|dist-app|scripts)(\/|$)/.test(path.relative(out, p)) || p === out,
   });
+  for (const f of ['web-limit.js', 'web-limit.css', 'badges', 'region']) fs.rmSync(path.join(dest, f), { recursive: true, force: true });
   for (const f of ['sw.js', 'pwa.js', 'manifest.webmanifest', 'vercel.json', 'README.md', 'CLAUDE.md', 'AGENTS.md']) fs.rmSync(path.join(dest, f), { force: true });
 
   // 4. Adjust the page
   const page = path.join(dest, 'index.html');
   let html = fs.readFileSync(page, 'utf8');
   html = localFonts(html, '../../')
-    .replace(/<script[^>]*src="[^"]*(pwa|more-games)[^"]*"[^>]*><\/script>\s*/g, '')
-    .replace(/<link[^>]*href="[^"]*more-games[^"]*\.css[^"]*"[^>]*>\s*/g, '')
+    .replace(/<script[^>]*src="[^"]*(pwa|more-games|web-limit)[^"]*"[^>]*><\/script>\s*/g, '')
+    .replace(/<link[^>]*href="[^"]*(more-games|web-limit)[^"]*\.css[^"]*"[^>]*>\s*/g, '')
     .replace(/<link[^>]*rel="manifest"[^>]*>\s*/g, '')
     .replace(/(src|href)="\/(?!\/)/g, '$1="./')
     .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)}; window.COZY_BUILD = ${JSON.stringify(sha)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../problems.js"></script>\n  <script src="../../cozy.js"></script>\n  <script src="../../reminders.js"></script>\n  <script src="../../gamecenter.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);

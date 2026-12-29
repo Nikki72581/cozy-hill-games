@@ -29,6 +29,9 @@ GAME CENTER
 • Compare scores on four leaderboards, with no timers on any of them
 • It's optional. Nothing connects until you open it from the trophy on the home screen.
 
+SPHERESWEEPER
+• An easier first level: a bigger sphere with only a few mines
+
 SOMETHING NEW TO YOU
 • The home screen now marks the games you haven't opened yet
 • If you like, we can suggest one to try, once a week at most

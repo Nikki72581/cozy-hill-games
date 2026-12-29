@@ -11,11 +11,12 @@ Issues and release milestones are in Linear, which has the up-to-date list for e
 - **1.0** on the App Store, Dec 19, 2026
 
 ## Now: 1.3
-All four pieces are built and on `main`, but not in players' hands yet:
+All five pieces are built and on `main`, but not in players' hands yet:
 1. Daily puzzle reminders, on iPhone and Android. Tested on Nicole's iPhone
 2. Game Center: four leaderboards and 22 achievements. Tested on Nicole's iPhone
 3. Suggesting games a player hasn't tried yet. Not recorded as tested on a phone
 4. Problem reports. Tested on Nicole's iPhone, with the reports arriving in the database
+5. Spheresweeper's easier level 1, already on the web. Not tested on a phone
 
 Before sending it to the stores: try problem reports on a real Android phone, and update the App Store privacy answers (`store/listing.md`) and Google Play's Data safety form (`store/google-play.md`).
 
@@ -34,6 +35,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | Spheresweeper's easier level 1 goes into 1.3, instead of waiting for 2.0. |
 | Dec 29, 2026 | Issues move from GitHub to Linear, for every game. GitHub is for code and pull requests. Replaces the Dec 24 choice of GitHub for planning. |
 | Dec 27, 2026 | Menus, the app's home page, How to play and all the icons get new artwork in 2.0 too ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91)). The home page keeps its layout; the game menus get a new one. The app icon keeps its little house, in cut paper. The little square by the progress bar goes away; "All games" in the menu does its job. The website gets the same new game pictures, live with 2.0. |
 | Dec 27, 2026 | Each new Kindred card back keeps the design of the one that's live today, rebuilt in real materials with more detail. |
