@@ -56,6 +56,6 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcode.log | tail -5 \
             || { grep -E 'error:' xcode.log | sort -u | head -20 | sed 's/^/::error::/'; exit 1; }
           bash scripts/ios-simulator.sh preview
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: simulator, path: preview.png, if-no-files-found: ignore }
