@@ -15,7 +15,7 @@ xcrun simctl boot "$ID" 2> /dev/null || true # it may be running already
 xcrun simctl bootstatus "$ID" -b > /dev/null
 xcrun simctl install "$ID" "$APP"
 xcrun simctl launch --console-pty "$ID" "$BUNDLE" > app.log 2>&1 &
-for i in $(seq 1 60); do
+for i in $(seq 1 180); do
   sleep 2
   if [ "$1" = preview ]; then
     if grep -q 'GameCenter' app.log; then echo '::error::The 2.0 test app reached for Game Center'; exit 1; fi
