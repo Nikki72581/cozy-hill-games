@@ -1,5 +1,5 @@
 {
-  "appVersion": "1.1",
+  "appVersion": "1.3",
   "freeLevels": 20,
   "games": [
     {
@@ -15,6 +15,14 @@
         ]
       },
       "dailyDone": "untangle.daily.v1.completed",
+      "perfectRuns": [
+        "untangle.rewards.v1.challenge",
+        "untangle.rewards.v1.practice.easy",
+        "untangle.rewards.v1.practice.medium",
+        "untangle.rewards.v1.practice.hard",
+        "untangle.rewards.v1.practice.expert",
+        "untangle.rewards.v1.practice.extreme"
+      ],
       "release": "6a552e118c274cacfbda6b219fd0a6514cabdf1c"
     },
     {
@@ -30,6 +38,14 @@
         ]
       },
       "dailyDone": "spheresweeper.daily.v1.completed",
+      "perfectRuns": [
+        "spheresweeper.challenge.v1.rewards",
+        "spheresweeper.practice.v1.easy.rewards",
+        "spheresweeper.practice.v1.medium.rewards",
+        "spheresweeper.practice.v1.hard.rewards",
+        "spheresweeper.practice.v1.expert.rewards",
+        "spheresweeper.practice.v1.extreme.rewards"
+      ],
       "release": "b0abc249fa165c421037e2a5ff7e5720bd78a140"
     },
     {
@@ -45,6 +61,14 @@
         ]
       },
       "dailyDone": "sandfall.daily.completed",
+      "perfectRuns": [
+        "sandfall.streak",
+        "sandfall.practice.easy.streak",
+        "sandfall.practice.medium.streak",
+        "sandfall.practice.hard.streak",
+        "sandfall.practice.expert.streak",
+        "sandfall.practice.extreme.streak"
+      ],
       "release": "9829126298b90ea9c67df21af9f8467438e75b69"
     },
     {
@@ -60,7 +84,15 @@
         ]
       },
       "dailyDone": "pour.daily.v1.completed",
-      "release": "11019afbf261f5de3d85fec6ade132b3e55f815a"
+      "perfectRuns": [
+        "pour.rewards",
+        "pour.practice.v1.easy.rewards",
+        "pour.practice.v1.medium.rewards",
+        "pour.practice.v1.hard.rewards",
+        "pour.practice.v1.expert.rewards",
+        "pour.practice.v1.extreme.rewards"
+      ],
+      "release": "2e4d97fcec1d1fa840a7773b5bcec2bd255b001e"
     },
     {
       "id": "kindred",
@@ -75,7 +107,15 @@
         ]
       },
       "dailyDone": "kindred.daily.v1.completed",
-      "release": "dace181417168a47178f82d7e8829ef79b4e12fb"
+      "perfectRuns": [
+        "kindred.rewards",
+        "kindred.practice.v1.easy.rewards",
+        "kindred.practice.v1.medium.rewards",
+        "kindred.practice.v1.hard.rewards",
+        "kindred.practice.v1.expert.rewards",
+        "kindred.practice.v1.extreme.rewards"
+      ],
+      "release": "51c0218b77ea1d685b2295755031f5ddcc2fb65b"
     }
   ],
   "counts": {

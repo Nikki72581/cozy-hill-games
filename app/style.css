@@ -216,3 +216,4 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offse
 .set-time{width:100%;margin:4px 0}
 .set-time[hidden]{display:none}
 .set-row{width:100%}
+.top-buttons{display:flex;gap:10px}

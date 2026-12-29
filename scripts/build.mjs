@@ -41,6 +41,7 @@ fs.mkdirSync(src, { recursive: true });
 
 // 1. The shell
 fs.cpSync(path.join(root, 'app'), www, { recursive: true });
+const gc = JSON.parse(fs.readFileSync(path.join(root, 'game-center.json'), 'utf8'));
 // The shell and every game read the same settings from cozy-config.js.
 const publicConfig = {
   appVersion: config.appVersion,
@@ -48,7 +49,13 @@ const publicConfig = {
   counts: config.counts,
   productId: config.productId,
   reviewCodeHash: config.reviewCodeHash,
-  games: config.games.map(({ id, name, tagline, freeLevels, modes, dailyDone }) => ({ id, name, tagline, freeLevels, modes, dailyDone })),
+  // Only what the app needs. The names and wording are Apple's to show.
+  gameCenter: {
+    idPrefix: gc.idPrefix,
+    leaderboards: gc.leaderboards.map(({ id, daily }) => ({ id, daily })),
+    achievements: gc.achievements.map(({ id, measure, game, goal }) => ({ id, measure, game, goal })),
+  },
+  games: config.games.map(({ id, name, tagline, freeLevels, modes, dailyDone, perfectRuns }) => ({ id, name, tagline, freeLevels, modes, dailyDone, perfectRuns })),
 };
 fs.writeFileSync(path.join(www, 'cozy-config.js'), `window.COZY_CONFIG = ${JSON.stringify(publicConfig, null, 2)};\n`);
 
@@ -121,7 +128,7 @@ for (const g of config.games) {
     .replace(/<link[^>]*href="[^"]*more-games[^"]*\.css[^"]*"[^>]*>\s*/g, '')
     .replace(/<link[^>]*rel="manifest"[^>]*>\s*/g, '')
     .replace(/(src|href)="\/(?!\/)/g, '$1="./')
-    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <script src="../../reminders.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
+    .replace(/<head>/i, `<head>\n  <script>window.COZY_GAME = ${JSON.stringify(g.id)};</script>\n  <script src="../../cozy-config.js"></script>\n  <script src="../../cozy.js"></script>\n  <script src="../../reminders.js"></script>\n  <script src="../../gamecenter.js"></script>\n  <link rel="stylesheet" href="../../cozy-game.css" />`);
   fs.writeFileSync(page, html);
   console.log(`${g.id.padEnd(14)} ${sha}  ${g.build}`);
 }
