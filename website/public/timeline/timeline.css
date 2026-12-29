@@ -1,0 +1,64 @@
+/* The timeline page only. Colors, type and the header, hero and footer come from /page.css. */
+.story h2{font-size:clamp(30px,4vw,46px)}
+.story .hero-inner{min-height:clamp(380px,38vw,520px)}
+.story .hero h1{max-width:11ch}
+.story .hero .note{font-size:14px}
+.story .week,.story .next,.story .far,.story .come{padding-block:clamp(48px,7vw,88px)}
+.story .intro,.story .when{color:var(--soft);margin-top:12px;max-width:60ch}
+
+.week{background:var(--paper-2)}
+.week ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+.week li{padding-top:18px;border-top:1px solid var(--line);color:var(--soft)}
+.week li strong{display:block;color:var(--ink);font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.35;margin-bottom:4px}
+
+.path{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.path>li{padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--face)}
+.path b{display:inline-block;font-size:14px;font-weight:650;color:var(--action);margin-bottom:12px}
+.path .soon{background:light-dark(#142c35,#0f222a);border-color:light-dark(#142c35,#f8c88a80);color:#f3eee5}
+.path .soon b{color:#f8c88a}.path .soon p{color:#d1dedc}
+.path h3{font-size:22px;font-weight:650;line-height:1.2}
+.path p{color:var(--soft);font-size:15px;margin-top:8px}
+.path .paint,.path .later{grid-column:1/-1}.path p{max-width:60ch}
+.path .later{background:none}
+.easel{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.easel li{display:flex;align-items:center;gap:12px}
+.easel img{width:52px;height:52px;border-radius:13px;flex:none;opacity:.45}
+.easel .done img,.easel .now img{opacity:1}
+.easel strong,.easel small{display:block;line-height:1.35}
+.easel strong{font-size:15px;font-weight:650}.easel small{font-size:14px;color:var(--soft)}
+.easel .now img{outline:3px solid #e79b3c;outline-offset:2px}
+
+.far{background:#142c35;color:#f3eee5}
+.far .chapter{font-size:20px;font-weight:650;color:#f8c88a;margin:40px 0 22px}
+.line{list-style:none;margin:0;padding:0}
+.line>li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 52px;position:relative;padding-bottom:34px}
+.line>li::before{content:"";position:absolute;left:158px;top:12px;bottom:-12px;width:2px;background:#3c5963;transform:translateX(-1px)}
+.line>li:last-child::before{display:none}
+.line>li::after{content:"";position:absolute;left:158px;top:5px;width:14px;height:14px;border-radius:50%;background:#142c35;border:3px solid #b8ddce;transform:translateX(-50%)}
+.line>.big::after{width:24px;height:24px;top:1px;background:#f8c06c;border:0;box-shadow:0 0 0 7px #f8c06c30}
+.line time{font-weight:600;color:#d1dedc;white-space:nowrap}
+.line h3{font-size:21px;font-weight:650;line-height:1.25}
+.line .big h3{font-size:clamp(24px,2.6vw,30px)}
+.line p{color:#bdcfd0;margin-top:6px;max-width:60ch}
+.born{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.born a{display:block;text-decoration:none;color:inherit}.born a:focus-visible{outline-color:#b8ddce}
+.born img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff1f}
+.born strong,.born small{display:block;line-height:1.35}.born strong{margin-top:8px;font-size:15px;font-weight:650}.born small{font-size:13px;color:#bdcfd0}
+.born a:hover strong{text-decoration:underline}
+
+.come{display:flex;align-items:center;justify-content:space-between;gap:28px 60px}
+.come p{color:var(--soft);margin-top:12px;max-width:52ch}
+.come .go{display:grid;gap:12px;flex:none}.come .secondary-action{margin:0;justify-content:space-between}
+
+@media(max-width:900px){
+.path{grid-template-columns:minmax(0,1fr)}
+.easel{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.born{grid-template-columns:repeat(3,minmax(0,1fr))}
+.come{display:grid}
+}
+@media(max-width:640px){
+.week ul{grid-template-columns:minmax(0,1fr)}
+.line>li{display:block;padding-left:36px}.line>li::before,.line>li::after{left:10px}
+.line time{display:block;margin-bottom:2px}
+.born{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

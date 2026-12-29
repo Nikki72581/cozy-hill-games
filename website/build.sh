@@ -13,3 +13,6 @@ grep -q 'href="/support"' index.html
 grep -q 'href="/privacy"' index.html
 test -s fonts/ManropeVariable.ttf
 for n in sandfall untangle pour kindred spheresweeper; do test -s art/$n.svg; done
+# The timeline page, with the markers its weekly update uses.
+for m in UPDATED "THIS WEEK" NEXT STORY; do grep -q "<!-- $m" timeline/index.html && grep -q "<!-- /$m -->" timeline/index.html; done
+test -s timeline/timeline.css
