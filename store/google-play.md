@@ -74,6 +74,17 @@ Agreed by Nicole and saved in Play Console, Dec 25, 2026. If the app changes, ch
 | Encrypted on the way? | Yes |
 | Can people ask for it to be deleted? | No. The counts are totals, with nothing to say whose they were |
 
+**From version 1.3, add the problem reports.** Update the form before 1.3 goes live:
+
+| Question | Answer |
+|---|---|
+| Which data? | Also **App info and performance › Crash logs** and **Diagnostics** |
+| Collected or shared? | Collected. Not shared |
+| Kept, or used once and dropped? | Kept, for 90 days |
+| Required or optional? | Optional: the same note and switch as play counts |
+| Why? | Analytics (Google's wording includes diagnosing and fixing bugs and crashes) |
+| Can people ask for it to be deleted? | No. Nothing says whose a report was, and they're deleted after 90 days |
+
 ### For Google's reviewers
 The code itself is not in this repo. Nicole has it. Under **Sign in details › Yes › Add details**, leave the username and password empty and paste this into **Additional guidance**, with the code filled in:
 

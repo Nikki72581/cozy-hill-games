@@ -222,3 +222,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--dark);outline-offse
 .offer .check input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--dark)}
 .tile{position:relative}
 .new-mark{position:absolute;top:16px;left:16px;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:600;background:#f8faf7;color:#20343c}
+
+/* Settings: report a problem, and the test buttons in test builds */
+a.big{text-decoration:none;color:inherit}
+.set-tests{width:100%;margin:14px 0 4px;text-align:left;font-size:14px}
+.set-tests div{display:flex;gap:8px;margin-top:8px}
+.set-tests .pill{flex:1;min-height:44px;padding:8px;border:1px solid var(--btn-line);cursor:pointer;font-family:inherit}
+.set-tests p{margin:8px 0 0;min-height:1.5em;color:var(--soft)}
