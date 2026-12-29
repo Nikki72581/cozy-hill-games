@@ -78,6 +78,6 @@ Merging to a game's `main` updates its website right away, but the apps wait for
 - **The GitHub issues linked on this page are closed copies.** Those still open on Dec 29, 2026 were moved to Linear and closed as "not planned" on GitHub. That doesn't mean the work was dropped. Each Linear issue links back to its original.
 - **Milestones are app releases**, and they're in Linear too. Every game ships in one app, so a release covers them all. `Later` is for things we want but haven't scheduled.
 - **No milestone** means it hasn't been planned yet.
-- **Statuses:** Waiting for Release means the work is finished but players don't have it yet. Done means they do.
+- **Statuses:** In Review includes 2.0 work that's merged to `graphics-refresh` but not yet approved by Nicole on the preview. Waiting for Release means the work is finished but players don't have it yet. Done means they do.
 - **Code changes still go in the game's own repo.** Link a pull request to its issue by writing `Part of COZ-123` in the description.
 - **Vercel allows 100 builds a day**, across every project. Branches named `docs/…`, `roadmap-…` or `no-preview/…` don't build, and in the game repos neither does `graphics-refresh`. The website builds only from `main` and from branches named `website/…`.
