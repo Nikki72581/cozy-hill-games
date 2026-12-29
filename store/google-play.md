@@ -49,6 +49,18 @@ The first 20 levels of every game are free. Daily puzzles and Easy practice are 
 UNLOCK EVERYTHING
 One in-app purchase opens every level of every game, including games we add later. You pay once, and there is no subscription.
 
+## Release notes for 1.3 (500)
+Paste into **Release notes** when creating the release, between the `<en-US>` tags. Game Center is left out because it's only on iPhone and iPad.
+
+A few gentle reasons to come back, only if you want them.
+
+• Daily reminders: a nudge at a time you choose, once a day at most, and never if you've already played
+• New to you: the home screen marks games you haven't opened, and can suggest one once a week
+• Report a problem: a quick way to write to us, in Settings
+• Cozy Hill can now tell us about errors and freezes so we can fix them. We never know who you are, and we ask first
+
+Thank you for playing!
+
 ## App content answers
 Agreed by Nicole and saved in Play Console, Dec 25, 2026. If the app changes, check these again. The content rating answers No to gambling and alcohol: Kindred only has "Poker" and "Blackjack" as card game names and "Rum Raisin" as an ice cream.
 
