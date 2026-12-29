@@ -5,13 +5,13 @@ What we're doing now, next and later, and what we've already decided. Updated De
 Issues and release milestones are in Linear, which has the up-to-date list for each release. The issue links below open the closed GitHub copies ([how we plan](#how-we-plan)).
 
 ## Released
+- **Android** on [Google Play](https://play.google.com/store/apps/details?id=com.cozyhillgames.app), Dec 29, 2026: the main part of the 1.2 milestone
 - **1.1** on the App Store, Dec 25, 2026
 - **1.0** on the App Store, Dec 19, 2026
 
 ## Now: 1.2
-In this order:
-1. [#29](https://github.com/Nikki72581/cozy-hill-games/issues/29) Android app, approved and live on Google Play. **Submitted Dec 26, 2026, waiting on Google's review**
-2. [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built and on previews. Goes live only once Android is live
+The Android app is live. What's left:
+- [#28](https://github.com/Nikki72581/cozy-hill-games/issues/28) Web games stop at level 20 and send players to the app. Built, on previews, and no longer waiting on Android. The five games and the website go live together when Nicole says so
 
 ## Being planned
 - [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
