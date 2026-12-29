@@ -51,6 +51,7 @@
       <b id="remindTitle">A nudge for the daily?</b>
       <p>We can remind you when there's a puzzle waiting. Once a day at most, and not if you've already played.</p>
       <label for="remindTime">Remind me at <input type="time" id="remindTime" required /></label>
+      <label class="check" id="remindSuggestRow"><input type="checkbox" id="remindSuggest" /> <span>Also suggest a game I haven't tried, once a week at most</span></label>
       <div><button class="pill" id="remindNo">No thanks</button><button class="pill dark" id="remindYes">Remind me</button></div>
     </section>
     <p class="offer-note" id="remindNote" role="status"></p>
@@ -107,6 +108,10 @@
       <div class="set-row" id="setRemindRow" hidden>
         <div><b id="setRemindLabel">Daily reminder</b><small id="setRemindNote">Once a day at most, and not if you've already played.</small></div>
         <button class="switch" id="setRemind" role="switch" aria-checked="false" aria-labelledby="setRemindLabel" aria-describedby="setRemindNote"><span></span></button>
+      </div>
+      <div class="set-row" id="setSuggestRow" hidden>
+        <div><b id="setSuggestLabel">Suggest a game</b><small id="setSuggestNote">One you haven't tried yet, once a week at most.</small></div>
+        <button class="switch" id="setSuggest" role="switch" aria-checked="false" aria-labelledby="setSuggestLabel" aria-describedby="setSuggestNote"><span></span></button>
       </div>
       <label class="set-time" id="setRemindTimeRow" for="setRemindTime" hidden>Remind me at <input type="time" id="setRemindTime" required /></label>
       <div class="set-row" id="setCountsRow" hidden>

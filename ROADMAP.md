@@ -19,14 +19,14 @@ Everything is built and waiting to be merged, in this order:
 
 ## Next: 1.3
 In this order:
-1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android
-2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements
-3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet
+1. [#64](https://github.com/Nikki72581/cozy-hill-games/issues/64) Daily puzzle reminders, on iPhone and Android. Built, and tested on Nicole's iPhone ([#67](https://github.com/Nikki72581/cozy-hill-games/pull/67))
+2. [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27) Game Center: four leaderboards and 22 achievements. Built, and tested on Nicole's iPhone ([#68](https://github.com/Nikki72581/cozy-hill-games/pull/68))
+3. [#65](https://github.com/Nikki72581/cozy-hill-games/issues/65) Suggest games a player hasn't tried yet. Built, not tested on a phone yet
 
 Kept out of 1.2 so nothing changes while Google reviews it.
 
 ## Being planned
-- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
+- [#61](https://github.com/Nikki72581/cozy-hill-games/issues/61) Modern graphics for all five games, in the style of [Pour's new Garden theme](https://github.com/Nikki72581/pour/pull/13). Pour goes first. This is version 2.0. Collected on the `graphics-refresh` branches and released together, on the web and in the app. The artwork is finished in all five games; the menus, home page and icons are next ([#91](https://github.com/Nikki72581/cozy-hill-games/issues/91))
 
 ## Later
 - [#24](https://github.com/Nikki72581/cozy-hill-games/issues/24) Cloud sync and [#25](https://github.com/Nikki72581/cozy-hill-games/issues/25) web sign-in, built together as one piece
@@ -52,6 +52,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 | Dec 27, 2026 | Untangle's Classic Paper stays close to the plain design that's live today, with a finer finish. The school notebook study isn't used. |
 | Dec 26, 2026 | The new graphics for all five games go out together, so the web and the apps stay in step. Until then the work collects on a branch called `graphics-refresh`, not `main`. |
 | Dec 26, 2026 | The new graphics follow Pour's Garden draft ([pour#13](https://github.com/Nikki72581/pour/pull/13)). Game graphics come first, before menus and icons. The Spheresweeper and Untangle design drafts were turned down. |
+| Dec 26, 2026 | The new graphics ([#61](https://github.com/Nikki72581/cozy-hill-games/issues/61)) come after 1.3, as version 2.0. |
 | Dec 26, 2026 | Reminders are off until the player says yes, once a day at most, scheduled by the phone itself, and never mention the unlock ([#64](https://github.com/Nikki72581/cozy-hill-games/issues/64)). |
 | Dec 26, 2026 | Game Center has four leaderboards, none timed, and 22 achievements, as listed in [#27](https://github.com/Nikki72581/cozy-hill-games/issues/27). |
 | Dec 26, 2026 | 1.3 is reminders, Game Center and game suggestions. |
