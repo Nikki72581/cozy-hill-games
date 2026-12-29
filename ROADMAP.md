@@ -5,7 +5,7 @@ What we're doing now, next and later, and what we've already decided. Updated De
 Issues and release milestones are in Linear, which has the up-to-date list for each release. The issue links below open the closed GitHub copies ([how we plan](#how-we-plan)).
 
 ## Released
-- **1.2** on [Google Play](https://play.google.com/store/apps/details?id=com.cozyhillgames.app), Dec 29, 2026: the first Android version
+- **Android** on [Google Play](https://play.google.com/store/apps/details?id=com.cozyhillgames.app), Dec 29, 2026: the main part of the 1.2 milestone
 - **1.1** on the App Store, Dec 25, 2026
 - **1.0** on the App Store, Dec 19, 2026
 
