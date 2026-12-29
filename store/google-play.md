@@ -57,6 +57,7 @@ A few gentle reasons to come back, only if you want them.
 • Daily reminders: a nudge at a time you choose, once a day at most, and never if you've already played
 • New to you: the home screen marks games you haven't opened, and can suggest one once a week
 • Report a problem: a quick way to write to us, in Settings
+• Spheresweeper: an easier first level
 • Cozy Hill can now tell us about errors and freezes so we can fix them. We never know who you are, and we ask first
 
 Thank you for playing!
