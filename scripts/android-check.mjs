@@ -1,8 +1,8 @@
 // Opens the built app on an Android emulator and tries it (.github/workflows/android.yml).
 //
 // Opens every game, presses Android's own Back button, and saves screenshots in
-// android-check/. It answers "Don't count my play" first, so these visits never
-// reach the real play counts. It talks to the app's page the way Chrome's
+// android-check/. It answers "Don't share" first, so these visits never
+// reach the real play counts or problem reports. It talks to the app's page the way Chrome's
 // developer tools do, which only works in test (debug) builds.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -75,6 +75,56 @@ try {
     passed.push(name);
   }
 
+  // Daily reminders: say yes to the offer, look for the schedule, then tap one with the app closed.
+  sh('pm', 'grant', APP, 'android.permission.POST_NOTIFICATIONS');
+  await page("localStorage.setItem('untangle.daily.v1.completed', '[\"2026-01-01\"]'); location.reload()");
+  await sleep(1000);
+  await until('The reminder offer', `${HOME} && !document.getElementById('remindOffer').hidden`);
+  shot('reminder-offer');
+  await page("document.getElementById('remindYes').click()");
+  await until('Reminders turning on', 'Cozy.reminders.isOn()');
+  const planned = () => page('Capacitor.Plugins.LocalNotifications.getPending().then((r) => r.notifications.length)');
+  let n = 0;
+  for (let i = 0; i < 15 && n < 7; i++) { await sleep(1000); n = await planned(); }
+  if (n < 7 || n > 8) throw new Error(`Expected 7 or 8 reminders, found ${n}`);
+  const alarms = (sh('dumpsys', 'alarm').match(/TimedNotificationPublisher/g) || []).length;
+  if (!alarms) throw new Error('Android has no alarms set for the reminders');
+  // One right now, made the same way
+  await page(`Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 6499, title: 'Reminder check', body: 'One small puzzle, whenever you like.', channelId: 'daily', autoCancel: true, isExactNotification: false, extra: { game: 'sandfall', mode: 'daily' } }] }).then(() => true)`);
+  await sleep(2000);
+  sh('input', 'keyevent', 'KEYCODE_HOME');
+  await sleep(2000);
+  // Closed the way the phone does it. Force-stopping would also drop the reminders.
+  const running = () => { try { return sh('pidof', APP).trim(); } catch { return ''; } };
+  sh('run-as', APP, 'kill', '-9', running());
+  await sleep(2000);
+  if (running()) throw new Error('Could not close the app to try the reminder');
+  sh('cmd', 'statusbar', 'expand-notifications');
+  await sleep(3000);
+  shot('reminder');
+  sh('uiautomator', 'dump', '/sdcard/screen.xml');
+  const spot = /text="Reminder check"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(sh('cat', '/sdcard/screen.xml'));
+  if (!spot) throw new Error('The reminder is not in the notification list');
+  const [x1, y1, x2, y2] = spot.slice(1).map(Number);
+  sh('input', 'tap', String((x1 + x2) >> 1), String((y1 + y2) >> 1));
+  await until('Tapping the reminder to open the Sandfall daily', "document.readyState==='complete' && window.COZY_GAME==='sandfall' && JSON.parse(localStorage.getItem('sandfall.mode'))==='daily'", 90);
+  await sleep(4000);
+  shot('reminder-opened');
+  console.log(`::notice::${n} reminders planned. Tapping one with the app closed opened the Sandfall daily`);
+  sh('input', 'keyevent', 'KEYCODE_BACK');
+  await until('Back from the reminder', HOME);
+
+  // Suggesting a game: as if Pour had never been opened
+  const idea = await page(`(async () => { for (const k of Object.keys(localStorage)) if (k.startsWith('pour.')) localStorage.removeItem(k);
+    localStorage.setItem('cozy.opened', '{}'); await Cozy.reminders.setSuggesting(true);
+    const { notifications } = await Capacitor.Plugins.LocalNotifications.getPending(); return (notifications.find((x) => x.id === 6410) || {}).title; })()`);
+  if (idea !== "Haven't met Pour yet?") throw new Error(`Expected a suggestion for Pour, found ${idea}`);
+  console.log('::notice::A game suggestion was planned for Pour, the one game not opened');
+  await page('location.reload()');
+  await sleep(1000);
+  await until('Home again', HOME);
+  shot('new-to-you');
+
   await page("document.getElementById('unlockCard').click()");
   await sleep(1000);
   shot('unlock');
@@ -83,6 +133,36 @@ try {
   sh('input', 'keyevent', 'KEYCODE_BACK');
   await sleep(3000);
   if (inFront()) throw new Error('Back on the home screen did not leave the app');
+
+  // Problem reports: a real error, freeze and sudden close. In airplane mode, so they wait
+  // on the phone to be read here, and never reach the real reports.
+  sh('cmd', 'connectivity', 'airplane-mode', 'enable');
+  sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  await until('Home for the problem reports', HOME);
+  await until('Airplane mode', 'navigator.onLine === false');
+  await page('Cozy.counts.set(true)');
+  await page(`document.querySelector('a.tile[href*="games/pour/"]').click()`);
+  await until('Pour for the problem reports', "document.readyState==='complete' && window.COZY_GAME==='pour'");
+  await sleep(3000);
+  await page("Cozy.gate(3, 'challenge'); CozyProblems.test.error(); setTimeout(() => CozyProblems.test.freeze(8), 100); true");
+  await sleep(20000); // the freeze, and time for the phone to save
+  sh('run-as', APP, 'kill', '-9', running());
+  await sleep(2000);
+  sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  await until('Home after the sudden close', HOME, 90);
+  await sleep(5000);
+  const reports = await page("JSON.parse(localStorage.getItem('cozy.problems.waiting') || '[]')");
+  const got = reports.map((r) => `${r.kind} in ${r.game || 'home'} ${r.mode} ${r.level} on ${r.device}, ${r.os}: ${r.message}`);
+  console.log(`::notice::Problem reports: ${got.join(' / ') || 'none'}`);
+  await page('Cozy.counts.set(false)');
+  sh('cmd', 'connectivity', 'airplane-mode', 'disable');
+  // A slow emulator can freeze by itself, so other freezes are fine
+  for (const [kind, message] of [['error', 'Test error'], ['freeze', 'Stopped responding for'], ['closed', 'Possibly closed suddenly']]) {
+    if (!reports.some((r) => r.kind === kind && r.message.startsWith(message) && r.game === 'pour' && r.level === 3)) throw new Error(`No report of the test ${kind}. Found: ${got.join(' / ') || 'none'}`);
+  }
+  if (await page("localStorage.getItem('cozy.problems.waiting')")) throw new Error('Switching off left reports on the phone');
+  sh('input', 'keyevent', 'KEYCODE_HOME');
+  await sleep(1000);
 
   sh('cmd', 'uimode', 'night', 'yes');
   sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`);

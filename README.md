@@ -19,6 +19,9 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 | `android/` | The Android Studio project (not released yet, #29) |
 | `resources/icon-1024.png` | The App Store icon |
 | `counts/setup.sql` | The database table behind the play counts |
+| `app/problems.js`, `app/problems-worker.js` | Notice errors, freezes and sudden closes, and report them |
+| `problems/setup.sql` | The database table behind the problem reports |
+| `scripts/where.mjs` | Turns a place in a problem report into a file and line in the game's code |
 | `store/` | The App Store listing text and screenshots |
 | `website/` | The cozyhillgames.com home, privacy and support pages (Vercel project `cozy-hill-website`, Root Directory `website`). Not part of the app |
 
@@ -26,6 +29,7 @@ Each game stays in its own repository and keeps deploying to its own website. Th
 
 ### What the build changes in each game
 Only the app's copy changes; the game repositories don't.
+- Adds `problems.js` first of all, so errors while a game is loading are caught too.
 - Adds `cozy.js` before the game's own scripts, so the game can ask `window.Cozy` whether a level is free.
 - Leaves out the web-only parts: the service worker, the install button and the "More games" pointer.
 - Turns the menu's **More games** button into **All games**, which goes back to the home screen.
@@ -131,8 +135,22 @@ The app adds up how often each game is opened, each mode is started, each level 
 - **Set up once:** run `counts/setup.sql` in Supabase's SQL Editor.
 - **See the numbers:** in Supabase's Table Editor, open `plays_by_game`, `plays_by_mode`, `plays_by_level` or `plays_by_day`.
 - **What they can't show:** how many different people play, because nothing says who or which device. App Store Connect shows active devices and sales.
-- **Your own testing counts too.** Turn off **Share play counts** in Settings on phones you test with.
+- **Your own testing counts too.** Turn off **Share play counts and problem reports** in Settings on phones you test with.
 - `npm test` checks the counting.
+
+### Problem reports
+The app notices errors, freezes (5 seconds or more) and possible sudden closes, and sends them to the same Supabase database. The same switch and note cover them and the play counts. How it works is explained at the top of `app/problems.js`.
+
+- **Set up once:** run `problems/setup.sql` in Supabase's SQL Editor. Until then, reports wait on people's devices.
+- **Where to look:**
+  - *Errors and freezes in the games:* Supabase, **Table Editor**. Start with `problems_common`, then `problems_by_version` and `problems_by_game`. Everything is in `problem_reports`.
+  - *Crashes in the iPhone app itself:* Xcode, **Window › Organizer**, Cozy Hill Games, **Crashes** and **Hangs**.
+  - *Crashes in the Android app itself:* Play Console, **Monitor and improve › Android vitals**.
+- **"Possibly closed suddenly" is a guess.** Closing the app by hand can look the same, so watch for it going up in a new version, not for single ones.
+- **Where in the code:** Untangle and Spheresweeper are squeezed into one line for the app. Check out the release, run `npm run build:release`, then `npm run where -- untangle "assets/index-Bx1.js:1:2345"`.
+- **Try it on a phone:** test builds have **Error**, **Freeze** and **Sudden close** buttons in Settings. On an iPhone, `npm run ios` and run it from Xcode. On Android, install `cozy-hill-android-test-app` from GitHub. Builds for the stores never have them.
+- **Emptying test reports:** in the SQL Editor, `delete from public.problem_reports where version = '1.3';` before 1.3 is out.
+- `npm test` checks the rules.
 
 ### Apple's automatic build (Xcode Cloud)
 Each merge to `main` starts a build on Apple's servers. `ios/App/ci_scripts/ci_post_clone.sh` runs there first: it installs Node, then builds the games from the versions recorded in `games.json`. The result shows as a check on the commit in GitHub.

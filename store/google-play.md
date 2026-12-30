@@ -2,7 +2,7 @@
 
 Text and answers for Play Console (#29). Change anything here first, then paste it in. The App Store version is in `listing.md`.
 
-**Status:** submitted for Google's review on Dec 26, 2026. Managed publishing is off, so the app goes live by itself once approved. Leave the release and the listing alone until then, unless Google asks for a change.
+**Status:** 1.2 has been live since Dec 29, 2026. Google Play most likely skips 1.3, so the next version here is 2.0.
 
 ## Store listing
 | Field | Text | Limit |
@@ -49,6 +49,21 @@ The first 20 levels of every game are free. Daily puzzles and Easy practice are 
 UNLOCK EVERYTHING
 One in-app purchase opens every level of every game, including games we add later. You pay once, and there is no subscription.
 
+## Release notes for 1.3 (500)
+Not used on Google Play, because Android goes from 1.2 to 2.0. Android players will get these in 2.0, so work them into its release notes.
+
+Paste into **Release notes** when creating the release, between the `<en-US>` tags. Game Center is left out because it's only on iPhone and iPad.
+
+A few gentle reasons to come back, only if you want them.
+
+• Daily reminders: a nudge at a time you choose, once a day at most, and never if you've already played
+• New to you: the home screen marks games you haven't opened, and can suggest one once a week
+• Report a problem: a quick way to write to us, in Settings
+• Spheresweeper: an easier first level
+• Cozy Hill can now tell us about errors and freezes so we can fix them. We never know who you are, and we ask first
+
+Thank you for playing!
+
 ## App content answers
 Agreed by Nicole and saved in Play Console, Dec 25, 2026. If the app changes, check these again. The content rating answers No to gambling and alcohol: Kindred only has "Poker" and "Blackjack" as card game names and "Rum Raisin" as an ice cream.
 
@@ -73,6 +88,17 @@ Agreed by Nicole and saved in Play Console, Dec 25, 2026. If the app changes, ch
 | Why? | Analytics |
 | Encrypted on the way? | Yes |
 | Can people ask for it to be deleted? | No. The counts are totals, with nothing to say whose they were |
+
+**From version 2.0, add the problem reports.** They were built for 1.3, which Google Play skips. Update the form before 2.0 goes live:
+
+| Question | Answer |
+|---|---|
+| Which data? | Also **App info and performance › Crash logs** and **Diagnostics** |
+| Collected or shared? | Collected. Not shared |
+| Kept, or used once and dropped? | Kept, for 90 days |
+| Required or optional? | Optional: the same note and switch as play counts |
+| Why? | Analytics (Google's wording includes diagnosing and fixing bugs and crashes) |
+| Can people ask for it to be deleted? | No. Nothing says whose a report was, and they're deleted after 90 days |
 
 ### For Google's reviewers
 The code itself is not in this repo. Nicole has it. Under **Sign in details › Yes › Add details**, leave the username and password empty and paste this into **Additional guidance**, with the code filled in:

@@ -14,6 +14,8 @@
   // ---------- Tiles ----------
   function renderTiles() {
     const unlocked = Cozy.isUnlocked();
+    // Only once they've opened something: on a first visit every game is new.
+    const unopened = Cozy.unopened(), fresh = new Set(unopened.length < config.games.length ? unopened.map((g) => g.id) : []);
     const tiles = config.games.map((g) => {
       const p = Cozy.progress(g.id);
       const free = Cozy.freeLevels(g.id);
@@ -21,7 +23,7 @@
       const pct = unlocked ? 100 : Math.min(100, Math.round((Math.min(p.level, free) / free) * 100));
       return `<a class="tile" href="games/${esc(g.id)}/index.html">
         <picture><source media="(prefers-color-scheme: dark)" srcset="art/${esc(g.id)}-dark.webp" /><img class="tile-art" src="art/${esc(g.id)}-light.webp" alt="" /></picture>
-        <b>${esc(g.name)}</b>
+        ${fresh.has(g.id) ? '<span class="new-mark">New to you</span>' : ''}<b>${esc(g.name)}</b>
         <span class="tagline">${esc(g.tagline)}</span>
         <span class="meter">${unlocked ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}<span class="count">${esc(label)}</span></span>
       </a>`;
@@ -107,6 +109,7 @@
   $('paywall').addEventListener('click', (e) => { if (e.target === $('paywall')) $('notNowBtn').click(); });
 
   // ---------- Settings ----------
+  const SUPPORT = 'support@cozyhillgames.com';
   function renderSettings() {
     $('setReviewLink').hidden = !Cozy.review.available;
     $('setReview').textContent = Cozy.review.isOn() ? 'End app review' : 'App review';
@@ -115,11 +118,18 @@
     $('setTestReset').hidden = !(Cozy.store.test && Cozy.isUnlocked());
     $('setCountsRow').hidden = !Cozy.counts.available;
     $('setCounts').setAttribute('aria-checked', String(Cozy.counts.isOn()));
+    $('setProblem').href = window.CozyProblems ? CozyProblems.email(SUPPORT) : `mailto:${SUPPORT}`;
+    $('setTests').hidden = !(config.testing && Cozy.counts.available);
+    renderReminders();
   }
   $('settingsBtn').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
   $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
   $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
+  // Only in test builds: makes a problem on purpose, to see it arrive (README, "Problem reports").
+  $('setTestError').addEventListener('click', () => { CozyProblems.test.error(); $('setTestsNote').textContent = 'Made an error.'; });
+  $('setTestFreeze').addEventListener('click', () => { $('setTestsNote').textContent = 'Freezing for 8 seconds…'; setTimeout(() => { CozyProblems.test.freeze(); $('setTestsNote').textContent = 'Back again.'; }, 100); });
+  $('setTestClose').addEventListener('click', () => { CozyProblems.test.close(); $('setTestsNote').textContent = 'Now swipe the app closed, and open it again.'; });
   $('setReview').addEventListener('click', () => {
     if (Cozy.review.isOn()) { Cozy.review.off(); renderTiles(); renderSettings(); return; }
     $('setReviewForm').hidden = !$('setReviewForm').hidden;
@@ -135,10 +145,78 @@
   $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
 
-  // ---------- The note about play counts ----------
-  // Shown once, on the home screen. Nothing is sent until it's answered.
+  // ---------- Daily reminders (reminders.js) ----------
+  const R = Cozy.reminders;
+  const PHONE_SAID_NO = "Notifications are off for Cozy Hill. You can allow them in your phone's Settings.";
+  // Settings has two switches, one for each kind, and one time for both.
+  const KINDS = [
+    { sw: 'setRemind', on: R.isOn, set: R.set, note: $('setRemindNote').textContent },
+    { sw: 'setSuggest', on: R.suggesting, set: R.setSuggesting, note: $('setSuggestNote').textContent },
+  ];
+  async function renderReminders(refused = null) {
+    const left = Cozy.unopened().length > 0;
+    $('setRemindRow').hidden = !R.available;
+    $('setSuggestRow').hidden = !(R.available && (left || R.suggesting())); // nothing left to suggest
+    $('setRemindTime').value = R.time();
+    // They may have turned notifications off in the phone's own settings since.
+    const draw = (allowed) => {
+      for (const k of KINDS) {
+        const on = k.on() && allowed;
+        $(k.sw).setAttribute('aria-checked', String(on));
+        $(`${k.sw}Note`).textContent = k === refused || (k.on() && !allowed) ? PHONE_SAID_NO : k.sw === 'setSuggest' && !left ? "You've tried them all." : k.note;
+      }
+      $('setRemindTimeRow').hidden = !(R.available && allowed && KINDS.some((k) => k.on()));
+    };
+    draw(true);
+    if (R.available && KINDS.some((k) => k.on()) && !(await R.allowed())) draw(false);
+  }
+  for (const k of KINDS) {
+    $(k.sw).addEventListener('click', async () => {
+      const want = $(k.sw).getAttribute('aria-checked') !== 'true';
+      const on = await k.set(want);
+      renderOffer();
+      renderReminders(want && !on ? k : null);
+    });
+  }
+  $('setRemindTime').addEventListener('change', () => R.setTime($('setRemindTime').value));
+  function renderOffer() {
+    $('remindOffer').hidden = !R.shouldOffer();
+    $('remindSuggestRow').hidden = !Cozy.unopened().length;
+    if (!$('remindTime').value) $('remindTime').value = R.time();
+  }
+  $('remindNo').addEventListener('click', () => { R.answered(); renderOffer(); });
+  $('remindYes').addEventListener('click', async () => {
+    $('remindYes').disabled = true;
+    await R.setTime($('remindTime').value);
+    const on = await R.set(true);
+    if (on && !$('remindSuggestRow').hidden && $('remindSuggest').checked) await R.setSuggesting(true);
+    $('remindYes').disabled = false;
+    renderOffer();
+    $('remindNote').textContent = on ? 'All set. You can change this in Settings.' : PHONE_SAID_NO;
+  });
+
+  // ---------- Game Center (gamecenter.js, iPhone and iPad) ----------
+  const GC = Cozy.gameCenter;
+  $('gameCenterBtn').hidden = !GC.available;
+  $('gameCenterBtn').addEventListener('click', () => { $('gameCenterNote').textContent = ''; $('gameCenter').hidden = false; $('gcAchievements').focus({ preventScroll: true }); });
+  const openList = (list) => { $('gameCenter').hidden = true; GC.open(list); };
+  $('gcAchievements').addEventListener('click', () => openList('achievements'));
+  $('gcLeaderboards').addEventListener('click', () => openList('leaderboards'));
+  $('gcClose').addEventListener('click', () => { $('gameCenter').hidden = true; });
+  $('gameCenter').addEventListener('click', (e) => { if (e.target === $('gameCenter')) $('gameCenter').hidden = true; });
+  GC.onDeclined = () => { $('gameCenterNote').textContent = "You're not signed in to Game Center. You can sign in from your device's Settings, under Game Center."; };
+
+  // ---------- The note about play counts and problem reports ----------
+  // Shown once, on the home screen. Nothing is sent until it's answered. Players who
+  // said yes to play counts before problem reports existed see it once more, worded for
+  // them. Meanwhile their counts carry on, and no problem reports are sent.
   function askAboutCounts() {
     if (!Cozy.counts.available || Cozy.counts.asked() || !$('paywall').hidden || !$('settings').hidden) return;
+    if (Cozy.counts.saidYesBefore()) {
+      $('countsTitle').textContent = 'Can we also know when something breaks?';
+      $('countsText').textContent = "You already let Cozy Hill count which games get played. It can now also tell us about errors, freezes and sudden closes, with the type of device, so we can fix them. There's still no name, account or device ID. One switch covers both, so saying no turns off the play counts too.";
+      $('countsNo').textContent = 'No, turn both off';
+    }
     $('countsNote').hidden = false;
     $('countsYes').focus({ preventScroll: true });
   }
@@ -159,6 +237,7 @@
   // ---------- Start ----------
   renderDaily();
   renderTiles();
+  renderOffer();
   // In the app: today's price in the player's currency, and whether they own the unlock.
   Cozy.store.load().then(() => { $('buyLabel').textContent = `Unlock for ${Cozy.store.price}`; renderTiles(); });
   // A purchase that comes through later, such as after a parent approves it.
@@ -175,6 +254,6 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
   askAboutCounts();
-  window.addEventListener('pageshow', () => { renderDaily(); renderTiles(); }); // progress may have changed in a game
+  window.addEventListener('pageshow', () => { renderDaily(); renderTiles(); renderOffer(); }); // progress may have changed in a game
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderDaily(); }); // the app may have been left open overnight
 })();
