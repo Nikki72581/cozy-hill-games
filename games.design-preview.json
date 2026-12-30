@@ -3,7 +3,7 @@
   "games": [
     {
       "id": "untangle",
-      "release": "b5ef53d8aa7425e28e0b53cd8dc487ce6a8066c8"
+      "release": "dfb3bc21f225c1612b1246ebce8b17b2b1e76930"
     },
     {
       "id": "spheresweeper",
@@ -19,7 +19,7 @@
     },
     {
       "id": "kindred",
-      "release": "8da7fce6bf8cf4bd8c24a85f2dc51c3777efe115"
+      "release": "a7381eacbd66c2b8a3306f9ba28cf2d2391cb498"
     }
   ]
 }
