@@ -35,6 +35,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | In Pour 2.0, the bottle you picked up gets a soft light behind it, with no outline. The optional color symbols get slightly bigger, and a heart replaces the hexagon. The liquid colors stay as they are. |
 | Dec 29, 2026 | Untangle's arrows stand out through calmer cubes and small color changes fitted to each theme, plus slightly larger arrowheads on crowded cubes. Outlines around the arrows were tried and turned down. |
 | Dec 29, 2026 | Google Play most likely skips 1.3. The next Android version is 2.0, released on both stores. |
 | Dec 29, 2026 | Nicole's own Game Center scores stay on the leaderboards. |
