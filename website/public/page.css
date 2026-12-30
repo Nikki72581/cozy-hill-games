@@ -199,3 +199,11 @@ footer a:focus-visible{outline-color:#b8ddce}
 .site-footer .store-marks{margin-top:18px;font-size:11px;line-height:1.6;color:#a9bfc0}
 .store-badges a:focus-visible,.live-note a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
 @media(max-width:720px){.store-availability{max-width:none}}
+
+/* Larger text on small screens: long words and addresses break, and rows wrap, instead of running off the side */
+p,li,h1,h2,h3,dd{overflow-wrap:break-word}
+p a,li a{overflow-wrap:anywhere}
+.site-header .nav,.site-header nav,.footer-inner,footer nav,.store-badges,.live-note{flex-wrap:wrap}
+/* Easier to tap */
+.site-footer .brand{min-height:44px}
+.live-note a{display:inline-block;padding-block:4px}
