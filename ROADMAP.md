@@ -35,6 +35,8 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | In Kindred 2.0, a long word on an uncovered card splits onto two bigger lines, with a hyphen, instead of shrinking to stay on one. Covered cards keep one line. |
+| Dec 29, 2026 | Pour's fix for Reduce Motion (a picked-up bottle that doesn't show as picked up) waits for 2.0, so 1.3 stays in Apple's review as it is. |
 | Dec 29, 2026 | In Pour 2.0, the bottle you picked up gets a soft light behind it, with no outline. The optional color symbols get slightly bigger, and a heart replaces the hexagon. The liquid colors stay as they are. |
 | Dec 29, 2026 | Untangle's arrows stand out through calmer cubes and small color changes fitted to each theme, plus slightly larger arrowheads on crowded cubes. Outlines around the arrows were tried and turned down. |
 | Dec 29, 2026 | Google Play most likely skips 1.3. The next Android version is 2.0, released on both stores. |
