@@ -5,6 +5,40 @@
   const { config } = Cozy;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+  // ---------- Sheets ----------
+  // The four pop-up sheets open and close the same way. While one is open, the page behind it can't be
+  // reached by touch, keyboard or screen reader. Focus goes to the sheet's title, never straight to a
+  // button that buys or agrees. Closing puts it back where it was.
+  let sheet = null, opener = null;
+  function openSheet(id) {
+    const el = $(id);
+    if (sheet !== el) opener = document.activeElement && document.activeElement !== document.body ? document.activeElement.id : null;
+    sheet = el;
+    el.hidden = false;
+    $('home').inert = true;
+    el.querySelector('.sheet').scrollTop = 0;
+    el.querySelector('h2').focus({ preventScroll: true });
+  }
+  function closeSheet(id) {
+    const el = $(id);
+    if (el.hidden) return;
+    el.hidden = true;
+    $('home').inert = false;
+    sheet = null;
+    // By name, since the tiles are redrawn. The unlock card is gone after a purchase.
+    const back = opener && $(opener);
+    (back && back.offsetParent ? back : $('settingsBtn')).focus({ preventScroll: true });
+    opener = null;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!sheet) return;
+    if (e.key === 'Escape') { e.preventDefault(); Cozy.back(); return; }
+    if (e.key !== 'Tab') return;
+    const all = [...sheet.querySelectorAll('button, a[href], input')].filter((x) => x.offsetParent && !x.disabled);
+    const at = document.activeElement, first = all[0], last = all[all.length - 1];
+    if (e.shiftKey ? at === first || !all.includes(at) : at === last || !sheet.contains(at)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  });
+
   // The daily puzzle's own date. Every game starts a new one at midnight UTC, which can be the evening before here.
   function renderDaily() {
     $('todayDate').textContent = `Daily · ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`;
@@ -36,7 +70,9 @@
         <span class="pill">${esc(Cozy.store.price)} · once</span>
       </button>`);
     }
+    const at = $('tiles').contains(document.activeElement) ? [...$('tiles').children].indexOf(document.activeElement) : -1;
     $('tiles').innerHTML = tiles.join('');
+    if (at >= 0) ($('tiles').children[at] || $('tiles').lastElementChild).focus({ preventScroll: true }); // keep the reader's place
     const card = $('unlockCard');
     if (card) card.addEventListener('click', () => openPaywall(null));
   }
@@ -59,10 +95,10 @@
       : "You've played every free level. Lovely work.";
     $('pwIcons').innerHTML = config.games.map((x) => `<img src="games/${esc(x.id)}/icons/icon.webp" alt="" />`).join('');
     $('pwNote').textContent = '';
-    $('paywall').hidden = false;
+    openSheet('paywall');
   }
   function closePaywall() {
-    $('paywall').hidden = true;
+    closeSheet('paywall');
     if (location.hash) history.replaceState(null, '', location.pathname);
   }
   function afterUnlock() {
@@ -72,22 +108,24 @@
   }
   function thankYou() {
     $('pwNote').textContent = Cozy.store.test ? 'Test purchase: unlocked on this device.' : 'Thank you! Everything is unlocked.';
-    setTimeout(afterUnlock, Cozy.store.test ? 900 : 1200);
+    buying = true; // nothing else to buy or close until this has been read
+    setTimeout(() => { buying = false; $('buyBtn').removeAttribute('aria-disabled'); afterUnlock(); }, Cozy.store.test ? 900 : 2000);
   }
   let buying = false;
   $('buyBtn').addEventListener('click', async () => {
+    if (buying) return;
     buying = true;
-    $('buyBtn').disabled = true;
+    $('buyBtn').setAttribute('aria-disabled', 'true'); // not `disabled`, which would lose the reader's place
     $('pwNote').textContent = `Contacting ${Cozy.shop.name}…`;
     try {
-      if (await Cozy.store.purchase()) thankYou();
-      else $('pwNote').textContent = "The purchase wasn't completed. You haven't been charged.";
+      if (await Cozy.store.purchase()) { thankYou(); return; }
+      $('pwNote').textContent = "The purchase wasn't completed. You haven't been charged.";
     } catch (e) {
       $('pwNote').textContent = e && e.pending
         ? (Cozy.android ? "Waiting for your payment to go through. Everything unlocks once it does." : "Waiting for approval. Everything unlocks once it's approved.")
         : "The purchase didn't go through. You haven't been charged.";
     }
-    $('buyBtn').disabled = false;
+    $('buyBtn').removeAttribute('aria-disabled');
     buying = false;
   });
   $('notNowBtn').addEventListener('click', () => {
@@ -106,7 +144,7 @@
     note.textContent = message;
   }
   $('restoreBtn').addEventListener('click', () => restore($('pwNote')));
-  $('paywall').addEventListener('click', (e) => { if (e.target === $('paywall')) $('notNowBtn').click(); });
+  $('paywall').addEventListener('click', (e) => { if (e.target === $('paywall') && !buying) $('notNowBtn').click(); });
 
   // ---------- Settings ----------
   const SUPPORT = 'support@cozyhillgames.com';
@@ -121,9 +159,11 @@
     $('setProblem').href = window.CozyProblems ? CozyProblems.email(SUPPORT) : `mailto:${SUPPORT}`;
     $('setTests').hidden = !(config.testing && Cozy.counts.available);
     renderReminders();
+    // The button just used may have gone (the review code, say): start again from the title.
+    if (sheet === $('settings') && !(document.activeElement && document.activeElement !== document.body && document.activeElement.offsetParent)) $('setTitle').focus({ preventScroll: true });
   }
-  $('settingsBtn').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
-  $('setClose').addEventListener('click', () => { $('settings').hidden = true; });
+  $('settingsBtn').addEventListener('click', () => { renderSettings(); openSheet('settings'); });
+  $('setClose').addEventListener('click', () => closeSheet('settings'));
   $('setRestore').addEventListener('click', () => restore($('setStatus')));
   $('setCounts').addEventListener('click', () => { Cozy.counts.set(!Cozy.counts.isOn()); renderSettings(); });
   // Only in test builds: makes a problem on purpose, to see it arrive (README, "Problem reports").
@@ -143,7 +183,7 @@
     renderTiles(); renderSettings();
   });
   $('setTestReset').addEventListener('click', () => { Cozy.store.reset(); renderTiles(); renderSettings(); });
-  $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').hidden = true; });
+  $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) closeSheet('settings'); });
 
   // ---------- Daily reminders (reminders.js) ----------
   const R = Cozy.reminders;
@@ -198,12 +238,12 @@
   // ---------- Game Center (gamecenter.js, iPhone and iPad) ----------
   const GC = Cozy.gameCenter;
   $('gameCenterBtn').hidden = !GC.available;
-  $('gameCenterBtn').addEventListener('click', () => { $('gameCenterNote').textContent = ''; $('gameCenter').hidden = false; $('gcAchievements').focus({ preventScroll: true }); });
-  const openList = (list) => { $('gameCenter').hidden = true; GC.open(list); };
+  $('gameCenterBtn').addEventListener('click', () => { $('gameCenterNote').textContent = ''; openSheet('gameCenter'); });
+  const openList = (list) => { closeSheet('gameCenter'); GC.open(list); };
   $('gcAchievements').addEventListener('click', () => openList('achievements'));
   $('gcLeaderboards').addEventListener('click', () => openList('leaderboards'));
-  $('gcClose').addEventListener('click', () => { $('gameCenter').hidden = true; });
-  $('gameCenter').addEventListener('click', (e) => { if (e.target === $('gameCenter')) $('gameCenter').hidden = true; });
+  $('gcClose').addEventListener('click', () => closeSheet('gameCenter'));
+  $('gameCenter').addEventListener('click', (e) => { if (e.target === $('gameCenter')) closeSheet('gameCenter'); });
   GC.onDeclined = () => { $('gameCenterNote').textContent = "You're not signed in to Game Center. You can sign in from your device's Settings, under Game Center."; };
 
   // ---------- The note about play counts and problem reports ----------
@@ -217,10 +257,9 @@
       $('countsText').textContent = "You already let Cozy Hill count which games get played. It can now also tell us about errors, freezes and sudden closes, with the type of device, so we can fix them. There's still no name, account or device ID. One switch covers both, so saying no turns off the play counts too.";
       $('countsNo').textContent = 'No, turn both off';
     }
-    $('countsNote').hidden = false;
-    $('countsYes').focus({ preventScroll: true });
+    openSheet('countsNote');
   }
-  const answerCounts = (on) => { Cozy.counts.set(on); $('countsNote').hidden = true; };
+  const answerCounts = (on) => { Cozy.counts.set(on); closeSheet('countsNote'); };
   $('countsYes').addEventListener('click', () => answerCounts(true));
   $('countsNo').addEventListener('click', () => answerCounts(false));
 
@@ -228,7 +267,8 @@
   // Closes whatever is open. With nothing open, it leaves the app.
   Cozy.back = () => {
     if (!$('countsNote').hidden) return false; // still to be answered: ask again next time
-    if (!$('settings').hidden) $('settings').hidden = true;
+    if (!$('settings').hidden) closeSheet('settings');
+    else if (!$('gameCenter').hidden) closeSheet('gameCenter');
     else if (!$('paywall').hidden) { if (!buying) $('notNowBtn').click(); }
     else return false;
     return true;

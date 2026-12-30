@@ -374,6 +374,21 @@
     });
   }
 
+  // iPhone and iPad: the home screen and its sheets follow the text size chosen in the phone's Settings,
+  // up to twice the usual size. Android does this by itself. 17px is Apple's usual body size.
+  if (!game && window.CSS && CSS.supports && CSS.supports('font', '-apple-system-body') && navigator.maxTouchPoints > 0) {
+    const fitText = () => {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'font:-apple-system-body;position:absolute;visibility:hidden';
+      document.documentElement.append(probe);
+      const size = parseFloat(getComputedStyle(probe).fontSize) || 17;
+      probe.remove();
+      document.documentElement.style.fontSize = `${Math.min(2, Math.max(1, size / 17)) * 100}%`;
+    };
+    fitText();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fitText(); });
+  }
+
   // Inside a game: the menu's "More games" button goes home instead.
   if (game) {
     document.addEventListener('DOMContentLoaded', () => {
