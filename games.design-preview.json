@@ -3,23 +3,23 @@
   "games": [
     {
       "id": "untangle",
-      "release": "1e6b8cdae42cfe6076d80dba0c2d24879a14f74a"
+      "release": "b5ef53d8aa7425e28e0b53cd8dc487ce6a8066c8"
     },
     {
       "id": "spheresweeper",
-      "release": "334a6e86715aefb5ca6a728b57ba3f6edd28cde0"
+      "release": "4e0a594fcdfcf6e531a81ec32c1657cf911a6897"
     },
     {
       "id": "sandfall",
-      "release": "2ac10e70b09c535ca9cb7062658c24f6a8033e6e"
+      "release": "2bec756e0b1a802bf3f8e2eb26b12b3b32767eeb"
     },
     {
       "id": "pour",
-      "release": "9bf8b70eae910b043f5783688c53b8474e9de2da"
+      "release": "4ec02628edc049f460130f12c7e8b49029575e6e"
     },
     {
       "id": "kindred",
-      "release": "da8f48d43a0e485203cef18c7cf445e4f6d619b6"
+      "release": "8da7fce6bf8cf4bd8c24a85f2dc51c3777efe115"
     }
   ]
 }
