@@ -35,6 +35,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | In Sandfall 2.0, a partly full cart that goes back to the yard keeps its arrow on top of the sand. The sand colors, cart outlines and track stay as they are. |
 | Dec 29, 2026 | In Kindred 2.0, a long word on an uncovered card splits onto two bigger lines, with a hyphen, instead of shrinking to stay on one. Covered cards keep one line. |
 | Dec 29, 2026 | Pour's fix for Reduce Motion (a picked-up bottle that doesn't show as picked up) waits for 2.0, so 1.3 stays in Apple's review as it is. |
 | Dec 29, 2026 | In Pour 2.0, the bottle you picked up gets a soft light behind it, with no outline. The optional color symbols get slightly bigger, and a heart replaces the hexagon. The liquid colors stay as they are. |
