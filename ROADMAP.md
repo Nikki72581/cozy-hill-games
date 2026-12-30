@@ -35,6 +35,9 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 29, 2026 | In 2.0, Untangle shows a zoom button on cubes whose squares are too small to tap comfortably (Expert and Extreme on a phone). One tap moves in close, another moves back out. |
+| Dec 29, 2026 | In 2.0, Untangle's hint fades the other pieces back for about 3 seconds, so the free piece stands out without relying on color. |
+| Dec 29, 2026 | In 2.0, Kindred's hint shows a steady ring when Reduce Motion is on. |
 | Dec 29, 2026 | Sandfall 2.0 runs 1.5x faster in play, and the last five carts race home at hyper speed. Scenes stay as hard as before. |
 | Dec 29, 2026 | In Sandfall 2.0, a partly full cart that goes back to the yard keeps its arrow on top of the sand. The sand colors, cart outlines and track stay as they are. |
 | Dec 29, 2026 | In Kindred 2.0, a long word on an uncovered card splits onto two bigger lines, with a hyphen, instead of shrinking to stay on one. Covered cards keep one line. |
