@@ -1,6 +1,6 @@
 # Cozy Hill roadmap
 
-What we're doing now, next and later, and what we've already decided. Updated Dec 29, 2026.
+What we're doing now, next and later, and what we've already decided. Updated Dec 30, 2026.
 
 Issues and release milestones are in Linear, which has the up-to-date list for each release. The issue links below open the closed GitHub copies ([how we plan](#how-we-plan)).
 
@@ -35,6 +35,7 @@ Newest first. Add a dated line when something is decided. If a decision changes,
 
 | Date | Decision |
 |---|---|
+| Dec 30, 2026 | In 2.0, all five games have the same seven themes, in the same order: Classic Paper, Garden, Candy Shop, Woodland Cabin, Winter Frost, Zen Stone and Neon. Pour loses Twilight and opens in Classic Paper, and players who had Twilight move to Classic Paper with their progress kept. Untangle's Botanical Garden is called Garden. The live Pour stays as it is until 2.0. |
 | Dec 29, 2026 | In 2.0, Untangle shows a zoom button on cubes whose squares are too small to tap comfortably (Expert and Extreme on a phone). One tap moves in close, another moves back out. |
 | Dec 29, 2026 | In 2.0, Untangle's hint fades the other pieces back for about 3 seconds, so the free piece stands out without relying on color. |
 | Dec 29, 2026 | In 2.0, Kindred's hint shows a steady ring when Reduce Motion is on. |
